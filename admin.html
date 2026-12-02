@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Panel Admin | Tienda PMIC Reparaciones</title>
+  <title>Panel Admin | Accesorios PMIC</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ff6a00">
 
@@ -191,27 +191,36 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.55rem 0.9rem;
+      padding: 0.56rem 0.94rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--chrome-200);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: rgba(56, 189, 248, 0.08);
+      color: #bae6fd;
       text-decoration: none;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: var(--transition);
     }
 
     .nav-btn:hover {
-      border-color: var(--border-tech);
-      color: var(--orange-light);
-      background: var(--orange-alpha-10);
+      border-color: var(--cyan-tech);
+      color: #ffffff;
+      background: rgba(0, 229, 255, 0.18);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
+      transform: translateY(-1px);
     }
 
     .nav-btn.primary {
-      border-color: var(--border-tech);
-      background: var(--orange-alpha-10);
-      color: var(--orange-light);
+      border-color: rgba(255, 145, 0, 0.6);
+      background: linear-gradient(135deg, rgba(255, 106, 0, 0.24), rgba(245, 158, 11, 0.14));
+      color: #fde68a;
+    }
+
+    .nav-btn.primary:hover {
+      background: linear-gradient(135deg, #ff7a00, #ffa21f);
+      border-color: #fde68a;
+      color: #050608;
+      box-shadow: 0 6px 22px rgba(255, 122, 0, 0.42);
     }
 
     /* ==========================================================================
@@ -253,11 +262,22 @@
     }
 
     .panel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, #111622 0%, #0d111a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: var(--radius-md);
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+      position: relative;
+    }
+
+    .panel-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff6a00, #fbbf24, #00e5ff, transparent);
     }
 
     .panel-header {
@@ -536,10 +556,10 @@
     .btn-save {
       flex: 1;
       min-width: 180px;
-      padding: 0.82rem 1.1rem;
+      padding: 0.84rem 1.15rem;
       border-radius: var(--radius-sm);
-      border: none;
-      background: linear-gradient(135deg, var(--orange-neon), var(--orange-dark));
+      border: 1px solid #ff9d3b;
+      background: linear-gradient(135deg, #ff6a00 0%, #ff9f1c 100%);
       color: #050608;
       font-family: var(--font-heading);
       font-size: 1.08rem;
@@ -551,25 +571,28 @@
       justify-content: center;
       gap: 0.5rem;
       transition: var(--transition);
+      box-shadow: 0 6px 18px rgba(255, 106, 0, 0.30);
     }
 
     .btn-save:hover:not(:disabled) {
-      filter: brightness(1.1);
-      box-shadow: var(--glow-orange);
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #ff851b 0%, #fbbf24 100%);
+      border-color: #fde68a;
+      box-shadow: 0 8px 26px rgba(255, 136, 0, 0.48);
+      transform: translateY(-2px);
     }
 
     .btn-save:disabled {
       opacity: 0.55;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
     .btn-clear {
-      padding: 0.82rem 1rem;
+      padding: 0.84rem 1.05rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--chrome-200);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(56, 189, 248, 0.08);
+      color: #bae6fd;
       font-family: var(--font-heading);
       font-size: 0.98rem;
       font-weight: 700;
@@ -582,9 +605,10 @@
     }
 
     .btn-clear:hover {
-      border-color: var(--border-tech);
-      color: var(--orange-light);
-      background: var(--orange-alpha-10);
+      border-color: var(--cyan-tech);
+      color: #ffffff;
+      background: rgba(0, 229, 255, 0.18);
+      transform: translateY(-1px);
     }
 
     /* ==========================================================================
@@ -759,27 +783,57 @@
     }
 
     .badge-cat {
-      background: var(--orange-alpha-10);
-      color: var(--orange-light);
-      border: 1px solid rgba(255, 106, 0, 0.25);
+      background: rgba(255, 106, 0, 0.15);
+      color: #ffad5c;
+      border: 1px solid rgba(255, 106, 0, 0.35);
+    }
+
+    .badge-cat[data-cat="Cargadores"] {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(251, 191, 36, 0.42);
+    }
+
+    .badge-cat[data-cat="Cables"] {
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      border-color: rgba(56, 189, 248, 0.42);
+    }
+
+    .badge-cat[data-cat="Joysticks"] {
+      background: rgba(168, 85, 247, 0.18);
+      color: #d8b4fe;
+      border-color: rgba(192, 132, 252, 0.42);
+    }
+
+    .badge-cat[data-cat="Auriculares"] {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.42);
+    }
+
+    .badge-cat[data-cat="Otros"] {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.42);
     }
 
     .badge-stock-ok {
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: rgba(5, 150, 105, 0.26);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.55);
     }
 
     .badge-stock-low {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(217, 119, 6, 0.26);
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.55);
     }
 
     .badge-stock-zero {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fecaca;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(185, 28, 28, 0.28);
+      color: #fee2e2;
+      border: 1px solid rgba(248, 113, 113, 0.55);
     }
 
     .badge-active-si {
@@ -872,6 +926,129 @@
         display: none;
       }
     }
+
+    /* ==========================================================================
+       SECCIÓN BANNERS DE PORTADA (CARRUSEL)
+       ========================================================================== */
+    .banners-panel {
+      margin-bottom: 1.5rem;
+    }
+
+    .banners-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .banner-slot {
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .banner-slot-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--chrome-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .banner-slot-title span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .banner-slot-title i {
+      color: var(--orange-neon);
+    }
+
+    .banner-preview-wrap {
+      display: none;
+      width: 100%;
+      aspect-ratio: 16 / 6;
+      min-height: 110px;
+      max-height: 170px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #050608;
+    }
+
+    .banner-preview-wrap.visible {
+      display: block;
+    }
+
+    .banner-preview-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .banners-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .banners-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-save-banners {
+      min-width: 200px;
+      padding: 0.78rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #34d399;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: 0.45px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-save-banners:hover:not(:disabled) {
+      background: linear-gradient(135deg, #059669, #047857);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-save-banners:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    @media (max-width: 820px) {
+      .banners-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-save-banners {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -890,7 +1067,7 @@
         <span class="brand-chip-fallback" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
         <div>
           <div class="brand-title">PMIC <span>ADMIN</span></div>
-          <div class="admin-pill"><i class="fa-solid fa-lock"></i> Gestión de Tienda</div>
+          <div class="admin-pill"><i class="fa-solid fa-lock"></i> Gestión Accesorios PMIC</div>
         </div>
       </div>
 
@@ -913,6 +1090,88 @@
         <i class="fa-solid fa-triangle-exclamation"></i>
         <div id="configWarningText"></div>
       </div>
+
+      <!-- SECCIÓN BANNERS DE PORTADA (CARRUSEL) -->
+      <section class="panel-card banners-panel" aria-labelledby="bannersPanelTitle">
+        <div class="panel-header">
+          <h2 id="bannersPanelTitle" class="panel-title">
+            <i class="fa-solid fa-images"></i> Banners de Portada (Carrusel)
+          </h2>
+          <span class="mode-badge">2 Fotos de Portada</span>
+        </div>
+
+        <div class="panel-body">
+          <div id="bannersAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
+            <i id="bannersAlertIcon" class="fa-solid fa-circle-info"></i>
+            <div id="bannersAlertText"></div>
+          </div>
+
+          <div class="banners-grid">
+            <!-- BANNER 1 -->
+            <div class="banner-slot">
+              <div class="banner-slot-title">
+                <span><i class="fa-solid fa-image"></i> Banner 1</span>
+              </div>
+              <div class="upload-row">
+                <label class="file-upload-label">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Subir foto Banner 1
+                  <input type="file" id="banner1FileInput" accept="image/*">
+                </label>
+                <span id="banner1UploadStatus" class="upload-status">Subí una foto a Cloudinary o pegá una URL abajo.</span>
+              </div>
+              <div id="banner1ProgressTrack" class="upload-progress-track">
+                <div id="banner1ProgressBar" class="upload-progress-bar"></div>
+              </div>
+              <input
+                type="text"
+                inputmode="url"
+                id="banner1Url"
+                class="form-input"
+                placeholder="https://res.cloudinary.com/... (URL Banner 1)"
+              >
+              <div id="banner1PreviewWrap" class="banner-preview-wrap">
+                <img id="banner1PreviewImg" src="" alt="Vista previa Banner 1">
+              </div>
+            </div>
+
+            <!-- BANNER 2 -->
+            <div class="banner-slot">
+              <div class="banner-slot-title">
+                <span><i class="fa-solid fa-image"></i> Banner 2</span>
+              </div>
+              <div class="upload-row">
+                <label class="file-upload-label">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Subir foto Banner 2
+                  <input type="file" id="banner2FileInput" accept="image/*">
+                </label>
+                <span id="banner2UploadStatus" class="upload-status">Subí una foto a Cloudinary o pegá una URL abajo.</span>
+              </div>
+              <div id="banner2ProgressTrack" class="upload-progress-track">
+                <div id="banner2ProgressBar" class="upload-progress-bar"></div>
+              </div>
+              <input
+                type="text"
+                inputmode="url"
+                id="banner2Url"
+                class="form-input"
+                placeholder="https://res.cloudinary.com/... (URL Banner 2)"
+              >
+              <div id="banner2PreviewWrap" class="banner-preview-wrap">
+                <img id="banner2PreviewImg" src="" alt="Vista previa Banner 2">
+              </div>
+            </div>
+          </div>
+
+          <div class="banners-footer">
+            <div class="banners-hint">
+              <i class="fa-solid fa-key" style="color: #ff9d3b;"></i> Usa la misma <strong>Clave de administrador</strong> ingresada abajo en el formulario.
+            </div>
+            <button type="button" id="saveBannersBtn" class="btn-save-banners">
+              <i class="fa-solid fa-floppy-disk"></i> Guardar Banners
+            </button>
+          </div>
+        </div>
+      </section>
 
       <div class="admin-grid">
         <!-- COLUMNA 1: FORMULARIO -->
@@ -1001,11 +1260,12 @@
                   </label>
                   <input
                     type="number"
+                    inputmode="decimal"
                     id="prodPrecio"
                     class="form-input"
                     placeholder="Ej: 25000"
                     min="0"
-                    step="1"
+                    step="any"
                     required
                   >
                 </div>
@@ -1158,8 +1418,8 @@
     // =========================================================================
     const API_URL = "https://script.google.com/macros/s/AKfycbwIYx9CdNFGTzkaMEomxllzX-qJenT6uMX4xde1QiJwqpKNt3o4q2-A_hfEHgQUQS0T/exec";
     const WHATSAPP_NUMERO = "5492954274960";
-    const CLOUDINARY_CLOUD_NAME = "";
-    const CLOUDINARY_PRESET = "";
+    const CLOUDINARY_CLOUD_NAME = "cpdzeonk";
+    const CLOUDINARY_PRESET = "pmic_tienda";
 
     // =========================================================================
     // ESTADO Y REFERENCIAS DOM
@@ -1170,10 +1430,29 @@
     let productos = [];
     let editingId = "";
     let isSaving = false;
+    let isSavingBanners = false;
     let activeUploads = 0;
 
     const configWarning = document.getElementById("configWarning");
     const configWarningText = document.getElementById("configWarningText");
+    const bannersAlert = document.getElementById("bannersAlert");
+    const bannersAlertIcon = document.getElementById("bannersAlertIcon");
+    const bannersAlertText = document.getElementById("bannersAlertText");
+    const banner1FileInput = document.getElementById("banner1FileInput");
+    const banner1UploadStatus = document.getElementById("banner1UploadStatus");
+    const banner1ProgressTrack = document.getElementById("banner1ProgressTrack");
+    const banner1ProgressBar = document.getElementById("banner1ProgressBar");
+    const banner1Url = document.getElementById("banner1Url");
+    const banner1PreviewWrap = document.getElementById("banner1PreviewWrap");
+    const banner1PreviewImg = document.getElementById("banner1PreviewImg");
+    const banner2FileInput = document.getElementById("banner2FileInput");
+    const banner2UploadStatus = document.getElementById("banner2UploadStatus");
+    const banner2ProgressTrack = document.getElementById("banner2ProgressTrack");
+    const banner2ProgressBar = document.getElementById("banner2ProgressBar");
+    const banner2Url = document.getElementById("banner2Url");
+    const banner2PreviewWrap = document.getElementById("banner2PreviewWrap");
+    const banner2PreviewImg = document.getElementById("banner2PreviewImg");
+    const saveBannersBtn = document.getElementById("saveBannersBtn");
     const formPanel = document.getElementById("formPanel");
     const formModeBadge = document.getElementById("formModeBadge");
     const productForm = document.getElementById("productForm");
@@ -1293,6 +1572,125 @@
         : "fa-solid fa-circle-exclamation";
     }
 
+    function showBannersAlert(message, type = "error") {
+      bannersAlertText.textContent = message;
+      bannersAlert.className = `form-alert visible ${type}`;
+      bannersAlertIcon.className = type === "success"
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-circle-exclamation";
+    }
+
+    function hideBannersAlert() {
+      bannersAlert.className = "form-alert";
+      bannersAlertText.textContent = "";
+    }
+
+    function updateBannerPreview(urlInput, previewWrap, previewImg) {
+      const url = urlInput.value.trim();
+      const isValidPreviewUrl = /^(https?:\/\/|assets\/|\.\/|\/)/i.test(url);
+      if (url && isValidPreviewUrl) {
+        previewImg.src = url;
+        previewWrap.classList.add("visible");
+      } else {
+        previewImg.removeAttribute("src");
+        previewWrap.classList.remove("visible");
+      }
+    }
+
+    function applyBannersFromPayload(payload) {
+      if (!payload || Array.isArray(payload) || typeof payload !== "object") return;
+      const source =
+        (payload.banners && typeof payload.banners === "object" && payload.banners) ||
+        (payload.config && typeof payload.config === "object" && payload.config) ||
+        payload;
+
+      if (Object.prototype.hasOwnProperty.call(source, "banner1")) {
+        banner1Url.value = String(source.banner1 || "").trim();
+        updateBannerPreview(banner1Url, banner1PreviewWrap, banner1PreviewImg);
+      }
+      if (Object.prototype.hasOwnProperty.call(source, "banner2")) {
+        banner2Url.value = String(source.banner2 || "").trim();
+        updateBannerPreview(banner2Url, banner2PreviewWrap, banner2PreviewImg);
+      }
+    }
+
+    async function guardarBanners() {
+      hideBannersAlert();
+
+      if (activeUploads > 0) {
+        showBannersAlert("Esperá a que termine la subida de la imagen antes de guardar los banners.", "error");
+        return;
+      }
+
+      if (isPlaceholder(API_URL)) {
+        showBannersAlert("Falta configurar API_URL en admin.html.", "error");
+        return;
+      }
+
+      const clave = adminClave.value.trim();
+      if (!clave) {
+        showBannersAlert("Ingresá la Clave de administrador en el formulario antes de guardar los banners.", "error");
+        adminClave.focus();
+        adminClave.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(ADMIN_KEY_SESSION, clave);
+      } catch (_) {
+        // Ignorar
+      }
+
+      const payload = {
+        accion: "guardar_banners",
+        clave: clave,
+        password: clave,
+        banner1: banner1Url.value.trim(),
+        banner2: banner2Url.value.trim()
+      };
+
+      isSavingBanners = true;
+      saveBannersBtn.disabled = true;
+      saveBannersBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Guardando banners...`;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        const rawText = await response.text();
+        let result = null;
+        try {
+          result = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Respuesta inválida del servidor. Revisá tu Google Apps Script.");
+        }
+
+        if (result && result.ok === true) {
+          showBannersAlert("¡Banners guardados correctamente! Ya se muestran en tienda.html.", "success");
+        } else {
+          const errMsg = (result && (result.error || result.mensaje || result.message))
+            || "No se pudieron guardar los banners. Verificá la clave de administrador.";
+          showBannersAlert(errMsg, "error");
+        }
+      } catch (err) {
+        console.error("Error guardando banners:", err);
+        showBannersAlert(
+          err.message || "Error de conexión al guardar los banners.",
+          "error"
+        );
+      } finally {
+        isSavingBanners = false;
+        saveBannersBtn.disabled = activeUploads > 0;
+        saveBannersBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Guardar Banners`;
+      }
+    }
+
     function hideFormAlert() {
       formAlert.className = "form-alert";
       formAlertText.textContent = "";
@@ -1372,6 +1770,8 @@
 
       activeUploads += 1;
       saveBtn.disabled = true;
+      if (saveBannersBtn) saveBannersBtn.disabled = true;
+      ui.input.disabled = true;
       ui.progressTrack.classList.add("active");
       ui.progressBar.style.width = "0%";
       ui.status.textContent = `Subiendo ${file.name}...`;
@@ -1391,14 +1791,19 @@
       xhr.onload = () => {
         activeUploads = Math.max(0, activeUploads - 1);
         saveBtn.disabled = isSaving || activeUploads > 0;
+        if (saveBannersBtn) saveBannersBtn.disabled = isSavingBanners || activeUploads > 0;
+        ui.input.disabled = false;
         ui.progressTrack.classList.remove("active");
         ui.input.value = "";
 
         try {
           const data = JSON.parse(xhr.responseText);
-          if (xhr.status >= 200 && xhr.status < 300 && data.secure_url) {
-            ui.urlField.value = data.secure_url;
-            ui.status.textContent = "Archivo subido correctamente a Cloudinary.";
+          const uploadedUrl = data && (data.secure_url || data.url);
+          if (xhr.status >= 200 && xhr.status < 300 && uploadedUrl) {
+            ui.urlField.value = uploadedUrl;
+            ui.status.textContent = resourceType === "video"
+              ? "Video subido correctamente a Cloudinary."
+              : "Imagen subida correctamente a Cloudinary.";
             ui.status.className = "upload-status ok";
             ui.onPreview();
           } else {
@@ -1415,6 +1820,8 @@
       xhr.onerror = () => {
         activeUploads = Math.max(0, activeUploads - 1);
         saveBtn.disabled = isSaving || activeUploads > 0;
+        if (saveBannersBtn) saveBannersBtn.disabled = isSavingBanners || activeUploads > 0;
+        ui.input.disabled = false;
         ui.progressTrack.classList.remove("active");
         ui.input.value = "";
         ui.status.textContent = "Error de red al subir a Cloudinary.";
@@ -1469,6 +1876,7 @@
         }
 
         productos = extractProductsArray(data).map(normalizeProduct);
+        applyBannersFromPayload(data);
         renderProductsList();
       } catch (err) {
         console.error("Error cargando productos en admin:", err);
@@ -1539,7 +1947,7 @@
               <div class="row-name" title="${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)}</div>
               <div class="row-meta">
                 <span class="row-price">${formatARS(p.precio)}</span>
-                <span class="badge badge-cat">${escapeHtml(p.categoria)}</span>
+                <span class="badge badge-cat" data-cat="${escapeHtml(p.categoria)}">${escapeHtml(p.categoria)}</span>
                 <span class="badge ${stockClass}">${stockLabel}</span>
                 <span class="badge ${activeClass}">${activeLabel}</span>
                 ${p.video_url ? `<span title="Tiene video"><i class="fa-solid fa-video" style="color:#00e5ff;"></i></span>` : ""}
@@ -1626,8 +2034,10 @@
       const id = prodId.value.trim();
       const nombre = prodNombre.value.trim();
       const categoria = prodCategoria.value;
-      const precio = Number(prodPrecio.value);
-      const stock = Number(prodStock.value);
+      const precioRaw = String(prodPrecio.value ?? "").trim();
+      const stockRaw = String(prodStock.value ?? "").trim();
+      const precio = parseSafeNumber(precioRaw, NaN);
+      const stock = parseSafeNumber(stockRaw, NaN);
       const descripcion = prodDescripcion.value.trim();
       const foto_url = prodFotoUrl.value.trim();
       const video_url = prodVideoUrl.value.trim();
@@ -1645,13 +2055,13 @@
         return;
       }
 
-      if (prodPrecio.value === "" || !Number.isFinite(precio) || precio < 0) {
+      if (precioRaw === "" || !Number.isFinite(precio) || precio < 0) {
         showFormAlert("Ingresá un precio válido (mayor o igual a 0).", "error");
         prodPrecio.focus();
         return;
       }
 
-      if (prodStock.value === "" || !Number.isFinite(stock) || stock < 0) {
+      if (stockRaw === "" || !Number.isFinite(stock) || stock < 0) {
         showFormAlert("Ingresá un stock válido (0 o más).", "error");
         prodStock.focus();
         return;
@@ -1736,6 +2146,46 @@
         : `<i class="fa-solid fa-eye"></i>`;
     });
 
+    banner1FileInput.addEventListener("change", () => {
+      const file = banner1FileInput.files && banner1FileInput.files[0];
+      uploadToCloudinary(file, "image", {
+        input: banner1FileInput,
+        urlField: banner1Url,
+        status: banner1UploadStatus,
+        progressTrack: banner1ProgressTrack,
+        progressBar: banner1ProgressBar,
+        onPreview: () => updateBannerPreview(banner1Url, banner1PreviewWrap, banner1PreviewImg)
+      });
+    });
+
+    banner2FileInput.addEventListener("change", () => {
+      const file = banner2FileInput.files && banner2FileInput.files[0];
+      uploadToCloudinary(file, "image", {
+        input: banner2FileInput,
+        urlField: banner2Url,
+        status: banner2UploadStatus,
+        progressTrack: banner2ProgressTrack,
+        progressBar: banner2ProgressBar,
+        onPreview: () => updateBannerPreview(banner2Url, banner2PreviewWrap, banner2PreviewImg)
+      });
+    });
+
+    banner1Url.addEventListener("input", () => {
+      updateBannerPreview(banner1Url, banner1PreviewWrap, banner1PreviewImg);
+      if (bannersAlert.classList.contains("error")) hideBannersAlert();
+    });
+    banner2Url.addEventListener("input", () => {
+      updateBannerPreview(banner2Url, banner2PreviewWrap, banner2PreviewImg);
+      if (bannersAlert.classList.contains("error")) hideBannersAlert();
+    });
+    banner1PreviewImg.addEventListener("error", () => {
+      banner1PreviewWrap.classList.remove("visible");
+    });
+    banner2PreviewImg.addEventListener("error", () => {
+      banner2PreviewWrap.classList.remove("visible");
+    });
+    saveBannersBtn.addEventListener("click", guardarBanners);
+
     fotoFileInput.addEventListener("change", () => {
       const file = fotoFileInput.files && fotoFileInput.files[0];
       uploadToCloudinary(file, "image", {
@@ -1762,6 +2212,15 @@
 
     prodFotoUrl.addEventListener("input", updateFotoPreview);
     prodVideoUrl.addEventListener("input", updateVideoPreview);
+    fotoPreviewImg.addEventListener("error", () => {
+      fotoPreviewWrap.classList.remove("visible");
+    });
+
+    productForm.addEventListener("input", () => {
+      if (formAlert.classList.contains("error")) {
+        hideFormAlert();
+      }
+    });
 
     productForm.addEventListener("submit", guardarProducto);
     clearFormBtn.addEventListener("click", () => clearForm(false));
