@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Panel Admin | Tienda PMIC Reparaciones</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ff6a00">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/chip-logo-clean.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ==========================================================================
+       PMIC REPARACIONES — PANEL DE ADMINISTRACIÓN (Responsive Dark Tech)
+       Archivo 100% independiente
+       ========================================================================== */
+    :root {
+      --bg-deep: #050608;
+      --bg-main: #0a0c10;
+      --bg-card: #0f131b;
+      --bg-card-hover: #151b27;
+      --bg-input: #090c12;
+      --bg-glass: rgba(11, 14, 20, 0.9);
+
+      --orange-neon: #ff6a00;
+      --orange-light: #ff9d3b;
+      --orange-dark: #cc5200;
+      --orange-alpha-10: rgba(255, 106, 0, 0.10);
+      --orange-alpha-20: rgba(255, 106, 0, 0.22);
+
+      --cyan-tech: #00e5ff;
+      --cyan-alpha: rgba(0, 229, 255, 0.15);
+      --green-ok: #10b981;
+      --amber-warn: #f59e0b;
+      --red-danger: #ef4444;
+
+      --chrome-100: #ffffff;
+      --chrome-200: #e2e8f0;
+      --chrome-300: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dark: #64748b;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-tech: rgba(255, 106, 0, 0.35);
+      --glow-orange: 0 0 22px rgba(255, 106, 0, 0.3);
+
+      --font-heading: 'Rajdhani', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-logo: 'Orbitron', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --transition: 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--chrome-200);
+      font-family: var(--font-body);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .tech-bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 106, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 106, 0, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .container {
+      width: 94%;
+      max-width: 1360px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       HEADER
+       ========================================================================== */
+    .admin-header {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 70px;
+      padding: 0.6rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-chip-icon {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(255, 106, 0, 0.45));
+    }
+
+    .brand-chip-fallback {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--orange-neon);
+      color: #050608;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-logo);
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      font-weight: 800;
+      color: var(--chrome-100);
+      letter-spacing: 0.7px;
+    }
+
+    .brand-title span {
+      color: var(--orange-neon);
+    }
+
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--cyan-alpha);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan-tech);
+      margin-top: 2px;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--chrome-200);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+      border-color: var(--border-tech);
+      color: var(--orange-light);
+      background: var(--orange-alpha-10);
+    }
+
+    .nav-btn.primary {
+      border-color: var(--border-tech);
+      background: var(--orange-alpha-10);
+      color: var(--orange-light);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT (2 COLUMNAS EN PC, 1 EN MÓVIL)
+       ========================================================================== */
+    .admin-main {
+      padding: 1.6rem 0 3.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .config-warning {
+      display: none;
+      margin-bottom: 1.25rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.11);
+      color: #fde68a;
+      font-size: 0.88rem;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .config-warning.visible {
+      display: flex;
+    }
+
+    .config-warning i {
+      margin-top: 0.18rem;
+      flex-shrink: 0;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 490px) 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .panel-header {
+      padding: 1.05rem 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--chrome-100);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.4px;
+    }
+
+    .panel-title i {
+      color: var(--orange-neon);
+    }
+
+    .mode-badge {
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .mode-badge.editing {
+      background: var(--orange-alpha-20);
+      border-color: var(--orange-neon);
+      color: var(--orange-light);
+    }
+
+    .panel-body {
+      padding: 1.25rem;
+    }
+
+    /* ==========================================================================
+       FORMULARIO
+       ========================================================================== */
+    .admin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--chrome-300);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .form-label .req {
+      color: var(--orange-neon);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.72rem 0.88rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--chrome-100);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--orange-neon);
+      box-shadow: 0 0 0 3px var(--orange-alpha-10);
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-input {
+      padding-right: 2.75rem;
+    }
+
+    .toggle-pass-btn {
+      position: absolute;
+      right: 0.55rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .toggle-pass-btn:hover {
+      color: var(--orange-light);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Bloque de subida Cloudinary */
+    .media-upload-box {
+      padding: 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .file-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 9px;
+      border: 1px dashed var(--border-tech);
+      background: var(--orange-alpha-10);
+      color: var(--orange-light);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .file-upload-label:hover {
+      background: var(--orange-alpha-20);
+      border-color: var(--orange-neon);
+    }
+
+    .file-upload-label input[type="file"] {
+      display: none;
+    }
+
+    .upload-status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .upload-status.ok {
+      color: #6ee7b7;
+    }
+
+    .upload-status.err {
+      color: #fca5a5;
+    }
+
+    .upload-progress-track {
+      display: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .upload-progress-track.active {
+      display: block;
+    }
+
+    .upload-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange-neon), var(--cyan-tech));
+      transition: width 0.15s ease;
+    }
+
+    .media-preview-wrap {
+      display: none;
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #050608;
+      max-height: 180px;
+    }
+
+    .media-preview-wrap.visible {
+      display: block;
+    }
+
+    .media-preview-wrap img,
+    .media-preview-wrap video {
+      width: 100%;
+      max-height: 180px;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+
+    /* Alertas del formulario */
+    .form-alert {
+      display: none;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .form-alert.visible {
+      display: flex;
+    }
+
+    .form-alert.success {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .form-alert.error {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.25rem;
+    }
+
+    .btn-save {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.82rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: linear-gradient(135deg, var(--orange-neon), var(--orange-dark));
+      color: #050608;
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .btn-save:hover:not(:disabled) {
+      filter: brightness(1.1);
+      box-shadow: var(--glow-orange);
+      transform: translateY(-1px);
+    }
+
+    .btn-save:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-clear {
+      padding: 0.82rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--chrome-200);
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .btn-clear:hover {
+      border-color: var(--border-tech);
+      color: var(--orange-light);
+      background: var(--orange-alpha-10);
+    }
+
+    /* ==========================================================================
+       LISTA DE PRODUCTOS ACTUALES
+       ========================================================================== */
+    .list-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .list-search {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .list-search i {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dark);
+      font-size: 0.86rem;
+    }
+
+    .list-search input {
+      width: 100%;
+      padding: 0.62rem 0.85rem 0.62rem 2.3rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--chrome-100);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .list-search input:focus {
+      border-color: var(--orange-neon);
+    }
+
+    .refresh-list-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--chrome-200);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .refresh-list-btn:hover {
+      border-color: var(--border-tech);
+      color: var(--orange-light);
+    }
+
+    .refresh-list-btn.spinning i {
+      animation: spin 0.9s linear infinite;
+    }
+
+    .stats-strip {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .stat-chip {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .stat-chip strong {
+      color: var(--chrome-100);
+    }
+
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .admin-product-row {
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      gap: 0.9rem;
+      align-items: center;
+      padding: 0.8rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      transition: var(--transition);
+    }
+
+    .admin-product-row:hover {
+      border-color: var(--border-tech);
+      background: #0d111a;
+    }
+
+    .admin-product-row.is-editing {
+      border-color: var(--orange-neon);
+      box-shadow: 0 0 0 1px var(--orange-neon);
+    }
+
+    .row-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: #06080c;
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dark);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .row-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .row-name {
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--chrome-100);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-cat {
+      background: var(--orange-alpha-10);
+      color: var(--orange-light);
+      border: 1px solid rgba(255, 106, 0, 0.25);
+    }
+
+    .badge-stock-ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-stock-low {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-stock-zero {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .badge-active-si {
+      background: rgba(0, 229, 255, 0.14);
+      color: var(--cyan-tech);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+
+    .badge-active-no {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .row-price {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--chrome-100);
+    }
+
+    .edit-btn {
+      padding: 0.54rem 0.9rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-tech);
+      background: var(--orange-alpha-10);
+      color: var(--orange-light);
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .edit-btn:hover {
+      background: var(--orange-neon);
+      border-color: var(--orange-neon);
+      color: #050608;
+    }
+
+    .list-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .list-state i {
+      font-size: 2rem;
+      color: var(--orange-neon);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .admin-product-row {
+        grid-template-columns: 52px 1fr;
+      }
+      .row-thumb {
+        width: 52px;
+        height: 52px;
+      }
+      .edit-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
+      }
+      .nav-btn span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tech-bg-grid" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <img
+          src="assets/chip-logo-clean.png"
+          alt="PMIC Logo"
+          class="brand-chip-icon"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+        >
+        <span class="brand-chip-fallback" aria-hidden="true"><i class="fa-solid fa-microchip"></i></span>
+        <div>
+          <div class="brand-title">PMIC <span>ADMIN</span></div>
+          <div class="admin-pill"><i class="fa-solid fa-lock"></i> Gestión de Tienda</div>
+        </div>
+      </div>
+
+      <div class="header-links">
+        <a href="tienda.html" class="nav-btn primary" title="Ver la tienda online">
+          <i class="fa-solid fa-store"></i>
+          <span>Ver Tienda</span>
+        </a>
+        <a href="index.html" class="nav-btn" title="Volver al sitio principal">
+          <i class="fa-solid fa-house"></i>
+          <span>Web Principal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <div id="configWarning" class="config-warning" role="alert">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div id="configWarningText"></div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- COLUMNA 1: FORMULARIO -->
+        <section class="panel-card" id="formPanel">
+          <div class="panel-header">
+            <h1 class="panel-title">
+              <i class="fa-solid fa-box-open"></i> Cargar / Editar Producto
+            </h1>
+            <span id="formModeBadge" class="mode-badge">Nuevo producto</span>
+          </div>
+
+          <div class="panel-body">
+            <form id="productForm" class="admin-form" novalidate>
+              <input type="hidden" id="prodId" value="">
+
+              <div id="formAlert" class="form-alert" role="alert">
+                <i id="formAlertIcon" class="fa-solid fa-circle-info"></i>
+                <div id="formAlertText"></div>
+              </div>
+
+              <!-- Clave de administrador -->
+              <div class="form-group">
+                <label class="form-label" for="adminClave">
+                  <span>Clave de administrador <span class="req">*</span></span>
+                </label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="adminClave"
+                    class="form-input"
+                    placeholder="Ingresá tu clave de administrador"
+                    autocomplete="current-password"
+                    required
+                  >
+                  <button type="button" id="togglePassBtn" class="toggle-pass-btn" aria-label="Mostrar u ocultar clave">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Nombre -->
+              <div class="form-group">
+                <label class="form-label" for="prodNombre">
+                  <span>Nombre del producto <span class="req">*</span></span>
+                </label>
+                <input
+                  type="text"
+                  id="prodNombre"
+                  class="form-input"
+                  placeholder="Ej: Cargador Original Turbo 33W USB-C"
+                  required
+                >
+              </div>
+
+              <!-- Categoría y Estado -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="prodCategoria">
+                    <span>Categoría <span class="req">*</span></span>
+                  </label>
+                  <select id="prodCategoria" class="form-select" required>
+                    <option value="Cargadores">Cargadores</option>
+                    <option value="Cables">Cables</option>
+                    <option value="Joysticks">Joysticks</option>
+                    <option value="Auriculares">Auriculares</option>
+                    <option value="Otros">Otros</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prodActivo">
+                    <span>Estado (Visible) <span class="req">*</span></span>
+                  </label>
+                  <select id="prodActivo" class="form-select" required>
+                    <option value="SI">SI (Activo en tienda)</option>
+                    <option value="NO">NO (Oculto)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Precio y Stock -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="prodPrecio">
+                    <span>Precio (ARS $) <span class="req">*</span></span>
+                  </label>
+                  <input
+                    type="number"
+                    id="prodPrecio"
+                    class="form-input"
+                    placeholder="Ej: 25000"
+                    min="0"
+                    step="1"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prodStock">
+                    <span>Stock disponible <span class="req">*</span></span>
+                  </label>
+                  <input
+                    type="number"
+                    id="prodStock"
+                    class="form-input"
+                    placeholder="Ej: 10"
+                    min="0"
+                    step="1"
+                    required
+                  >
+                </div>
+              </div>
+
+              <!-- Descripción -->
+              <div class="form-group">
+                <label class="form-label" for="prodDescripcion">
+                  <span>Descripción corta</span>
+                </label>
+                <textarea
+                  id="prodDescripcion"
+                  class="form-textarea"
+                  placeholder="Detalles clave, compatibilidad, potencia, largo del cable, etc."
+                ></textarea>
+              </div>
+
+              <!-- Subida de Foto -->
+              <div class="form-group">
+                <label class="form-label" for="prodFotoUrl">
+                  <span>Foto del producto</span>
+                </label>
+                <div class="media-upload-box">
+                  <div class="upload-row">
+                    <label class="file-upload-label">
+                      <i class="fa-solid fa-cloud-arrow-up"></i> Subir imagen
+                      <input type="file" id="fotoFileInput" accept="image/*">
+                    </label>
+                    <span id="fotoUploadStatus" class="upload-status">Podés subir un archivo o pegar una URL abajo.</span>
+                  </div>
+
+                  <div id="fotoProgressTrack" class="upload-progress-track">
+                    <div id="fotoProgressBar" class="upload-progress-bar"></div>
+                  </div>
+
+                  <input
+                    type="text"
+                    inputmode="url"
+                    id="prodFotoUrl"
+                    class="form-input"
+                    placeholder="https://... (URL directa de la foto)"
+                  >
+
+                  <div id="fotoPreviewWrap" class="media-preview-wrap">
+                    <img id="fotoPreviewImg" src="" alt="Vista previa de foto">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subida de Video -->
+              <div class="form-group">
+                <label class="form-label" for="prodVideoUrl">
+                  <span>Video del producto (opcional)</span>
+                </label>
+                <div class="media-upload-box">
+                  <div class="upload-row">
+                    <label class="file-upload-label">
+                      <i class="fa-solid fa-film"></i> Subir video
+                      <input type="file" id="videoFileInput" accept="video/*">
+                    </label>
+                    <span id="videoUploadStatus" class="upload-status">Opcional: subí un clip corto o pegá una URL.</span>
+                  </div>
+
+                  <div id="videoProgressTrack" class="upload-progress-track">
+                    <div id="videoProgressBar" class="upload-progress-bar"></div>
+                  </div>
+
+                  <input
+                    type="text"
+                    inputmode="url"
+                    id="prodVideoUrl"
+                    class="form-input"
+                    placeholder="https://... (URL directa del video o YouTube)"
+                  >
+
+                  <div id="videoPreviewWrap" class="media-preview-wrap">
+                    <video id="videoPreviewPlayer" controls playsinline muted preload="metadata"></video>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Botones -->
+              <div class="form-actions">
+                <button type="submit" id="saveBtn" class="btn-save">
+                  <i class="fa-solid fa-floppy-disk"></i> Guardar Producto
+                </button>
+                <button type="button" id="clearFormBtn" class="btn-clear">
+                  <i class="fa-solid fa-eraser"></i> Limpiar formulario / Nuevo
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- COLUMNA 2: LISTA DE PRODUCTOS -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <i class="fa-solid fa-boxes-stacked"></i> Productos Actuales
+            </h2>
+            <button type="button" id="refreshListBtn" class="refresh-list-btn">
+              <i class="fa-solid fa-arrows-rotate"></i> Actualizar lista
+            </button>
+          </div>
+
+          <div class="panel-body">
+            <div class="list-toolbar">
+              <div class="list-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="text"
+                  id="listSearchInput"
+                  placeholder="Filtrar por nombre o categoría..."
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div id="statsStrip" class="stats-strip"></div>
+            <div id="productsList" class="products-list">
+              <div class="list-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Cargando productos...
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN PRINCIPAL
+    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbwIYx9CdNFGTzkaMEomxllzX-qJenT6uMX4xde1QiJwqpKNt3o4q2-A_hfEHgQUQS0T/exec";
+    const WHATSAPP_NUMERO = "5492954274960";
+    const CLOUDINARY_CLOUD_NAME = "";
+    const CLOUDINARY_PRESET = "";
+
+    // =========================================================================
+    // ESTADO Y REFERENCIAS DOM
+    // =========================================================================
+    const ADMIN_KEY_SESSION = "pmic_admin_clave_tmp";
+    const VALID_CATEGORIES = ["Cargadores", "Cables", "Joysticks", "Auriculares", "Otros"];
+
+    let productos = [];
+    let editingId = "";
+    let isSaving = false;
+    let activeUploads = 0;
+
+    const configWarning = document.getElementById("configWarning");
+    const configWarningText = document.getElementById("configWarningText");
+    const formPanel = document.getElementById("formPanel");
+    const formModeBadge = document.getElementById("formModeBadge");
+    const productForm = document.getElementById("productForm");
+    const formAlert = document.getElementById("formAlert");
+    const formAlertIcon = document.getElementById("formAlertIcon");
+    const formAlertText = document.getElementById("formAlertText");
+
+    const prodId = document.getElementById("prodId");
+    const adminClave = document.getElementById("adminClave");
+    const togglePassBtn = document.getElementById("togglePassBtn");
+    const prodNombre = document.getElementById("prodNombre");
+    const prodCategoria = document.getElementById("prodCategoria");
+    const prodActivo = document.getElementById("prodActivo");
+    const prodPrecio = document.getElementById("prodPrecio");
+    const prodStock = document.getElementById("prodStock");
+    const prodDescripcion = document.getElementById("prodDescripcion");
+    const prodFotoUrl = document.getElementById("prodFotoUrl");
+    const prodVideoUrl = document.getElementById("prodVideoUrl");
+
+    const fotoFileInput = document.getElementById("fotoFileInput");
+    const fotoUploadStatus = document.getElementById("fotoUploadStatus");
+    const fotoProgressTrack = document.getElementById("fotoProgressTrack");
+    const fotoProgressBar = document.getElementById("fotoProgressBar");
+    const fotoPreviewWrap = document.getElementById("fotoPreviewWrap");
+    const fotoPreviewImg = document.getElementById("fotoPreviewImg");
+
+    const videoFileInput = document.getElementById("videoFileInput");
+    const videoUploadStatus = document.getElementById("videoUploadStatus");
+    const videoProgressTrack = document.getElementById("videoProgressTrack");
+    const videoProgressBar = document.getElementById("videoProgressBar");
+    const videoPreviewWrap = document.getElementById("videoPreviewWrap");
+    const videoPreviewPlayer = document.getElementById("videoPreviewPlayer");
+
+    const saveBtn = document.getElementById("saveBtn");
+    const clearFormBtn = document.getElementById("clearFormBtn");
+    const refreshListBtn = document.getElementById("refreshListBtn");
+    const listSearchInput = document.getElementById("listSearchInput");
+    const statsStrip = document.getElementById("statsStrip");
+    const productsList = document.getElementById("productsList");
+
+    // =========================================================================
+    // UTILIDADES
+    // =========================================================================
+    function isPlaceholder(value) {
+      if (!value) return true;
+      const trimmed = String(value).trim();
+      return trimmed === "" || (trimmed.startsWith("[") && trimmed.endsWith("]"));
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatARS(amount) {
+      const num = Number(amount);
+      if (!Number.isFinite(num)) return "$ 0";
+      return new Intl.NumberFormat("es-AR", {
+        style: "currency",
+        currency: "ARS",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).format(num);
+    }
+
+    function parseSafeNumber(val, fallback = 0) {
+      if (typeof val === "number" && Number.isFinite(val)) return val;
+      const direct = Number(val);
+      if (Number.isFinite(direct)) return direct;
+      const cleaned = Number(String(val ?? "").replace(/[$\s]/g, "").replace(",", "."));
+      return Number.isFinite(cleaned) ? cleaned : fallback;
+    }
+
+    function normalizeProduct(raw, index) {
+      const id = String(raw.id ?? raw.ID ?? `prod-${index + 1}`).trim();
+      const nombre = String(raw.nombre ?? raw.Nombre ?? "Sin nombre").trim();
+      const catRaw = String(raw.categoria ?? raw.Categoria ?? "Otros").trim();
+      const categoria = VALID_CATEGORIES.includes(catRaw) ? catRaw : "Otros";
+      const precio = parseSafeNumber(raw.precio ?? raw.Precio, 0);
+      const stock = parseSafeNumber(raw.stock ?? raw.Stock, 0);
+      const descripcion = String(raw.descripcion ?? raw.Descripcion ?? "").trim();
+      const foto_url = String(raw.foto_url ?? raw.Foto_URL ?? raw.imagen_url ?? raw.foto ?? raw.imagen ?? "").trim();
+      const video_url = String(raw.video_url ?? raw.Video_URL ?? raw.video ?? "").trim();
+      const activoRaw = String(raw.activo ?? raw.Activo ?? "SI").trim().toUpperCase();
+      const activo = activoRaw === "NO" ? "NO" : "SI";
+
+      return {
+        id,
+        nombre,
+        categoria,
+        precio: precio >= 0 ? precio : 0,
+        stock: Math.max(0, Math.floor(stock)),
+        descripcion,
+        foto_url,
+        video_url,
+        activo
+      };
+    }
+
+    function extractProductsArray(payload) {
+      if (Array.isArray(payload)) return payload;
+      if (payload && Array.isArray(payload.productos)) return payload.productos;
+      if (payload && Array.isArray(payload.data)) return payload.data;
+      if (payload && Array.isArray(payload.items)) return payload.items;
+      return [];
+    }
+
+    function showFormAlert(message, type = "error") {
+      formAlertText.textContent = message;
+      formAlert.className = `form-alert visible ${type}`;
+      formAlertIcon.className = type === "success"
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-circle-exclamation";
+    }
+
+    function hideFormAlert() {
+      formAlert.className = "form-alert";
+      formAlertText.textContent = "";
+    }
+
+    function isCloudinaryConfigured() {
+      return !isPlaceholder(CLOUDINARY_CLOUD_NAME) && !isPlaceholder(CLOUDINARY_PRESET);
+    }
+
+    function resetUploadHints() {
+      if (isCloudinaryConfigured()) {
+        fotoUploadStatus.textContent = "Podés subir un archivo o pegar una URL abajo.";
+        videoUploadStatus.textContent = "Opcional: subí un clip corto o pegá una URL.";
+      } else {
+        fotoUploadStatus.textContent = "Modo URL manual activo: pegá el link de la foto abajo (Cloudinary opcional).";
+        videoUploadStatus.textContent = "Modo URL manual activo: pegá el link del video abajo (Cloudinary opcional).";
+      }
+      fotoUploadStatus.className = "upload-status";
+      videoUploadStatus.className = "upload-status";
+    }
+
+    function checkConfigWarnings() {
+      if (isPlaceholder(API_URL)) {
+        configWarningText.innerHTML = "<div>• API_URL no está configurada (necesaria para leer y guardar productos).</div>";
+        configWarning.classList.add("visible");
+      } else {
+        configWarning.classList.remove("visible");
+      }
+      resetUploadHints();
+    }
+
+    // =========================================================================
+    // VISTAS PREVIAS Y SUBIDA A CLOUDINARY
+    // =========================================================================
+    function updateFotoPreview() {
+      const url = prodFotoUrl.value.trim();
+      const isValidPreviewUrl = /^(https?:\/\/|assets\/|\.\/|\/)/i.test(url);
+      if (url && isValidPreviewUrl) {
+        fotoPreviewImg.src = url;
+        fotoPreviewWrap.classList.add("visible");
+      } else {
+        fotoPreviewImg.removeAttribute("src");
+        fotoPreviewWrap.classList.remove("visible");
+      }
+    }
+
+    function updateVideoPreview() {
+      const url = prodVideoUrl.value.trim();
+      const isValidPreviewUrl = /^(https?:\/\/|assets\/|\.\/|\/)/i.test(url);
+      const isDirectVideo = /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url) || url.includes("res.cloudinary.com");
+      if (url && isValidPreviewUrl && isDirectVideo) {
+        videoPreviewPlayer.src = url;
+        videoPreviewWrap.classList.add("visible");
+      } else {
+        videoPreviewPlayer.pause();
+        videoPreviewPlayer.removeAttribute("src");
+        videoPreviewPlayer.load();
+        videoPreviewWrap.classList.remove("visible");
+      }
+    }
+
+    function uploadToCloudinary(file, resourceType, ui) {
+      if (!file) return;
+
+      if (!isCloudinaryConfigured()) {
+        ui.status.textContent = "Cloudinary aún no está configurado: pegá la URL manualmente en el campo de abajo para guardar sin problemas.";
+        ui.status.className = "upload-status";
+        ui.input.value = "";
+        ui.urlField.focus();
+        return;
+      }
+
+      const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME.trim())}/${resourceType}/upload`;
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_PRESET.trim());
+
+      activeUploads += 1;
+      saveBtn.disabled = true;
+      ui.progressTrack.classList.add("active");
+      ui.progressBar.style.width = "0%";
+      ui.status.textContent = `Subiendo ${file.name}...`;
+      ui.status.className = "upload-status";
+
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", endpoint, true);
+
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          ui.progressBar.style.width = `${pct}%`;
+          ui.status.textContent = `Subiendo... ${pct}%`;
+        }
+      };
+
+      xhr.onload = () => {
+        activeUploads = Math.max(0, activeUploads - 1);
+        saveBtn.disabled = isSaving || activeUploads > 0;
+        ui.progressTrack.classList.remove("active");
+        ui.input.value = "";
+
+        try {
+          const data = JSON.parse(xhr.responseText);
+          if (xhr.status >= 200 && xhr.status < 300 && data.secure_url) {
+            ui.urlField.value = data.secure_url;
+            ui.status.textContent = "Archivo subido correctamente a Cloudinary.";
+            ui.status.className = "upload-status ok";
+            ui.onPreview();
+          } else {
+            const msg = (data && data.error && data.error.message) || `Error HTTP ${xhr.status}`;
+            ui.status.textContent = `Error al subir: ${msg}`;
+            ui.status.className = "upload-status err";
+          }
+        } catch (_) {
+          ui.status.textContent = "Error al interpretar la respuesta de Cloudinary.";
+          ui.status.className = "upload-status err";
+        }
+      };
+
+      xhr.onerror = () => {
+        activeUploads = Math.max(0, activeUploads - 1);
+        saveBtn.disabled = isSaving || activeUploads > 0;
+        ui.progressTrack.classList.remove("active");
+        ui.input.value = "";
+        ui.status.textContent = "Error de red al subir a Cloudinary.";
+        ui.status.className = "upload-status err";
+      };
+
+      xhr.send(formData);
+    }
+
+    // =========================================================================
+    // CARGAR Y RENDERIZAR LISTA DE PRODUCTOS
+    // =========================================================================
+    async function cargarProductos() {
+      if (isPlaceholder(API_URL)) {
+        productos = [];
+        statsStrip.innerHTML = "";
+        productsList.innerHTML = `
+          <div class="list-state">
+            <i class="fa-solid fa-plug-circle-exclamation"></i>
+            Configurá <strong>API_URL</strong> en admin.html para ver y editar tus productos.
+          </div>
+        `;
+        return;
+      }
+
+      refreshListBtn.classList.add("spinning");
+      refreshListBtn.disabled = true;
+
+      try {
+        const separator = API_URL.includes("?") ? "&" : "?";
+        const response = await fetch(`${API_URL}${separator}_t=${Date.now()}`, {
+          method: "GET",
+          redirect: "follow"
+        });
+
+        if (!response.ok) {
+          if (response.status === 401 || response.status === 403) {
+            throw new Error("Acceso denegado (403). Revisá que Google Apps Script esté publicado con acceso para 'Cualquier persona'.");
+          }
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const rawText = await response.text();
+        let data = null;
+        try {
+          data = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Google Apps Script no devolvió JSON válido. Verificá los permisos de publicación ('Cualquier persona').");
+        }
+        if (data && data.ok === false) {
+          throw new Error(data.error || data.mensaje || "No se pudo leer la lista.");
+        }
+
+        productos = extractProductsArray(data).map(normalizeProduct);
+        renderProductsList();
+      } catch (err) {
+        console.error("Error cargando productos en admin:", err);
+        productsList.innerHTML = `
+          <div class="list-state">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Error al cargar los productos (${escapeHtml(err.message)}).
+          </div>
+        `;
+      } finally {
+        refreshListBtn.classList.remove("spinning");
+        refreshListBtn.disabled = false;
+      }
+    }
+
+    function renderProductsList() {
+      const term = listSearchInput.value.trim().toLowerCase();
+      const filtered = productos.filter((p) => {
+        if (!term) return true;
+        return (
+          p.nombre.toLowerCase().includes(term) ||
+          p.categoria.toLowerCase().includes(term) ||
+          p.id.toLowerCase().includes(term)
+        );
+      });
+
+      const totalCount = productos.length;
+      const activeCount = productos.filter((p) => p.activo === "SI").length;
+      const noStockCount = productos.filter((p) => p.stock <= 0).length;
+
+      statsStrip.innerHTML = `
+        <span class="stat-chip">Total: <strong>${totalCount}</strong></span>
+        <span class="stat-chip">Activos: <strong>${activeCount}</strong></span>
+        <span class="stat-chip">Sin stock: <strong>${noStockCount}</strong></span>
+      `;
+
+      if (filtered.length === 0) {
+        productsList.innerHTML = `
+          <div class="list-state">
+            <i class="fa-solid fa-box-open"></i>
+            ${productos.length === 0
+              ? "Todavía no hay productos cargados. Usá el formulario para crear el primero."
+              : "No hay productos que coincidan con tu búsqueda."}
+          </div>
+        `;
+        return;
+      }
+
+      productsList.innerHTML = filtered.map((p) => {
+        const stockClass = p.stock <= 0
+          ? "badge-stock-zero"
+          : p.stock <= 3
+            ? "badge-stock-low"
+            : "badge-stock-ok";
+        const stockLabel = p.stock <= 0 ? "Sin stock" : `Stock: ${p.stock}`;
+        const activeClass = p.activo === "SI" ? "badge-active-si" : "badge-active-no";
+        const activeLabel = p.activo === "SI" ? "Activo (SI)" : "Oculto (NO)";
+        const isEditingRow = editingId && editingId === p.id;
+
+        const thumbHtml = p.foto_url
+          ? `<img src="${escapeHtml(p.foto_url)}" alt="${escapeHtml(p.nombre)}" loading="lazy" onerror="this.parentElement.innerHTML='<i class=&quot;fa-solid fa-image&quot;></i>';">`
+          : `<i class="fa-solid fa-microchip"></i>`;
+
+        return `
+          <div class="admin-product-row ${isEditingRow ? "is-editing" : ""}">
+            <div class="row-thumb">${thumbHtml}</div>
+            <div class="row-info">
+              <div class="row-name" title="${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)}</div>
+              <div class="row-meta">
+                <span class="row-price">${formatARS(p.precio)}</span>
+                <span class="badge badge-cat">${escapeHtml(p.categoria)}</span>
+                <span class="badge ${stockClass}">${stockLabel}</span>
+                <span class="badge ${activeClass}">${activeLabel}</span>
+                ${p.video_url ? `<span title="Tiene video"><i class="fa-solid fa-video" style="color:#00e5ff;"></i></span>` : ""}
+              </div>
+            </div>
+            <button type="button" class="edit-btn" data-edit-id="${escapeHtml(p.id)}">
+              <i class="fa-solid fa-pen-to-square"></i> Editar
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // CARGAR EN FORMULARIO / LIMPIAR / GUARDAR PRODUCTO
+    // =========================================================================
+    function loadProductIntoForm(productId) {
+      const p = productos.find((item) => item.id === productId);
+      if (!p) return;
+
+      editingId = p.id;
+      prodId.value = p.id;
+      prodNombre.value = p.nombre;
+      prodCategoria.value = VALID_CATEGORIES.includes(p.categoria) ? p.categoria : "Otros";
+      prodPrecio.value = String(p.precio);
+      prodStock.value = String(p.stock);
+      prodDescripcion.value = p.descripcion;
+      prodFotoUrl.value = p.foto_url;
+      prodVideoUrl.value = p.video_url;
+      prodActivo.value = p.activo === "NO" ? "NO" : "SI";
+
+      fotoUploadStatus.textContent = "URL actual cargada. Podés subir una nueva foto para reemplazarla.";
+      fotoUploadStatus.className = "upload-status";
+      videoUploadStatus.textContent = "URL actual cargada. Podés subir un nuevo video para reemplazarlo.";
+      videoUploadStatus.className = "upload-status";
+
+      updateFotoPreview();
+      updateVideoPreview();
+
+      formModeBadge.textContent = `Editando ID: ${p.id}`;
+      formModeBadge.classList.add("editing");
+      hideFormAlert();
+      renderProductsList();
+
+      formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      prodNombre.focus();
+    }
+
+    function clearForm(keepAlert = false) {
+      const savedClave = adminClave.value;
+      editingId = "";
+      productForm.reset();
+      prodId.value = "";
+      adminClave.value = savedClave;
+      prodCategoria.value = "Cargadores";
+      prodActivo.value = "SI";
+
+      resetUploadHints();
+
+      updateFotoPreview();
+      updateVideoPreview();
+
+      formModeBadge.textContent = "Nuevo producto";
+      formModeBadge.classList.remove("editing");
+      if (!keepAlert) hideFormAlert();
+      renderProductsList();
+    }
+
+    async function guardarProducto(event) {
+      event.preventDefault();
+      hideFormAlert();
+
+      if (activeUploads > 0) {
+        showFormAlert("Esperá a que termine la subida del archivo antes de guardar.", "error");
+        return;
+      }
+
+      if (isPlaceholder(API_URL)) {
+        showFormAlert("Falta configurar API_URL en admin.html antes de guardar productos.", "error");
+        return;
+      }
+
+      const clave = adminClave.value.trim();
+      const id = prodId.value.trim();
+      const nombre = prodNombre.value.trim();
+      const categoria = prodCategoria.value;
+      const precio = Number(prodPrecio.value);
+      const stock = Number(prodStock.value);
+      const descripcion = prodDescripcion.value.trim();
+      const foto_url = prodFotoUrl.value.trim();
+      const video_url = prodVideoUrl.value.trim();
+      const activo = prodActivo.value === "NO" ? "NO" : "SI";
+
+      if (!clave) {
+        showFormAlert("Ingresá la clave de administrador.", "error");
+        adminClave.focus();
+        return;
+      }
+
+      if (!nombre) {
+        showFormAlert("Ingresá el nombre del producto.", "error");
+        prodNombre.focus();
+        return;
+      }
+
+      if (prodPrecio.value === "" || !Number.isFinite(precio) || precio < 0) {
+        showFormAlert("Ingresá un precio válido (mayor o igual a 0).", "error");
+        prodPrecio.focus();
+        return;
+      }
+
+      if (prodStock.value === "" || !Number.isFinite(stock) || stock < 0) {
+        showFormAlert("Ingresá un stock válido (0 o más).", "error");
+        prodStock.focus();
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(ADMIN_KEY_SESSION, clave);
+      } catch (_) {
+        // Ignorar si sessionStorage no está disponible
+      }
+
+      const payload = {
+        accion: "guardar_producto",
+        clave: clave,
+        password: clave,
+        id: id,
+        nombre: nombre,
+        categoria: categoria,
+        precio: precio,
+        stock: Math.floor(stock),
+        descripcion: descripcion,
+        foto_url: foto_url,
+        video_url: video_url,
+        activo: activo
+      };
+
+      isSaving = true;
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Guardando...`;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        const rawText = await response.text();
+        let result = null;
+        try {
+          result = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Respuesta inválida del servidor. Revisá tu Google Apps Script.");
+        }
+
+        if (result && result.ok === true) {
+          const successMsg = id
+            ? `Producto "${nombre}" actualizado correctamente.`
+            : `Producto "${nombre}" creado correctamente.`;
+          showFormAlert(successMsg, "success");
+          clearForm(true);
+          await cargarProductos();
+        } else {
+          const errMsg = (result && (result.error || result.mensaje || result.message))
+            || "No se pudo guardar el producto. Verificá la clave de administrador.";
+          showFormAlert(errMsg, "error");
+        }
+      } catch (err) {
+        console.error("Error guardando producto:", err);
+        showFormAlert(
+          err.message || "Error de conexión al guardar el producto.",
+          "error"
+        );
+      } finally {
+        isSaving = false;
+        saveBtn.disabled = activeUploads > 0;
+        saveBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Guardar Producto`;
+      }
+    }
+
+    // =========================================================================
+    // EVENTOS E INICIALIZACIÓN
+    // =========================================================================
+    togglePassBtn.addEventListener("click", () => {
+      const isHidden = adminClave.type === "password";
+      adminClave.type = isHidden ? "text" : "password";
+      togglePassBtn.innerHTML = isHidden
+        ? `<i class="fa-solid fa-eye-slash"></i>`
+        : `<i class="fa-solid fa-eye"></i>`;
+    });
+
+    fotoFileInput.addEventListener("change", () => {
+      const file = fotoFileInput.files && fotoFileInput.files[0];
+      uploadToCloudinary(file, "image", {
+        input: fotoFileInput,
+        urlField: prodFotoUrl,
+        status: fotoUploadStatus,
+        progressTrack: fotoProgressTrack,
+        progressBar: fotoProgressBar,
+        onPreview: updateFotoPreview
+      });
+    });
+
+    videoFileInput.addEventListener("change", () => {
+      const file = videoFileInput.files && videoFileInput.files[0];
+      uploadToCloudinary(file, "video", {
+        input: videoFileInput,
+        urlField: prodVideoUrl,
+        status: videoUploadStatus,
+        progressTrack: videoProgressTrack,
+        progressBar: videoProgressBar,
+        onPreview: updateVideoPreview
+      });
+    });
+
+    prodFotoUrl.addEventListener("input", updateFotoPreview);
+    prodVideoUrl.addEventListener("input", updateVideoPreview);
+
+    productForm.addEventListener("submit", guardarProducto);
+    clearFormBtn.addEventListener("click", () => clearForm(false));
+    refreshListBtn.addEventListener("click", cargarProductos);
+    listSearchInput.addEventListener("input", renderProductsList);
+
+    productsList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-edit-id]");
+      if (!btn) return;
+      loadProductIntoForm(btn.getAttribute("data-edit-id"));
+    });
+
+    // Restaurar clave guardada temporalmente en la pestaña actual
+    try {
+      const savedSessionKey = sessionStorage.getItem(ADMIN_KEY_SESSION);
+      if (savedSessionKey) adminClave.value = savedSessionKey;
+    } catch (_) {
+      // Ignorar
+    }
+
+    checkConfigWarnings();
+    cargarProductos();
+  </script>
+</body>
+</html>
