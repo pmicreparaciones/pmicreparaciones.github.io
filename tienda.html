@@ -399,9 +399,16 @@
       position: relative;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid var(--border-light);
-      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       background: var(--bg-surface);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hero-carousel:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 106, 0, 0.24);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.11), 0 4px 10px rgba(255, 106, 0, 0.08);
     }
 
     .hero-carousel::before {
@@ -634,11 +641,18 @@
       display: flex;
       flex-direction: column;
       gap: 1.15rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
       border-radius: var(--radius-md);
-      padding: 1.25rem 1.35rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.3rem 1.4rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .controls-bar:hover,
+    .controls-bar:focus-within {
+      border-color: rgba(245, 158, 11, 0.28);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.085), 0 2px 6px rgba(255, 106, 0, 0.06), inset 0 1px 0 #ffffff;
     }
 
     .search-row {
@@ -759,7 +773,7 @@
     .cat-pill {
       padding: 0.56rem 1.12rem;
       border-radius: 999px;
-      border: 1px solid var(--border-light);
+      border: 1px solid rgba(15, 23, 42, 0.10);
       background: #ffffff;
       color: var(--text-primary);
       font-family: var(--font-heading);
@@ -771,11 +785,16 @@
       display: inline-flex;
       align-items: center;
       gap: 0.46rem;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.055), 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     .cat-pill:hover {
       transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.09);
+    }
+
+    .cat-pill:active {
+      transform: translateY(0);
     }
 
     /* Colores distintivos por categoría sobre tema claro */
@@ -849,6 +868,76 @@
     }
     .cat-pill[data-category="Auriculares"].active i { color: #ffffff; }
 
+    .cat-pill[data-category="Cable HDMI"] i { color: #4f46e5; }
+    .cat-pill[data-category="Cable HDMI"]:hover {
+      border-color: #818cf8;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .cat-pill[data-category="Cable HDMI"].active {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      border-color: #4338ca;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.30);
+    }
+    .cat-pill[data-category="Cable HDMI"].active i { color: #ffffff; }
+
+    .cat-pill[data-category="Cable de red"] i { color: #0d9488; }
+    .cat-pill[data-category="Cable de red"]:hover {
+      border-color: #2dd4bf;
+      background: #f0fdfa;
+      color: #115e59;
+    }
+    .cat-pill[data-category="Cable de red"].active {
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.30);
+    }
+    .cat-pill[data-category="Cable de red"].active i { color: #ffffff; }
+
+    .cat-pill[data-category="Mouse y teclados"] i { color: #2563eb; }
+    .cat-pill[data-category="Mouse y teclados"]:hover {
+      border-color: #60a5fa;
+      background: #eff6ff;
+      color: #1e40af;
+    }
+    .cat-pill[data-category="Mouse y teclados"].active {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.30);
+    }
+    .cat-pill[data-category="Mouse y teclados"].active i { color: #ffffff; }
+
+    .cat-pill[data-category="Cables PS"] i { color: #6366f1; }
+    .cat-pill[data-category="Cables PS"]:hover {
+      border-color: #a5b4fc;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .cat-pill[data-category="Cables PS"].active {
+      background: linear-gradient(135deg, #4338ca, #7c3aed);
+      border-color: #3730a3;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.30);
+    }
+    .cat-pill[data-category="Cables PS"].active i { color: #ffffff; }
+
+    .cat-pill[data-category="Parlantes"] i { color: #c026d3; }
+    .cat-pill[data-category="Parlantes"]:hover {
+      border-color: #e879f9;
+      background: #fdf4ff;
+      color: #86198f;
+    }
+    .cat-pill[data-category="Parlantes"].active {
+      background: linear-gradient(135deg, #c026d3, #d946ef);
+      border-color: #a21caf;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(192, 38, 211, 0.30);
+    }
+    .cat-pill[data-category="Parlantes"].active i { color: #ffffff; }
+
     .cat-pill[data-category="Otros"] i { color: #e11d48; }
     .cat-pill[data-category="Otros"]:hover {
       border-color: #fb7185;
@@ -879,15 +968,15 @@
     }
 
     .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+      border: 1px solid rgba(15, 23, 42, 0.09);
       border-radius: var(--radius-md);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.24s ease;
       position: relative;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.065), 0 1px 4px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
     }
 
     .product-card::before {
@@ -905,9 +994,14 @@
     }
 
     .product-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--orange-border);
-      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+      border-color: rgba(255, 106, 0, 0.38);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.11), 0 4px 12px rgba(255, 106, 0, 0.09);
+    }
+
+    .product-card:active {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
     }
 
     .product-card:hover::before {
@@ -1090,6 +1184,36 @@
       color: #047857;
     }
 
+    .product-category-tag[data-cat="Cable HDMI"] {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #3730a3;
+    }
+
+    .product-category-tag[data-cat="Cable de red"] {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+      color: #0f766e;
+    }
+
+    .product-category-tag[data-cat="Mouse y teclados"] {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .product-category-tag[data-cat="Cables PS"] {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #4338ca;
+    }
+
+    .product-category-tag[data-cat="Parlantes"] {
+      background: #fdf4ff;
+      border-color: #f5d0fe;
+      color: #86198f;
+    }
+
     .product-category-tag[data-cat="Otros"] {
       background: #fff1f2;
       border-color: #fecdd3;
@@ -1146,6 +1270,16 @@
       font-weight: 800;
       color: var(--text-primary);
       letter-spacing: 0.2px;
+    }
+
+    .product-price-usd {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.15px;
+      margin-top: 0.14rem;
+      line-height: 1.15;
     }
 
     .add-to-cart-btn {
@@ -1209,9 +1343,10 @@
       text-align: center;
       padding: 3.5rem 1.5rem;
       background: var(--bg-surface);
-      border: 1px dashed var(--border-input);
+      border: 1px solid rgba(15, 23, 42, 0.09);
       border-radius: var(--radius-md);
       color: var(--text-secondary);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
     }
 
     .state-box i {
@@ -2155,6 +2290,125 @@
       color: var(--orange-dark);
     }
 
+    /* Controles compactos de galería multi-foto en tarjeta */
+    .card-photo-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: rgba(15, 23, 42, 0.56);
+      color: #ffffff;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: var(--transition);
+    }
+
+    .card-photo-nav:hover {
+      background: var(--orange-neon);
+      border-color: var(--orange-neon);
+    }
+
+    .card-photo-nav.prev { left: 0.5rem; }
+    .card-photo-nav.next { right: 0.5rem; }
+
+    .card-photo-counter {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      z-index: 5;
+      padding: 0.2rem 0.56rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.68);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* ==========================================================================
+       WHATSAPP FLOTANTE GLOBAL
+       ========================================================================== */
+    .whatsapp-float-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 185;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.62rem;
+      padding: 0.72rem 1.15rem 0.72rem 0.9rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25d366, #16a34a);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-body);
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.42);
+      transition: var(--transition);
+    }
+
+    .whatsapp-float-btn::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      border: 2px solid rgba(37, 211, 102, 0.55);
+      animation: waPulse 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .whatsapp-float-btn:hover {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(22, 163, 74, 0.54);
+    }
+
+    .whatsapp-float-icon {
+      font-size: 1.55rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .whatsapp-float-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .whatsapp-float-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      opacity: 0.92;
+    }
+
+    .whatsapp-float-number {
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    @keyframes waPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      75% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+
     /* ==========================================================================
        RESPONSIVE
        ========================================================================== */
@@ -2181,7 +2435,7 @@
         max-height: 270px;
       }
       .photo-slide-fallback {
-        padding: 1.25rem 2.75rem;
+        padding: 1.25rem 2.75rem 2.9rem;
       }
       .carousel-nav-btn {
         width: 34px;
@@ -2200,16 +2454,114 @@
       .nav-back-btn span {
         display: none;
       }
-      .products-grid {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-      }
       .cart-drawer {
         max-width: 100%;
         border-radius: 0;
       }
       .quick-drawer {
         max-width: 88vw;
+      }
+      .whatsapp-float-btn {
+        right: 0.85rem;
+        bottom: 0.85rem;
+        padding: 0.58rem 0.9rem 0.58rem 0.76rem;
+        gap: 0.48rem;
+      }
+      .whatsapp-float-icon {
+        font-size: 1.35rem;
+      }
+      .whatsapp-float-label {
+        font-size: 0.6rem;
+      }
+      .whatsapp-float-number {
+        font-size: 0.86rem;
+      }
+      .store-footer {
+        padding-bottom: 4.5rem;
+      }
+    }
+
+    /* Cuadrícula compacta de 2 columnas en móviles */
+    @media (max-width: 640px) {
+      #contenedor-productos,
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.72rem;
+      }
+      .product-card {
+        border-radius: 14px;
+        border: 1px solid rgba(15, 23, 42, 0.09);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      }
+      .product-media {
+        aspect-ratio: 1 / 1;
+      }
+      .stock-badge {
+        top: 0.45rem;
+        left: 0.45rem;
+        padding: 0.2rem 0.48rem;
+        font-size: 0.64rem;
+        gap: 0.25rem;
+      }
+      .media-toggle-btn {
+        bottom: 0.45rem;
+        right: 0.45rem;
+        padding: 0.26rem 0.54rem;
+        font-size: 0.66rem;
+        gap: 0.26rem;
+      }
+      .product-body {
+        padding: 0.72rem 0.72rem 0.8rem;
+        gap: 0.34rem;
+      }
+      .product-category-tag {
+        font-size: 0.62rem;
+        padding: 0.14rem 0.46rem;
+        letter-spacing: 0.4px;
+      }
+      .product-name {
+        font-size: 0.96rem;
+        line-height: 1.2;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .product-desc {
+        font-size: 0.74rem;
+        line-height: 1.38;
+        -webkit-line-clamp: 2;
+      }
+      .product-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.48rem;
+        margin-top: 0.35rem;
+        padding-top: 0.55rem;
+      }
+      .product-price-label {
+        font-size: 0.62rem;
+      }
+      .product-price {
+        font-size: 1.18rem;
+      }
+      .product-price-usd {
+        font-size: 0.68rem;
+        margin-top: 0.08rem;
+      }
+      .in-cart-hint {
+        font-size: 0.67rem;
+        margin-top: 0.14rem;
+      }
+      .add-to-cart-btn {
+        width: 100%;
+        padding: 0.52rem 0.6rem;
+        font-size: 0.86rem;
+        border-radius: 10px;
+      }
+      .skeleton-card {
+        height: 270px;
+        border-radius: 14px;
       }
     }
   </style>
@@ -2326,11 +2678,26 @@
           <button type="button" class="cat-pill" data-category="Cables">
             <i class="fa-solid fa-bolt"></i> Cables
           </button>
+          <button type="button" class="cat-pill" data-category="Cable HDMI">
+            <i class="fa-solid fa-tv"></i> Cable HDMI
+          </button>
+          <button type="button" class="cat-pill" data-category="Cable de red">
+            <i class="fa-solid fa-network-wired"></i> Cable de red
+          </button>
+          <button type="button" class="cat-pill" data-category="Mouse y teclados">
+            <i class="fa-solid fa-keyboard"></i> Mouse y teclados
+          </button>
+          <button type="button" class="cat-pill" data-category="Cables PS">
+            <i class="fa-solid fa-plug"></i> Cables PS
+          </button>
           <button type="button" class="cat-pill" data-category="Joysticks">
             <i class="fa-solid fa-gamepad"></i> Joysticks
           </button>
           <button type="button" class="cat-pill" data-category="Auriculares">
             <i class="fa-solid fa-headphones"></i> Auriculares
+          </button>
+          <button type="button" class="cat-pill" data-category="Parlantes">
+            <i class="fa-solid fa-volume-high"></i> Parlantes
           </button>
           <button type="button" class="cat-pill" data-category="Otros">
             <i class="fa-solid fa-microchip"></i> Otros
@@ -2343,7 +2710,7 @@
   <!-- CATÁLOGO -->
   <main class="catalog-section">
     <div class="container">
-      <div id="productsGrid" class="products-grid" aria-live="polite">
+      <div id="contenedor-productos" class="products-grid" aria-live="polite">
         <div class="skeleton-card"></div>
         <div class="skeleton-card"></div>
         <div class="skeleton-card"></div>
@@ -2513,8 +2880,13 @@
         <button type="button" class="quick-cat-chip" data-quick-cat="Todos">Todos</button>
         <button type="button" class="quick-cat-chip" data-quick-cat="Cargadores">Cargadores</button>
         <button type="button" class="quick-cat-chip" data-quick-cat="Cables">Cables</button>
+        <button type="button" class="quick-cat-chip" data-quick-cat="Cable HDMI">Cable HDMI</button>
+        <button type="button" class="quick-cat-chip" data-quick-cat="Cable de red">Cable de red</button>
+        <button type="button" class="quick-cat-chip" data-quick-cat="Mouse y teclados">Mouse y teclados</button>
+        <button type="button" class="quick-cat-chip" data-quick-cat="Cables PS">Cables PS</button>
         <button type="button" class="quick-cat-chip" data-quick-cat="Joysticks">Joysticks</button>
         <button type="button" class="quick-cat-chip" data-quick-cat="Auriculares">Auriculares</button>
+        <button type="button" class="quick-cat-chip" data-quick-cat="Parlantes">Parlantes</button>
         <button type="button" class="quick-cat-chip" data-quick-cat="Otros">Otros</button>
       </div>
     </div>
@@ -2598,6 +2970,24 @@
     </div>
   </div>
 
+  <!-- BOTÓN FLOTANTE DE WHATSAPP (GLOBAL) -->
+  <a
+    href="https://wa.me/542954274960?text=Hola,%20vi%20su%20tienda%20y%20tengo%20una%20consulta"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float-btn"
+    aria-label="Consultar por WhatsApp al 2954 27-4960"
+    title="Consultar por WhatsApp"
+  >
+    <span class="whatsapp-float-icon" aria-hidden="true">
+      <i class="fa-brands fa-whatsapp"></i>
+    </span>
+    <span class="whatsapp-float-text">
+      <span class="whatsapp-float-label">WhatsApp</span>
+      <span class="whatsapp-float-number">2954 27-4960</span>
+    </span>
+  </a>
+
   <!-- TOASTS -->
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
@@ -2622,21 +3012,55 @@
     const BANNERS_FOTOS = [
       {
         imagen: "",
-        alt: "Accesorios PMIC — Santa Rosa, La Pampa",
-        link: "#catalogo"
+        alt: "Banner 1 — Accesorios PMIC",
+        link: ""
       },
       {
         imagen: "",
-        alt: "Servicio Técnico y Presupuesto Online — PMIC Reparaciones",
-        link: "presupuesto"
+        alt: "Banner 2 — Accesorios PMIC",
+        link: ""
+      },
+      {
+        imagen: "",
+        alt: "Banner 3 — Accesorios PMIC",
+        link: ""
+      },
+      {
+        imagen: "",
+        alt: "Banner 4 — Accesorios PMIC",
+        link: ""
       }
     ];
 
     // =========================================================================
-    // ESTADO GLOBAL DE LA TIENDA
+    // ESTADO GLOBAL DE LA TIENDA + DÓLAR BLUE EN VIVO
     // =========================================================================
     const CART_STORAGE_KEY = "pmic_tienda_carrito_v1";
-    const VALID_CATEGORIES = ["Todos", "Cargadores", "Cables", "Joysticks", "Auriculares", "Otros"];
+    const DOLAR_API_URL = "https://dolarapi.com/v1/dolares/blue";
+    const DOLAR_CACHE_KEY = "pmic_dolar_blue_cache_v1";
+    const VALID_CATEGORIES = [
+      "Todos",
+      "Cargadores",
+      "Cables",
+      "Cable HDMI",
+      "Cable de red",
+      "Mouse y teclados",
+      "Cables PS",
+      "Joysticks",
+      "Auriculares",
+      "Parlantes",
+      "Otros"
+    ];
+
+    const dolarState = {
+      liveVenta: 0,
+      liveFecha: "",
+      cachedVenta: 0,
+      cachedFecha: "",
+      modo: "auto",
+      manual: 0,
+      proteccionPct: 0
+    };
 
     let productos = [];
     let bannersFotosActivos = BANNERS_FOTOS.map((b) => ({ ...b }));
@@ -2678,7 +3102,7 @@
     const quoteAlertText = document.getElementById("quoteAlertText");
     const quoteWaFallback = document.getElementById("quoteWaFallback");
     const cartDrawerSubtitle = document.getElementById("cartDrawerSubtitle");
-    const productsGrid = document.getElementById("productsGrid");
+    const productsGrid = document.getElementById("contenedor-productos");
     const resultsCount = document.getElementById("resultsCount");
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -2735,6 +3159,154 @@
       }).format(num);
     }
 
+    function formatUSD(amount) {
+      const num = Number(amount);
+      if (!Number.isFinite(num) || num <= 0) return "";
+      return `${new Intl.NumberFormat("es-AR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(num)} USD`;
+    }
+
+    function loadCachedDolarBlue() {
+      try {
+        const saved = localStorage.getItem(DOLAR_CACHE_KEY);
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        const venta = parseSafeNumber(parsed && parsed.venta, 0);
+        if (venta > 0) {
+          dolarState.cachedVenta = venta;
+          dolarState.cachedFecha = String(parsed.fecha || "").trim();
+        }
+      } catch (_) {
+        // Ignorar si storage no está disponible
+      }
+    }
+
+    function saveCachedDolarBlue(venta, fecha) {
+      if (!(venta > 0)) return;
+      dolarState.cachedVenta = venta;
+      dolarState.cachedFecha = fecha || "";
+      try {
+        localStorage.setItem(DOLAR_CACHE_KEY, JSON.stringify({
+          venta: venta,
+          fecha: fecha || new Date().toISOString(),
+          savedAt: Date.now()
+        }));
+      } catch (_) {
+        // Ignorar
+      }
+    }
+
+    function applyDolarConfigFromPayload(payload) {
+      if (!payload || Array.isArray(payload) || typeof payload !== "object") return;
+      const cfg =
+        (payload.dolar_config && typeof payload.dolar_config === "object" && payload.dolar_config) ||
+        (payload.config && typeof payload.config === "object" && payload.config) ||
+        payload;
+
+      if (Object.prototype.hasOwnProperty.call(cfg, "dolar_modo")) {
+        const m = String(cfg.dolar_modo || "auto").trim().toLowerCase();
+        dolarState.modo = m === "manual" ? "manual" : "auto";
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "dolar_manual")) {
+        const man = parseSafeNumber(cfg.dolar_manual, 0);
+        dolarState.manual = man > 0 ? man : 0;
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "proteccion_pct")) {
+        const pct = parseSafeNumber(cfg.proteccion_pct, 0);
+        dolarState.proteccionPct = pct >= 0 ? pct : 0;
+      }
+    }
+
+    function getDolarBlueVigente() {
+      if (dolarState.modo === "manual" && dolarState.manual > 0) {
+        return { valor: dolarState.manual, fuente: "manual" };
+      }
+      if (dolarState.liveVenta > 0) {
+        return { valor: dolarState.liveVenta, fuente: "live" };
+      }
+      if (dolarState.manual > 0) {
+        return { valor: dolarState.manual, fuente: "manual_respaldo" };
+      }
+      if (dolarState.cachedVenta > 0) {
+        return { valor: dolarState.cachedVenta, fuente: "cache" };
+      }
+      return { valor: 0, fuente: "none" };
+    }
+
+    function calcularPrecioProducto(product) {
+      const baseArs = Math.max(0, parseSafeNumber(product && product.precio, 0));
+      const baseUsd = Math.max(0, parseSafeNumber(product && product.precio_usd, 0));
+      const topeArs = Math.max(0, parseSafeNumber(product && product.tope_ars, 0));
+      const proteccionPct = Math.max(0, parseSafeNumber(dolarState.proteccionPct, 0));
+      const dolar = getDolarBlueVigente().valor;
+
+      const pisoArs = topeArs > 0
+        ? topeArs
+        : (proteccionPct > 0 ? Math.round(baseArs * (1 + proteccionPct / 100)) : baseArs);
+
+      let precioArs = Math.max(baseArs, pisoArs);
+      let tocandoTope = false;
+
+      if (dolar > 0 && baseUsd > 0) {
+        const arsPorDolar = Math.round(baseUsd * dolar);
+        const toleranciaRedondeo = Math.max(10, Math.ceil(dolar * 0.006));
+
+        if (arsPorDolar > pisoArs) {
+          const esSoloRuidoBase = topeArs === 0 && proteccionPct === 0 && Math.abs(arsPorDolar - baseArs) <= toleranciaRedondeo;
+          precioArs = esSoloRuidoBase ? baseArs : arsPorDolar;
+        } else {
+          precioArs = pisoArs;
+          if (topeArs > 0) {
+            tocandoTope = arsPorDolar <= topeArs;
+          } else {
+            tocandoTope = arsPorDolar < (pisoArs - toleranciaRedondeo);
+          }
+        }
+      }
+
+      const precioUsd = dolar > 0
+        ? (precioArs / dolar)
+        : (baseUsd > 0 ? baseUsd : 0);
+
+      return {
+        precioArs,
+        precioUsd,
+        pisoArs,
+        tocandoTope,
+        dolar
+      };
+    }
+
+    async function fetchDolarBlueLive() {
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 6500) : null;
+      try {
+        const response = await fetch(DOLAR_API_URL, {
+          method: "GET",
+          signal: controller ? controller.signal : undefined
+        });
+        if (!response.ok) return;
+        const json = await response.json();
+        const venta = parseSafeNumber(json && (json.venta ?? json.compra), 0);
+        if (venta > 0) {
+          dolarState.liveVenta = venta;
+          dolarState.liveFecha = String((json && json.fechaActualizacion) || "").trim();
+          saveCachedDolarBlue(venta, dolarState.liveFecha);
+          if (productos.length > 0) {
+            syncCartWithLatestStock();
+            renderCatalog();
+            renderCart();
+          }
+        }
+      } catch (err) {
+        console.warn("DolarApi no respondió; usando respaldo/caché:", err && err.message ? err.message : err);
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
     function parseSafeNumber(val, fallback = 0) {
       if (typeof val === "number" && Number.isFinite(val)) return val;
       const direct = Number(val);
@@ -2743,15 +3315,49 @@
       return Number.isFinite(cleaned) ? cleaned : fallback;
     }
 
+    function resolveCanonicalCategory(rawCat) {
+      const cleaned = String(rawCat ?? "").trim();
+      if (!cleaned) return "Otros";
+      const lower = cleaned.toLowerCase();
+      if (lower === "cables hdmi" || lower === "cable hdmi") return "Cable HDMI";
+      const matched = VALID_CATEGORIES.find((c) => c !== "Todos" && c.toLowerCase() === lower);
+      return matched || "Otros";
+    }
+
+    function parsePhotoUrls(rawFoto) {
+      if (Array.isArray(rawFoto)) {
+        return rawFoto.map((u) => String(u || "").trim()).filter(Boolean);
+      }
+      const str = String(rawFoto ?? "").trim();
+      if (!str) return [];
+      if (str.startsWith("[") && str.endsWith("]")) {
+        try {
+          const parsed = JSON.parse(str);
+          if (Array.isArray(parsed)) {
+            return parsed.map((u) => String(u || "").trim()).filter(Boolean);
+          }
+        } catch (_) {
+          // Seguir con split por coma/salto de línea
+        }
+      }
+      return str
+        .split(/[\n,]+/)
+        .map((u) => u.trim())
+        .filter(Boolean);
+    }
+
     function normalizeProduct(raw, index) {
       const id = String(raw.id ?? raw.ID ?? `prod-${index + 1}`).trim();
       const nombre = String(raw.nombre ?? raw.Nombre ?? "Producto sin nombre").trim();
-      const categoriaRaw = String(raw.categoria ?? raw.Categoria ?? "Otros").trim();
-      const categoria = VALID_CATEGORIES.includes(categoriaRaw) ? categoriaRaw : "Otros";
+      const categoria = resolveCanonicalCategory(raw.categoria ?? raw.Categoria);
       const precio = parseSafeNumber(raw.precio ?? raw.Precio, 0);
+      const precio_usd = parseSafeNumber(raw.precio_usd ?? raw.base_usd ?? raw.Precio_USD ?? raw.Base_USD, 0);
+      const tope_ars = parseSafeNumber(raw.tope_ars ?? raw.Tope_ARS ?? raw.precio_minimo, 0);
+      const aviso_tope = String(raw.aviso_tope ?? raw.Aviso_Tope ?? "").trim().toUpperCase();
       const stock = parseSafeNumber(raw.stock ?? raw.Stock, 0);
       const descripcion = String(raw.descripcion ?? raw.Descripcion ?? "").trim();
-      const foto_url = String(raw.foto_url ?? raw.Foto_URL ?? raw.imagen_url ?? raw.foto ?? raw.imagen ?? "").trim();
+      const fotos = parsePhotoUrls(raw.foto_url ?? raw.Foto_URL ?? raw.imagen_url ?? raw.foto ?? raw.imagen ?? "");
+      const foto_url = fotos[0] || "";
       const video_url = String(raw.video_url ?? raw.Video_URL ?? raw.video ?? "").trim();
       const activo = String(raw.activo ?? raw.Activo ?? "").trim().toUpperCase();
 
@@ -2760,9 +3366,13 @@
         nombre,
         categoria,
         precio: precio >= 0 ? precio : 0,
+        precio_usd: precio_usd >= 0 ? precio_usd : 0,
+        tope_ars: tope_ars >= 0 ? tope_ars : 0,
+        aviso_tope,
         stock: Math.max(0, Math.floor(stock)),
         descripcion,
         foto_url,
+        fotos,
         video_url,
         activo
       };
@@ -2906,6 +3516,7 @@
           .filter((item) => item.activo === "SI");
 
         applyRemoteBanners(data);
+        applyDolarConfigFromPayload(data);
         syncCartWithLatestStock();
         renderCatalog();
         renderCart();
@@ -2951,7 +3562,7 @@
       });
     }
 
-    function createMediaMarkup(product, mode) {
+    function createMediaMarkup(product, mode, photoIndex = 0) {
       if (mode === "video" && product.video_url) {
         const ytEmbed = getYouTubeEmbedUrl(product.video_url);
         if (ytEmbed) {
@@ -2964,10 +3575,16 @@
         `;
       }
 
-      if (product.foto_url) {
+      const fotosList = Array.isArray(product.fotos) && product.fotos.length > 0
+        ? product.fotos
+        : (product.foto_url ? [product.foto_url] : []);
+
+      if (fotosList.length > 0) {
+        const safeIdx = ((photoIndex % fotosList.length) + fotosList.length) % fotosList.length;
+        const currentUrl = fotosList[safeIdx];
         return `
           <img
-            src="${escapeHtml(product.foto_url)}"
+            src="${escapeHtml(currentUrl)}"
             alt="${escapeHtml(product.nombre)}"
             class="product-media-img"
             loading="lazy"
@@ -3014,6 +3631,8 @@
       }
 
       productsGrid.innerHTML = filtrados.map((p) => {
+        const pricing = calcularPrecioProducto(p);
+        const usdText = formatUSD(pricing.precioUsd);
         const sinStock = p.stock <= 0;
         const pocoStock = p.stock > 0 && p.stock <= 3;
         const cartItem = carrito.find((c) => c.id === p.id);
@@ -3040,6 +3659,16 @@
              </button>`
           : "";
 
+        const multiPhotoControlsHtml = p.fotos && p.fotos.length > 1
+          ? `<button type="button" class="card-photo-nav prev" data-action="photo-prev" data-id="${escapeHtml(p.id)}" aria-label="Foto anterior">
+               <i class="fa-solid fa-chevron-left"></i>
+             </button>
+             <button type="button" class="card-photo-nav next" data-action="photo-next" data-id="${escapeHtml(p.id)}" aria-label="Foto siguiente">
+               <i class="fa-solid fa-chevron-right"></i>
+             </button>
+             <span class="card-photo-counter" data-photo-counter>1 / ${p.fotos.length}</span>`
+          : "";
+
         const justAdded = justAddedProductId === p.id;
         const btnLabel = sinStock
           ? `<i class="fa-solid fa-ban"></i> Agotado`
@@ -3050,14 +3679,15 @@
               : `+ Agregar`;
 
         return `
-          <article class="product-card ${sinStock ? "out-of-stock" : ""}" data-product-id="${escapeHtml(p.id)}">
+          <article class="product-card ${sinStock ? "out-of-stock" : ""}" data-product-id="${escapeHtml(p.id)}" data-photo-index="0">
             <div class="product-media">
               <span class="stock-badge ${stockClass}">
                 <i class="fa-solid ${stockIcon}"></i> ${stockText}
               </span>
               <div class="product-media-stage">
-                ${createMediaMarkup(p, "photo")}
+                ${createMediaMarkup(p, "photo", 0)}
               </div>
+              ${multiPhotoControlsHtml}
               ${videoBtnHtml}
             </div>
 
@@ -3069,7 +3699,8 @@
               <div class="product-footer">
                 <div class="product-price-wrap">
                   <span class="product-price-label">Precio</span>
-                  <span class="product-price">${formatARS(p.precio)}</span>
+                  <span class="product-price">${formatARS(pricing.precioArs)}</span>
+                  ${usdText ? `<span class="product-price-usd">${escapeHtml(usdText)}</span>` : ""}
                   ${enCarrito > 0 ? `<span class="in-cart-hint"><i class="fa-solid fa-cart-shopping"></i> ${enCarrito} en carrito</span>` : ""}
                 </div>
 
@@ -3100,8 +3731,13 @@
       if (!stage) return;
 
       const nextMode = currentMode === "video" ? "photo" : "video";
-      stage.innerHTML = createMediaMarkup(product, nextMode);
+      const currentIdx = Number(card.getAttribute("data-photo-index") || 0);
+      stage.innerHTML = createMediaMarkup(product, nextMode, currentIdx);
       button.setAttribute("data-mode", nextMode);
+
+      card.querySelectorAll(".card-photo-nav, .card-photo-counter").forEach((el) => {
+        el.style.display = nextMode === "video" ? "none" : "";
+      });
 
       if (nextMode === "video") {
         button.classList.add("showing-video");
@@ -3110,6 +3746,25 @@
         button.classList.remove("showing-video");
         button.innerHTML = `<i class="fa-solid fa-play"></i> Ver video`;
       }
+    }
+
+    function stepCardPhoto(button, delta) {
+      const id = button.getAttribute("data-id");
+      const product = productos.find((p) => p.id === id);
+      if (!product || !product.fotos || product.fotos.length <= 1) return;
+
+      const card = button.closest(".product-card");
+      const stage = card ? card.querySelector(".product-media-stage") : null;
+      if (!stage) return;
+
+      const total = product.fotos.length;
+      const prevIdx = Number(card.getAttribute("data-photo-index") || 0);
+      const nextIdx = ((prevIdx + delta) % total + total) % total;
+      card.setAttribute("data-photo-index", String(nextIdx));
+      stage.innerHTML = createMediaMarkup(product, "photo", nextIdx);
+
+      const counter = card.querySelector("[data-photo-counter]");
+      if (counter) counter.textContent = `${nextIdx + 1} / ${total}`;
     }
 
     // =========================================================================
@@ -3149,10 +3804,11 @@
         }
         const safeQty = Math.min(item.cantidad, live.stock);
         if (safeQty !== item.cantidad) adjusted = true;
+        const livePricing = calcularPrecioProducto(live);
         updated.push({
           id: live.id,
           nombre: live.nombre,
-          precio: live.precio,
+          precio: livePricing.precioArs,
           stock: live.stock,
           foto_url: live.foto_url,
           cantidad: safeQty
@@ -3176,6 +3832,7 @@
       }
 
       const existing = carrito.find((c) => c.id === product.id);
+      const livePricing = calcularPrecioProducto(product);
       if (existing) {
         if (existing.cantidad >= product.stock) {
           showToast(`Solo hay ${product.stock} unidad(es) disponibles de este producto.`, "warn");
@@ -3183,12 +3840,12 @@
         }
         existing.cantidad += 1;
         existing.stock = product.stock;
-        existing.precio = product.precio;
+        existing.precio = livePricing.precioArs;
       } else {
         carrito.push({
           id: product.id,
           nombre: product.nombre,
-          precio: product.precio,
+          precio: livePricing.precioArs,
           stock: product.stock,
           foto_url: product.foto_url,
           cantidad: 1
@@ -3536,6 +4193,18 @@
     });
 
     productsGrid.addEventListener("click", (e) => {
+      const photoPrev = e.target.closest('[data-action="photo-prev"]');
+      if (photoPrev) {
+        stepCardPhoto(photoPrev, -1);
+        return;
+      }
+
+      const photoNext = e.target.closest('[data-action="photo-next"]');
+      if (photoNext) {
+        stepCardPhoto(photoNext, 1);
+        return;
+      }
+
       const toggleBtn = e.target.closest('[data-action="toggle-media"]');
       if (toggleBtn) {
         toggleCardMedia(toggleBtn);
@@ -3623,52 +4292,39 @@
         (payload.config && typeof payload.config === "object" && payload.config) ||
         payload;
 
-      const hasB1 = Object.prototype.hasOwnProperty.call(source, "banner1");
-      const hasB2 = Object.prototype.hasOwnProperty.call(source, "banner2");
-      if (!hasB1 && !hasB2) return null;
+      const keys = ["banner1", "banner2", "banner3", "banner4"];
+      const hasAny = keys.some((k) => Object.prototype.hasOwnProperty.call(source, k));
+      if (!hasAny) return null;
 
-      return {
-        banner1: String(source.banner1 || "").trim(),
-        banner2: String(source.banner2 || "").trim()
-      };
+      return keys.map((k, idx) => ({
+        imagen: String(source[k] || "").trim(),
+        alt: (BANNERS_FOTOS[idx] && BANNERS_FOTOS[idx].alt) || `Banner ${idx + 1} — Accesorios PMIC`,
+        link: String(source[`${k}_link`] ?? (BANNERS_FOTOS[idx] && BANNERS_FOTOS[idx].link) ?? "").trim()
+      }));
     }
 
     function applyRemoteBanners(payload) {
-      const remote = extractBannersFromPayload(payload);
-      if (!remote) return;
+      const remoteList = extractBannersFromPayload(payload);
+      if (!remoteList) return;
 
-      const b1 = remote.banner1;
-      const b2 = remote.banner2;
-
-      if (!b1 && !b2) {
+      const activeSlides = remoteList.filter((b) => b.imagen !== "");
+      if (activeSlides.length === 0) {
         return;
       }
 
-      const nextSlides = [];
-      if (b1) {
-        nextSlides.push({
-          imagen: b1,
-          alt: (BANNERS_FOTOS[0] && BANNERS_FOTOS[0].alt) || "Accesorios PMIC — Santa Rosa, La Pampa",
-          link: (BANNERS_FOTOS[0] && BANNERS_FOTOS[0].link) || "#catalogo"
-        });
-      }
-      if (b2) {
-        nextSlides.push({
-          imagen: b2,
-          alt: (BANNERS_FOTOS[1] && BANNERS_FOTOS[1].alt) || "PMIC Reparaciones — Presupuesto Online",
-          link: (BANNERS_FOTOS[1] && BANNERS_FOTOS[1].link) || "presupuesto"
-        });
-      }
-
-      bannersFotosActivos = nextSlides;
+      bannersFotosActivos = activeSlides;
       renderHeroCarousel();
     }
 
     function renderHeroCarousel() {
       if (!carouselTrack || !carouselDots) return;
 
-      const slides = Array.isArray(bannersFotosActivos) && bannersFotosActivos.length > 0
-        ? bannersFotosActivos
+      const configuredWithImages = Array.isArray(bannersFotosActivos)
+        ? bannersFotosActivos.filter((b) => b && String(b.imagen || "").trim() !== "")
+        : [];
+
+      const slides = configuredWithImages.length > 0
+        ? configuredWithImages
         : [{ imagen: "", alt: "Accesorios PMIC — Santa Rosa, La Pampa", link: "" }];
 
       carouselTrack.innerHTML = "";
@@ -3999,13 +4655,18 @@
       }
     });
 
-    refreshBtn.addEventListener("click", cargarProductos);
+    refreshBtn.addEventListener("click", () => {
+      fetchDolarBlueLive();
+      cargarProductos();
+    });
     confirmOrderBtn.addEventListener("click", confirmarPedido);
 
     // Arranque
+    loadCachedDolarBlue();
     loadCartFromStorage();
     renderHeroCarousel();
     renderCart();
+    fetchDolarBlueLive();
     cargarProductos();
   </script>
 </body>

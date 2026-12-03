@@ -812,6 +812,36 @@
       border-color: rgba(52, 211, 153, 0.42);
     }
 
+    .badge-cat[data-cat="Cable HDMI"] {
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      border-color: rgba(129, 140, 248, 0.42);
+    }
+
+    .badge-cat[data-cat="Cable de red"] {
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      border-color: rgba(45, 212, 191, 0.42);
+    }
+
+    .badge-cat[data-cat="Mouse y teclados"] {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.42);
+    }
+
+    .badge-cat[data-cat="Cables PS"] {
+      background: rgba(124, 58, 237, 0.18);
+      color: #c4b5fd;
+      border-color: rgba(167, 139, 250, 0.42);
+    }
+
+    .badge-cat[data-cat="Parlantes"] {
+      background: rgba(217, 70, 239, 0.18);
+      color: #f0abfc;
+      border-color: rgba(232, 121, 249, 0.42);
+    }
+
     .badge-cat[data-cat="Otros"] {
       background: rgba(244, 63, 94, 0.16);
       color: #fda4af;
@@ -853,6 +883,24 @@
       font-weight: 800;
       font-size: 0.96rem;
       color: var(--chrome-100);
+    }
+
+    .row-price-usd {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .badge-dolar-up {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.42);
+    }
+
+    .badge-tope-warn {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.58);
     }
 
     .edit-btn {
@@ -1049,6 +1097,417 @@
         width: 100%;
       }
     }
+
+    /* Galería multi-foto en formulario */
+    .photo-gallery-preview {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.2rem;
+    }
+
+    .photo-gallery-preview.visible {
+      display: grid;
+    }
+
+    .photo-thumb-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #050608;
+    }
+
+    .photo-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-thumb-main-tag {
+      position: absolute;
+      left: 4px;
+      bottom: 4px;
+      padding: 0.1rem 0.36rem;
+      border-radius: 999px;
+      background: rgba(255, 106, 0, 0.92);
+      color: #050608;
+      font-size: 0.6rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .photo-thumb-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fecaca;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .photo-thumb-remove:hover {
+      background: var(--red-danger);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       SECCIÓN CAJA Y REGISTRO DE VENTAS
+       ========================================================================== */
+    .caja-panel {
+      margin-top: 1.5rem;
+    }
+
+    .caja-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .caja-kpi-card {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .caja-kpi-card.kpi-cash {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(9, 12, 18, 0.95));
+    }
+
+    .caja-kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .caja-kpi-value {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--chrome-100);
+      line-height: 1.1;
+    }
+
+    .caja-kpi-card.kpi-cash .caja-kpi-value {
+      color: #6ee7b7;
+    }
+
+    .caja-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, 410px) 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .caja-form-box {
+      padding: 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .caja-sub-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--chrome-100);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .caja-sub-title i {
+      color: #34d399;
+    }
+
+    .sales-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+
+    .sale-row {
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .sale-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+    }
+
+    .sale-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--chrome-100);
+      line-height: 1.2;
+    }
+
+    .sale-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sale-amount {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sale-amount.is-in { color: #6ee7b7; }
+    .sale-amount.is-out { color: #fca5a5; }
+
+    .badge-sale-in {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    .badge-sale-out {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.42);
+    }
+
+    @media (max-width: 960px) {
+      .caja-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .caja-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .caja-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       SECCIÓN DÓLAR BLUE Y PROTECCIÓN DE PRECIOS
+       ========================================================================== */
+    .dolar-panel {
+      margin-bottom: 1.5rem;
+    }
+
+    .dolar-grid {
+      display: grid;
+      grid-template-columns: minmax(240px, 310px) 1fr;
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+
+    .dolar-rate-box {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.10), rgba(9, 12, 18, 0.95));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .dolar-rate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .dolar-rate-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--cyan-tech);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dolar-source-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+
+    .dolar-source-pill.is-manual {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+
+    .dolar-source-pill.is-cache {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+    }
+
+    .dolar-rate-value {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--chrome-100);
+      line-height: 1.05;
+    }
+
+    .dolar-rate-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .dolar-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      align-items: end;
+    }
+
+    .dolar-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+    }
+
+    .tope-warning-banner {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(251, 191, 36, 0.52);
+      background: rgba(245, 158, 11, 0.13);
+      color: #fef3c7;
+      font-size: 0.84rem;
+      gap: 0.65rem;
+      align-items: flex-start;
+    }
+
+    .tope-warning-banner.visible {
+      display: flex;
+    }
+
+    .tope-warning-banner i {
+      color: #fbbf24;
+      margin-top: 0.18rem;
+      flex-shrink: 0;
+    }
+
+    .pricing-preview-box {
+      padding: 0.78rem 0.92rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      background: rgba(0, 229, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.81rem;
+      color: var(--chrome-300);
+    }
+
+    .pricing-preview-box.is-tope {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(245, 158, 11, 0.11);
+      color: #fef3c7;
+    }
+
+    .pricing-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pricing-preview-strong {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--chrome-100);
+    }
+
+    .mini-auto-btn {
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan-tech);
+      border-radius: 6px;
+      padding: 0.12rem 0.45rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-auto-btn:hover {
+      background: rgba(0, 229, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .field-hint {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    @media (max-width: 960px) {
+      .dolar-grid {
+        grid-template-columns: 1fr;
+      }
+      .dolar-controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1091,13 +1550,13 @@
         <div id="configWarningText"></div>
       </div>
 
-      <!-- SECCIÓN BANNERS DE PORTADA (CARRUSEL) -->
+      <!-- SECCIÓN BANNERS DE PORTADA (CARRUSEL - 4 BANNERS) -->
       <section class="panel-card banners-panel" aria-labelledby="bannersPanelTitle">
         <div class="panel-header">
           <h2 id="bannersPanelTitle" class="panel-title">
             <i class="fa-solid fa-images"></i> Banners de Portada (Carrusel)
           </h2>
-          <span class="mode-badge">2 Fotos de Portada</span>
+          <span class="mode-badge">Hasta 4 Fotos Independientes</span>
         </div>
 
         <div class="panel-body">
@@ -1127,7 +1586,13 @@
                 inputmode="url"
                 id="banner1Url"
                 class="form-input"
-                placeholder="https://res.cloudinary.com/... (URL Banner 1)"
+                placeholder="https://res.cloudinary.com/... (URL foto Banner 1)"
+              >
+              <input
+                type="text"
+                id="banner1Link"
+                class="form-input"
+                placeholder="Enlace opcional (ej: #catalogo, presupuesto, ./index.html o vacío)"
               >
               <div id="banner1PreviewWrap" class="banner-preview-wrap">
                 <img id="banner1PreviewImg" src="" alt="Vista previa Banner 1">
@@ -1154,21 +1619,183 @@
                 inputmode="url"
                 id="banner2Url"
                 class="form-input"
-                placeholder="https://res.cloudinary.com/... (URL Banner 2)"
+                placeholder="https://res.cloudinary.com/... (URL foto Banner 2)"
+              >
+              <input
+                type="text"
+                id="banner2Link"
+                class="form-input"
+                placeholder="Enlace opcional (ej: #catalogo, presupuesto, ./index.html o vacío)"
               >
               <div id="banner2PreviewWrap" class="banner-preview-wrap">
                 <img id="banner2PreviewImg" src="" alt="Vista previa Banner 2">
+              </div>
+            </div>
+
+            <!-- BANNER 3 -->
+            <div class="banner-slot">
+              <div class="banner-slot-title">
+                <span><i class="fa-solid fa-image"></i> Banner 3</span>
+              </div>
+              <div class="upload-row">
+                <label class="file-upload-label">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Subir foto Banner 3
+                  <input type="file" id="banner3FileInput" accept="image/*">
+                </label>
+                <span id="banner3UploadStatus" class="upload-status">Subí una foto a Cloudinary o pegá una URL abajo.</span>
+              </div>
+              <div id="banner3ProgressTrack" class="upload-progress-track">
+                <div id="banner3ProgressBar" class="upload-progress-bar"></div>
+              </div>
+              <input
+                type="text"
+                inputmode="url"
+                id="banner3Url"
+                class="form-input"
+                placeholder="https://res.cloudinary.com/... (URL foto Banner 3)"
+              >
+              <input
+                type="text"
+                id="banner3Link"
+                class="form-input"
+                placeholder="Enlace opcional (ej: #catalogo, presupuesto, ./index.html o vacío)"
+              >
+              <div id="banner3PreviewWrap" class="banner-preview-wrap">
+                <img id="banner3PreviewImg" src="" alt="Vista previa Banner 3">
+              </div>
+            </div>
+
+            <!-- BANNER 4 -->
+            <div class="banner-slot">
+              <div class="banner-slot-title">
+                <span><i class="fa-solid fa-image"></i> Banner 4</span>
+              </div>
+              <div class="upload-row">
+                <label class="file-upload-label">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Subir foto Banner 4
+                  <input type="file" id="banner4FileInput" accept="image/*">
+                </label>
+                <span id="banner4UploadStatus" class="upload-status">Subí una foto a Cloudinary o pegá una URL abajo.</span>
+              </div>
+              <div id="banner4ProgressTrack" class="upload-progress-track">
+                <div id="banner4ProgressBar" class="upload-progress-bar"></div>
+              </div>
+              <input
+                type="text"
+                inputmode="url"
+                id="banner4Url"
+                class="form-input"
+                placeholder="https://res.cloudinary.com/... (URL foto Banner 4)"
+              >
+              <input
+                type="text"
+                id="banner4Link"
+                class="form-input"
+                placeholder="Enlace opcional (ej: #catalogo, presupuesto, ./index.html o vacío)"
+              >
+              <div id="banner4PreviewWrap" class="banner-preview-wrap">
+                <img id="banner4PreviewImg" src="" alt="Vista previa Banner 4">
               </div>
             </div>
           </div>
 
           <div class="banners-footer">
             <div class="banners-hint">
-              <i class="fa-solid fa-key" style="color: #ff9d3b;"></i> Usa la misma <strong>Clave de administrador</strong> ingresada abajo en el formulario.
+              <i class="fa-solid fa-key" style="color: #ff9d3b;"></i> Usa la misma <strong>Clave de administrador</strong> ingresada abajo. Cada banner tiene su propio enlace independiente (o ninguno si lo dejás vacío).
             </div>
             <button type="button" id="saveBannersBtn" class="btn-save-banners">
               <i class="fa-solid fa-floppy-disk"></i> Guardar Banners
             </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN DÓLAR BLUE Y PROTECCIÓN DE PRECIOS -->
+      <section class="panel-card dolar-panel" aria-labelledby="dolarPanelTitle">
+        <div class="panel-header">
+          <h2 id="dolarPanelTitle" class="panel-title">
+            <i class="fa-solid fa-dollar-sign"></i> Dólar Blue y Protección de Precios
+          </h2>
+          <button type="button" id="refreshDolarBtn" class="refresh-list-btn">
+            <i class="fa-solid fa-arrows-rotate"></i> Consultar Blue en vivo
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <div id="dolarAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
+            <i id="dolarAlertIcon" class="fa-solid fa-circle-info"></i>
+            <div id="dolarAlertText"></div>
+          </div>
+
+          <div class="dolar-grid">
+            <div class="dolar-rate-box">
+              <div class="dolar-rate-top">
+                <span class="dolar-rate-label"><i class="fa-solid fa-chart-line"></i> Dólar Blue Venta</span>
+                <span id="dolarFuenteBadge" class="dolar-source-pill">Consultando...</span>
+              </div>
+              <div id="dolarVigenteValor" class="dolar-rate-value">$ 0</div>
+              <div id="dolarFechaInfo" class="dolar-rate-sub">Consultando cotización en vivo (DolarApi)...</div>
+            </div>
+
+            <div>
+              <div class="dolar-controls-grid">
+                <div class="form-group">
+                  <label class="form-label" for="dolarModoSelect">
+                    <span>Modo de cotización</span>
+                  </label>
+                  <select id="dolarModoSelect" class="form-select">
+                    <option value="auto">Automático (DolarApi + respaldo)</option>
+                    <option value="manual">Manual fijo (referencia Ámbito / propia)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="dolarManualInput">
+                    <span>Dólar respaldo / manual (ARS)</span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="dolarManualInput"
+                    class="form-input"
+                    placeholder="Ej: 1250"
+                    min="0"
+                    step="any"
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="dolarProteccionPct">
+                    <span>Resguardo mínimo global (%)</span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="dolarProteccionPct"
+                    class="form-input"
+                    placeholder="Ej: 0"
+                    min="0"
+                    max="100"
+                    step="0.5"
+                    value="0"
+                  >
+                </div>
+              </div>
+
+              <div class="dolar-actions-row">
+                <span class="banners-hint">
+                  Si el Dólar Blue sube, los precios se actualizan según su base en USD. Si baja, nunca caen por debajo del piso/tope configurado.
+                </span>
+                <button type="button" id="saveDolarConfigBtn" class="btn-save-banners" style="min-width: 210px;">
+                  <i class="fa-solid fa-shield-halved"></i> Guardar config. Dólar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="topeWarningBanner" class="tope-warning-banner" role="alert">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div id="topeWarningText"></div>
           </div>
         </div>
       </section>
@@ -1235,8 +1862,13 @@
                   <select id="prodCategoria" class="form-select" required>
                     <option value="Cargadores">Cargadores</option>
                     <option value="Cables">Cables</option>
+                    <option value="Cable HDMI">Cable HDMI</option>
+                    <option value="Cable de red">Cable de red</option>
+                    <option value="Mouse y teclados">Mouse y teclados</option>
+                    <option value="Cables PS">Cables PS</option>
                     <option value="Joysticks">Joysticks</option>
                     <option value="Auriculares">Auriculares</option>
+                    <option value="Parlantes">Parlantes</option>
                     <option value="Otros">Otros</option>
                   </select>
                 </div>
@@ -1286,6 +1918,55 @@
                 </div>
               </div>
 
+              <!-- Precio base USD y Tope de protección -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="prodPrecioUsd">
+                    <span>Precio base (USD)</span>
+                    <button type="button" id="recalcUsdBtn" class="mini-auto-btn" title="Recalcular USD según precio en pesos y Dólar Blue vigente">
+                      <i class="fa-solid fa-wand-magic-sparkles"></i> Auto
+                    </button>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="prodPrecioUsd"
+                    class="form-input"
+                    placeholder="Se calcula automático"
+                    min="0"
+                    step="0.01"
+                  >
+                  <span class="field-hint">Equivalente en USD al cargar el producto (editable).</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prodTopeArs">
+                    <span>Precio mínimo / tope (ARS)</span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="prodTopeArs"
+                    class="form-input"
+                    placeholder="Opcional (default: precio base)"
+                    min="0"
+                    step="any"
+                  >
+                  <span class="field-hint">Piso de protección: el precio nunca baja de este monto.</span>
+                </div>
+              </div>
+
+              <div id="pricingPreviewBox" class="pricing-preview-box">
+                <div class="pricing-preview-row">
+                  <span>Precio publicado en tienda:</span>
+                  <span id="previewPrecioTienda" class="pricing-preview-strong">$ 0</span>
+                </div>
+                <div class="pricing-preview-row">
+                  <span id="previewDetalleUsd">Equivalente: —</span>
+                  <span id="previewEstadoTope">Sin aviso de tope</span>
+                </div>
+              </div>
+
               <!-- Descripción -->
               <div class="form-group">
                 <label class="form-label" for="prodDescripcion">
@@ -1298,18 +1979,18 @@
                 ></textarea>
               </div>
 
-              <!-- Subida de Foto -->
+              <!-- Subida de Fotos (una o varias) -->
               <div class="form-group">
                 <label class="form-label" for="prodFotoUrl">
-                  <span>Foto del producto</span>
+                  <span>Fotos del producto (podés subir varias)</span>
                 </label>
                 <div class="media-upload-box">
                   <div class="upload-row">
                     <label class="file-upload-label">
-                      <i class="fa-solid fa-cloud-arrow-up"></i> Subir imagen
-                      <input type="file" id="fotoFileInput" accept="image/*">
+                      <i class="fa-solid fa-cloud-arrow-up"></i> Subir imágenes
+                      <input type="file" id="fotoFileInput" accept="image/*" multiple>
                     </label>
-                    <span id="fotoUploadStatus" class="upload-status">Podés subir un archivo o pegar una URL abajo.</span>
+                    <span id="fotoUploadStatus" class="upload-status">Podés seleccionar varias fotos a la vez o pegar URLs separadas por coma.</span>
                   </div>
 
                   <div id="fotoProgressTrack" class="upload-progress-track">
@@ -1321,12 +2002,10 @@
                     inputmode="url"
                     id="prodFotoUrl"
                     class="form-input"
-                    placeholder="https://... (URL directa de la foto)"
+                    placeholder="https://..., https://... (URLs separadas por coma)"
                   >
 
-                  <div id="fotoPreviewWrap" class="media-preview-wrap">
-                    <img id="fotoPreviewImg" src="" alt="Vista previa de foto">
-                  </div>
+                  <div id="fotoGalleryPreview" class="photo-gallery-preview" aria-label="Vista previa de fotos"></div>
                 </div>
               </div>
 
@@ -1409,6 +2088,137 @@
           </div>
         </section>
       </div>
+
+      <!-- SECCIÓN CAJA Y REGISTRO DE VENTAS -->
+      <section class="panel-card caja-panel" aria-labelledby="cajaPanelTitle">
+        <div class="panel-header">
+          <h2 id="cajaPanelTitle" class="panel-title">
+            <i class="fa-solid fa-cash-register"></i> Caja y Registro de Ventas
+          </h2>
+          <button type="button" id="refreshCajaBtn" class="refresh-list-btn">
+            <i class="fa-solid fa-arrows-rotate"></i> Actualizar caja
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <div id="cajaAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
+            <i id="cajaAlertIcon" class="fa-solid fa-circle-info"></i>
+            <div id="cajaAlertText"></div>
+          </div>
+
+          <div class="caja-kpi-grid">
+            <div class="caja-kpi-card kpi-cash">
+              <span class="caja-kpi-label"><i class="fa-solid fa-wallet"></i> Dinero en Caja</span>
+              <span id="kpiDineroCaja" class="caja-kpi-value">$ 0</span>
+            </div>
+            <div class="caja-kpi-card">
+              <span class="caja-kpi-label"><i class="fa-solid fa-calendar-day" style="color:#ff9d3b;"></i> Ventas de Hoy</span>
+              <span id="kpiVentasHoy" class="caja-kpi-value">$ 0</span>
+            </div>
+            <div class="caja-kpi-card">
+              <span class="caja-kpi-label"><i class="fa-solid fa-receipt" style="color:#00e5ff;"></i> Movimientos Registrados</span>
+              <span id="kpiCantidadVentas" class="caja-kpi-value">0</span>
+            </div>
+            <div class="caja-kpi-card">
+              <span class="caja-kpi-label"><i class="fa-solid fa-dollar-sign" style="color:#38bdf8;"></i> Dólar Blue Vigente</span>
+              <span id="kpiDolarBlue" class="caja-kpi-value">$ 0</span>
+              <span id="kpiDolarFuente" class="field-hint">Consultando...</span>
+            </div>
+          </div>
+
+          <div class="caja-layout">
+            <form id="saleForm" class="caja-form-box" novalidate>
+              <div class="caja-sub-title">
+                <i class="fa-solid fa-circle-plus"></i> Registrar venta / movimiento manual
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="saleDetalle">
+                  <span>Concepto / Producto vendido <span class="req">*</span></span>
+                </label>
+                <input
+                  type="text"
+                  id="saleDetalle"
+                  class="form-input"
+                  placeholder="Ej: Venta mostrador - Cargador 33W USB-C"
+                  required
+                >
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="saleMonto">
+                    <span>Monto (ARS $) <span class="req">*</span></span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="saleMonto"
+                    class="form-input"
+                    placeholder="Ej: 18500"
+                    min="0"
+                    step="any"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="saleTipo">
+                    <span>Tipo de movimiento</span>
+                  </label>
+                  <select id="saleTipo" class="form-select">
+                    <option value="INGRESO">Ingreso / Venta (+)</option>
+                    <option value="EGRESO">Egreso / Retiro (−)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="saleMetodo">
+                    <span>Medio de pago</span>
+                  </label>
+                  <select id="saleMetodo" class="form-select">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Mercado Pago">Mercado Pago</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="saleCliente">
+                    <span>Cliente (opcional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="saleCliente"
+                    class="form-input"
+                    placeholder="Ej: Mostrador"
+                  >
+                </div>
+              </div>
+
+              <button type="submit" id="saveSaleBtn" class="btn-save-banners" style="width: 100%;">
+                <i class="fa-solid fa-cash-register"></i> Registrar en Caja
+              </button>
+            </form>
+
+            <div>
+              <div class="caja-sub-title" style="margin-bottom: 0.75rem;">
+                <i class="fa-solid fa-clock-rotate-left" style="color: #00e5ff;"></i> Historial reciente de Ventas y Caja
+              </div>
+              <div id="salesList" class="sales-list">
+                <div class="list-state">
+                  <i class="fa-solid fa-receipt"></i>
+                  Aún no hay movimientos registrados.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -1425,33 +2235,60 @@
     // ESTADO Y REFERENCIAS DOM
     // =========================================================================
     const ADMIN_KEY_SESSION = "pmic_admin_clave_tmp";
-    const VALID_CATEGORIES = ["Cargadores", "Cables", "Joysticks", "Auriculares", "Otros"];
+    const DOLAR_API_URL = "https://dolarapi.com/v1/dolares/blue";
+    const DOLAR_CACHE_KEY = "pmic_dolar_blue_cache_v1";
+    const VALID_CATEGORIES = [
+      "Cargadores",
+      "Cables",
+      "Cable HDMI",
+      "Cable de red",
+      "Mouse y teclados",
+      "Cables PS",
+      "Joysticks",
+      "Auriculares",
+      "Parlantes",
+      "Otros"
+    ];
+
+    const dolarState = {
+      liveVenta: 0,
+      liveFecha: "",
+      cachedVenta: 0,
+      cachedFecha: "",
+      modo: "auto",
+      manual: 0,
+      proteccionPct: 0
+    };
 
     let productos = [];
+    let ventasHistorial = [];
+    let cajaResumen = { dinero_en_caja: 0, ventas_hoy: 0, cantidad_ventas: 0 };
     let editingId = "";
     let isSaving = false;
     let isSavingBanners = false;
+    let isSavingDolarConfig = false;
+    let isSavingSale = false;
     let activeUploads = 0;
+    let usdManuallyEdited = false;
 
     const configWarning = document.getElementById("configWarning");
     const configWarningText = document.getElementById("configWarningText");
     const bannersAlert = document.getElementById("bannersAlert");
     const bannersAlertIcon = document.getElementById("bannersAlertIcon");
     const bannersAlertText = document.getElementById("bannersAlertText");
-    const banner1FileInput = document.getElementById("banner1FileInput");
-    const banner1UploadStatus = document.getElementById("banner1UploadStatus");
-    const banner1ProgressTrack = document.getElementById("banner1ProgressTrack");
-    const banner1ProgressBar = document.getElementById("banner1ProgressBar");
-    const banner1Url = document.getElementById("banner1Url");
-    const banner1PreviewWrap = document.getElementById("banner1PreviewWrap");
-    const banner1PreviewImg = document.getElementById("banner1PreviewImg");
-    const banner2FileInput = document.getElementById("banner2FileInput");
-    const banner2UploadStatus = document.getElementById("banner2UploadStatus");
-    const banner2ProgressTrack = document.getElementById("banner2ProgressTrack");
-    const banner2ProgressBar = document.getElementById("banner2ProgressBar");
-    const banner2Url = document.getElementById("banner2Url");
-    const banner2PreviewWrap = document.getElementById("banner2PreviewWrap");
-    const banner2PreviewImg = document.getElementById("banner2PreviewImg");
+    const BANNER_SLOTS = [1, 2, 3, 4].map((num) => ({
+      num,
+      key: `banner${num}`,
+      linkKey: `banner${num}_link`,
+      fileInput: document.getElementById(`banner${num}FileInput`),
+      status: document.getElementById(`banner${num}UploadStatus`),
+      progressTrack: document.getElementById(`banner${num}ProgressTrack`),
+      progressBar: document.getElementById(`banner${num}ProgressBar`),
+      urlInput: document.getElementById(`banner${num}Url`),
+      linkInput: document.getElementById(`banner${num}Link`),
+      previewWrap: document.getElementById(`banner${num}PreviewWrap`),
+      previewImg: document.getElementById(`banner${num}PreviewImg`)
+    }));
     const saveBannersBtn = document.getElementById("saveBannersBtn");
     const formPanel = document.getElementById("formPanel");
     const formModeBadge = document.getElementById("formModeBadge");
@@ -1468,7 +2305,28 @@
     const prodActivo = document.getElementById("prodActivo");
     const prodPrecio = document.getElementById("prodPrecio");
     const prodStock = document.getElementById("prodStock");
+    const prodPrecioUsd = document.getElementById("prodPrecioUsd");
+    const prodTopeArs = document.getElementById("prodTopeArs");
+    const recalcUsdBtn = document.getElementById("recalcUsdBtn");
+    const pricingPreviewBox = document.getElementById("pricingPreviewBox");
+    const previewPrecioTienda = document.getElementById("previewPrecioTienda");
+    const previewDetalleUsd = document.getElementById("previewDetalleUsd");
+    const previewEstadoTope = document.getElementById("previewEstadoTope");
     const prodDescripcion = document.getElementById("prodDescripcion");
+
+    const refreshDolarBtn = document.getElementById("refreshDolarBtn");
+    const dolarAlert = document.getElementById("dolarAlert");
+    const dolarAlertIcon = document.getElementById("dolarAlertIcon");
+    const dolarAlertText = document.getElementById("dolarAlertText");
+    const dolarFuenteBadge = document.getElementById("dolarFuenteBadge");
+    const dolarVigenteValor = document.getElementById("dolarVigenteValor");
+    const dolarFechaInfo = document.getElementById("dolarFechaInfo");
+    const dolarModoSelect = document.getElementById("dolarModoSelect");
+    const dolarManualInput = document.getElementById("dolarManualInput");
+    const dolarProteccionPct = document.getElementById("dolarProteccionPct");
+    const saveDolarConfigBtn = document.getElementById("saveDolarConfigBtn");
+    const topeWarningBanner = document.getElementById("topeWarningBanner");
+    const topeWarningText = document.getElementById("topeWarningText");
     const prodFotoUrl = document.getElementById("prodFotoUrl");
     const prodVideoUrl = document.getElementById("prodVideoUrl");
 
@@ -1476,8 +2334,7 @@
     const fotoUploadStatus = document.getElementById("fotoUploadStatus");
     const fotoProgressTrack = document.getElementById("fotoProgressTrack");
     const fotoProgressBar = document.getElementById("fotoProgressBar");
-    const fotoPreviewWrap = document.getElementById("fotoPreviewWrap");
-    const fotoPreviewImg = document.getElementById("fotoPreviewImg");
+    const fotoGalleryPreview = document.getElementById("fotoGalleryPreview");
 
     const videoFileInput = document.getElementById("videoFileInput");
     const videoUploadStatus = document.getElementById("videoUploadStatus");
@@ -1492,6 +2349,24 @@
     const listSearchInput = document.getElementById("listSearchInput");
     const statsStrip = document.getElementById("statsStrip");
     const productsList = document.getElementById("productsList");
+
+    const refreshCajaBtn = document.getElementById("refreshCajaBtn");
+    const cajaAlert = document.getElementById("cajaAlert");
+    const cajaAlertIcon = document.getElementById("cajaAlertIcon");
+    const cajaAlertText = document.getElementById("cajaAlertText");
+    const kpiDineroCaja = document.getElementById("kpiDineroCaja");
+    const kpiVentasHoy = document.getElementById("kpiVentasHoy");
+    const kpiCantidadVentas = document.getElementById("kpiCantidadVentas");
+    const kpiDolarBlue = document.getElementById("kpiDolarBlue");
+    const kpiDolarFuente = document.getElementById("kpiDolarFuente");
+    const saleForm = document.getElementById("saleForm");
+    const saleDetalle = document.getElementById("saleDetalle");
+    const saleMonto = document.getElementById("saleMonto");
+    const saleTipo = document.getElementById("saleTipo");
+    const saleMetodo = document.getElementById("saleMetodo");
+    const saleCliente = document.getElementById("saleCliente");
+    const saveSaleBtn = document.getElementById("saveSaleBtn");
+    const salesList = document.getElementById("salesList");
 
     // =========================================================================
     // UTILIDADES
@@ -1522,6 +2397,377 @@
       }).format(num);
     }
 
+    function formatUSD(amount) {
+      const num = Number(amount);
+      if (!Number.isFinite(num) || num <= 0) return "";
+      return `${new Intl.NumberFormat("es-AR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(num)} USD`;
+    }
+
+    function roundUsd2(value) {
+      const num = Number(value);
+      if (!Number.isFinite(num) || num <= 0) return 0;
+      return Math.round(num * 100) / 100;
+    }
+
+    function formatIsoDateShort(isoStr) {
+      const raw = String(isoStr || "").trim();
+      if (!raw) return "";
+      const dt = new Date(raw);
+      if (Number.isNaN(dt.getTime())) return raw;
+      return dt.toLocaleString("es-AR", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function showDolarAlert(message, type = "error") {
+      dolarAlertText.textContent = message;
+      dolarAlert.className = `form-alert visible ${type}`;
+      dolarAlertIcon.className = type === "success"
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-circle-exclamation";
+    }
+
+    function hideDolarAlert() {
+      dolarAlert.className = "form-alert";
+      dolarAlertText.textContent = "";
+    }
+
+    function loadCachedDolarBlue() {
+      try {
+        const saved = localStorage.getItem(DOLAR_CACHE_KEY);
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        const venta = parseSafeNumber(parsed && parsed.venta, 0);
+        if (venta > 0) {
+          dolarState.cachedVenta = venta;
+          dolarState.cachedFecha = String(parsed.fecha || "").trim();
+        }
+      } catch (_) {
+        // Ignorar
+      }
+    }
+
+    function saveCachedDolarBlue(venta, fecha) {
+      if (!(venta > 0)) return;
+      dolarState.cachedVenta = venta;
+      dolarState.cachedFecha = fecha || "";
+      try {
+        localStorage.setItem(DOLAR_CACHE_KEY, JSON.stringify({
+          venta: venta,
+          fecha: fecha || new Date().toISOString(),
+          savedAt: Date.now()
+        }));
+      } catch (_) {
+        // Ignorar
+      }
+    }
+
+    function getDolarBlueVigente() {
+      if (dolarState.modo === "manual" && dolarState.manual > 0) {
+        return { valor: dolarState.manual, fuente: "manual", etiqueta: "Manual fijo", fecha: "" };
+      }
+      if (dolarState.liveVenta > 0) {
+        return { valor: dolarState.liveVenta, fuente: "live", etiqueta: "En vivo (DolarApi)", fecha: dolarState.liveFecha };
+      }
+      if (dolarState.manual > 0) {
+        return { valor: dolarState.manual, fuente: "manual_respaldo", etiqueta: "Respaldo manual", fecha: "" };
+      }
+      if (dolarState.cachedVenta > 0) {
+        return { valor: dolarState.cachedVenta, fuente: "cache", etiqueta: "Caché local", fecha: dolarState.cachedFecha };
+      }
+      return { valor: 0, fuente: "none", etiqueta: "Sin cotización", fecha: "" };
+    }
+
+    function calcularPrecioProducto(product) {
+      const baseArs = Math.max(0, parseSafeNumber(product && product.precio, 0));
+      const baseUsd = Math.max(0, parseSafeNumber(product && product.precio_usd, 0));
+      const topeArs = Math.max(0, parseSafeNumber(product && product.tope_ars, 0));
+      const proteccionPct = Math.max(0, parseSafeNumber(dolarState.proteccionPct, 0));
+      const dolar = getDolarBlueVigente().valor;
+
+      const pisoArs = topeArs > 0
+        ? topeArs
+        : (proteccionPct > 0 ? Math.round(baseArs * (1 + proteccionPct / 100)) : baseArs);
+
+      let precioArs = Math.max(baseArs, pisoArs);
+      let tocandoTope = false;
+      let actualizadoPorDolar = false;
+
+      if (dolar > 0 && baseUsd > 0) {
+        const arsPorDolar = Math.round(baseUsd * dolar);
+        const toleranciaRedondeo = Math.max(10, Math.ceil(dolar * 0.006));
+
+        if (arsPorDolar > pisoArs) {
+          const esSoloRuidoBase = topeArs === 0 && proteccionPct === 0 && Math.abs(arsPorDolar - baseArs) <= toleranciaRedondeo;
+          precioArs = esSoloRuidoBase ? baseArs : arsPorDolar;
+          actualizadoPorDolar = precioArs > baseArs;
+        } else {
+          precioArs = pisoArs;
+          if (topeArs > 0) {
+            tocandoTope = arsPorDolar <= topeArs;
+          } else {
+            tocandoTope = arsPorDolar < (pisoArs - toleranciaRedondeo);
+          }
+        }
+      }
+
+      const precioUsd = dolar > 0
+        ? (precioArs / dolar)
+        : (baseUsd > 0 ? baseUsd : 0);
+
+      return {
+        precioArs,
+        precioUsd,
+        pisoArs,
+        tocandoTope,
+        actualizadoPorDolar,
+        dolar
+      };
+    }
+
+    function renderDolarUI() {
+      const active = getDolarBlueVigente();
+      dolarVigenteValor.textContent = active.valor > 0 ? formatARS(active.valor) : "Sin dato";
+      dolarFuenteBadge.textContent = active.etiqueta;
+      dolarFuenteBadge.className = "dolar-source-pill" + (
+        active.fuente === "manual" || active.fuente === "manual_respaldo"
+          ? " is-manual"
+          : active.fuente === "cache"
+            ? " is-cache"
+            : ""
+      );
+
+      if (active.fuente === "live") {
+        const f = formatIsoDateShort(active.fecha);
+        dolarFechaInfo.textContent = f
+          ? `Cotización venta en vivo · Actualizado ${f}`
+          : "Cotización venta en vivo (DolarApi)";
+      } else if (active.fuente === "manual") {
+        dolarFechaInfo.textContent = "Usando cotización manual fija guardada en Config.";
+      } else if (active.fuente === "manual_respaldo") {
+        dolarFechaInfo.textContent = "API sin respuesta: usando cotización manual de respaldo.";
+      } else if (active.fuente === "cache") {
+        const f = formatIsoDateShort(active.fecha);
+        dolarFechaInfo.textContent = f
+          ? `Usando última cotización guardada en este navegador (${f}).`
+          : "Usando última cotización guardada en este navegador.";
+      } else {
+        dolarFechaInfo.textContent = "No hay cotización disponible. Podés cargar un valor manual de respaldo.";
+      }
+
+      if (kpiDolarBlue) {
+        kpiDolarBlue.textContent = active.valor > 0 ? formatARS(active.valor) : "—";
+      }
+      if (kpiDolarFuente) {
+        kpiDolarFuente.textContent = active.etiqueta;
+      }
+
+      updateFormPricingPreview();
+    }
+
+    function applyDolarConfigFromPayload(payload) {
+      if (!payload || Array.isArray(payload) || typeof payload !== "object") return;
+      const cfg =
+        (payload.dolar_config && typeof payload.dolar_config === "object" && payload.dolar_config) ||
+        (payload.config && typeof payload.config === "object" && payload.config) ||
+        payload;
+
+      if (Object.prototype.hasOwnProperty.call(cfg, "dolar_modo")) {
+        const m = String(cfg.dolar_modo || "auto").trim().toLowerCase();
+        dolarState.modo = m === "manual" ? "manual" : "auto";
+        dolarModoSelect.value = dolarState.modo;
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "dolar_manual")) {
+        const man = parseSafeNumber(cfg.dolar_manual, 0);
+        dolarState.manual = man > 0 ? man : 0;
+        dolarManualInput.value = dolarState.manual > 0 ? String(dolarState.manual) : "";
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "proteccion_pct")) {
+        const pct = parseSafeNumber(cfg.proteccion_pct, 0);
+        dolarState.proteccionPct = pct >= 0 ? pct : 0;
+        dolarProteccionPct.value = String(dolarState.proteccionPct);
+      }
+
+      renderDolarUI();
+    }
+
+    async function fetchDolarBlueLive(showFeedback = false) {
+      if (refreshDolarBtn) {
+        refreshDolarBtn.classList.add("spinning");
+        refreshDolarBtn.disabled = true;
+      }
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 6500) : null;
+      try {
+        const response = await fetch(DOLAR_API_URL, {
+          method: "GET",
+          signal: controller ? controller.signal : undefined
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const json = await response.json();
+        const venta = parseSafeNumber(json && (json.venta ?? json.compra), 0);
+        if (venta > 0) {
+          dolarState.liveVenta = venta;
+          dolarState.liveFecha = String((json && json.fechaActualizacion) || "").trim();
+          saveCachedDolarBlue(venta, dolarState.liveFecha);
+          if (showFeedback) {
+            showDolarAlert(`Cotización Dólar Blue venta actualizada: ${formatARS(venta)}.`, "success");
+          }
+        } else if (showFeedback) {
+          showDolarAlert("La API no devolvió un valor válido. Se mantiene el respaldo/caché.", "error");
+        }
+      } catch (err) {
+        console.warn("Error consultando DolarApi:", err);
+        if (showFeedback) {
+          showDolarAlert("No se pudo consultar DolarApi en vivo. Se usará el respaldo manual o la última cotización guardada.", "error");
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+        if (refreshDolarBtn) {
+          refreshDolarBtn.classList.remove("spinning");
+          refreshDolarBtn.disabled = false;
+        }
+        renderDolarUI();
+        renderProductsList();
+      }
+    }
+
+    async function guardarDolarConfig() {
+      hideDolarAlert();
+
+      if (isPlaceholder(API_URL)) {
+        showDolarAlert("Falta configurar API_URL en admin.html.", "error");
+        return;
+      }
+
+      const clave = adminClave.value.trim();
+      if (!clave) {
+        showDolarAlert("Ingresá la Clave de administrador en el formulario antes de guardar la configuración del dólar.", "error");
+        adminClave.focus();
+        adminClave.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const modo = dolarModoSelect.value === "manual" ? "manual" : "auto";
+      const manualVal = parseSafeNumber(dolarManualInput.value, 0);
+      const pctVal = parseSafeNumber(dolarProteccionPct.value, 0);
+
+      if (modo === "manual" && !(manualVal > 0)) {
+        showDolarAlert("En modo Manual fijo debés ingresar una cotización mayor a 0.", "error");
+        dolarManualInput.focus();
+        return;
+      }
+
+      if (pctVal < 0 || pctVal > 100) {
+        showDolarAlert("El resguardo global (%) debe estar entre 0 y 100.", "error");
+        dolarProteccionPct.focus();
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(ADMIN_KEY_SESSION, clave);
+      } catch (_) {
+        // Ignorar
+      }
+
+      const payload = {
+        accion: "guardar_dolar_config",
+        clave: clave,
+        password: clave,
+        dolar_modo: modo,
+        dolar_manual: manualVal > 0 ? manualVal : 0,
+        proteccion_pct: pctVal
+      };
+
+      isSavingDolarConfig = true;
+      saveDolarConfigBtn.disabled = true;
+      saveDolarConfigBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Guardando...`;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        const rawText = await response.text();
+        let result = null;
+        try {
+          result = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Respuesta inválida del servidor. Revisá tu Google Apps Script.");
+        }
+
+        if (result && result.ok === true) {
+          dolarState.modo = modo;
+          dolarState.manual = manualVal > 0 ? manualVal : 0;
+          dolarState.proteccionPct = pctVal;
+          renderDolarUI();
+          renderProductsList();
+          showDolarAlert("¡Configuración de Dólar Blue y resguardo guardada en Config!", "success");
+        } else {
+          const errMsg = (result && (result.error || result.mensaje || result.message))
+            || "No se pudo guardar la configuración del dólar. Verificá la clave de administrador.";
+          showDolarAlert(errMsg, "error");
+        }
+      } catch (err) {
+        console.error("Error guardando config dólar:", err);
+        showDolarAlert(err.message || "Error de conexión al guardar la configuración del dólar.", "error");
+      } finally {
+        isSavingDolarConfig = false;
+        saveDolarConfigBtn.disabled = false;
+        saveDolarConfigBtn.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Guardar config. Dólar`;
+      }
+    }
+
+    function autoCalculateFormUsd(force = false) {
+      if (usdManuallyEdited && !force) return;
+      const ars = parseSafeNumber(prodPrecio.value, 0);
+      const dolar = getDolarBlueVigente().valor;
+      if (ars > 0 && dolar > 0) {
+        prodPrecioUsd.value = String(roundUsd2(ars / dolar));
+      } else if (force) {
+        prodPrecioUsd.value = "";
+      }
+    }
+
+    function updateFormPricingPreview() {
+      const ars = parseSafeNumber(prodPrecio.value, 0);
+      const usd = parseSafeNumber(prodPrecioUsd.value, 0);
+      const tope = parseSafeNumber(prodTopeArs.value, 0);
+      const pricing = calcularPrecioProducto({
+        precio: ars,
+        precio_usd: usd,
+        tope_ars: tope
+      });
+
+      previewPrecioTienda.textContent = formatARS(pricing.precioArs);
+      const usdStr = formatUSD(pricing.precioUsd);
+      previewDetalleUsd.textContent = usdStr
+        ? `Equivalente: ${usdStr} · Piso: ${formatARS(pricing.pisoArs)}`
+        : `Piso de protección: ${formatARS(pricing.pisoArs)}`;
+
+      if (pricing.tocandoTope) {
+        pricingPreviewBox.classList.add("is-tope");
+        previewEstadoTope.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Tocando tope de protección`;
+      } else if (pricing.actualizadoPorDolar) {
+        pricingPreviewBox.classList.remove("is-tope");
+        previewEstadoTope.innerHTML = `<i class="fa-solid fa-arrow-trend-up" style="color:#6ee7b7;"></i> Actualizado por suba del Blue`;
+      } else {
+        pricingPreviewBox.classList.remove("is-tope");
+        previewEstadoTope.textContent = "Dentro de rango normal";
+      }
+    }
+
     function parseSafeNumber(val, fallback = 0) {
       if (typeof val === "number" && Number.isFinite(val)) return val;
       const direct = Number(val);
@@ -1530,15 +2776,49 @@
       return Number.isFinite(cleaned) ? cleaned : fallback;
     }
 
+    function resolveCanonicalCategory(rawCat) {
+      const cleaned = String(rawCat ?? "").trim();
+      if (!cleaned) return "Otros";
+      const lower = cleaned.toLowerCase();
+      if (lower === "cables hdmi" || lower === "cable hdmi") return "Cable HDMI";
+      const matched = VALID_CATEGORIES.find((c) => c.toLowerCase() === lower);
+      return matched || "Otros";
+    }
+
+    function parsePhotoUrls(rawFoto) {
+      if (Array.isArray(rawFoto)) {
+        return rawFoto.map((u) => String(u || "").trim()).filter(Boolean);
+      }
+      const str = String(rawFoto ?? "").trim();
+      if (!str) return [];
+      if (str.startsWith("[") && str.endsWith("]")) {
+        try {
+          const parsed = JSON.parse(str);
+          if (Array.isArray(parsed)) {
+            return parsed.map((u) => String(u || "").trim()).filter(Boolean);
+          }
+        } catch (_) {
+          // Seguir con split por coma
+        }
+      }
+      return str
+        .split(/[\n,]+/)
+        .map((u) => u.trim())
+        .filter(Boolean);
+    }
+
     function normalizeProduct(raw, index) {
       const id = String(raw.id ?? raw.ID ?? `prod-${index + 1}`).trim();
       const nombre = String(raw.nombre ?? raw.Nombre ?? "Sin nombre").trim();
-      const catRaw = String(raw.categoria ?? raw.Categoria ?? "Otros").trim();
-      const categoria = VALID_CATEGORIES.includes(catRaw) ? catRaw : "Otros";
+      const categoria = resolveCanonicalCategory(raw.categoria ?? raw.Categoria);
       const precio = parseSafeNumber(raw.precio ?? raw.Precio, 0);
+      const precio_usd = parseSafeNumber(raw.precio_usd ?? raw.base_usd ?? raw.Precio_USD ?? raw.Base_USD, 0);
+      const tope_ars = parseSafeNumber(raw.tope_ars ?? raw.Tope_ARS ?? raw.precio_minimo, 0);
+      const aviso_tope = String(raw.aviso_tope ?? raw.Aviso_Tope ?? "").trim().toUpperCase();
       const stock = parseSafeNumber(raw.stock ?? raw.Stock, 0);
       const descripcion = String(raw.descripcion ?? raw.Descripcion ?? "").trim();
-      const foto_url = String(raw.foto_url ?? raw.Foto_URL ?? raw.imagen_url ?? raw.foto ?? raw.imagen ?? "").trim();
+      const fotos = parsePhotoUrls(raw.foto_url ?? raw.Foto_URL ?? raw.imagen_url ?? raw.foto ?? raw.imagen ?? "");
+      const foto_url = fotos.join(", ");
       const video_url = String(raw.video_url ?? raw.Video_URL ?? raw.video ?? "").trim();
       const activoRaw = String(raw.activo ?? raw.Activo ?? "SI").trim().toUpperCase();
       const activo = activoRaw === "NO" ? "NO" : "SI";
@@ -1548,9 +2828,13 @@
         nombre,
         categoria,
         precio: precio >= 0 ? precio : 0,
+        precio_usd: precio_usd >= 0 ? precio_usd : 0,
+        tope_ars: tope_ars >= 0 ? tope_ars : 0,
+        aviso_tope,
         stock: Math.max(0, Math.floor(stock)),
         descripcion,
         foto_url,
+        fotos,
         video_url,
         activo
       };
@@ -1604,14 +2888,15 @@
         (payload.config && typeof payload.config === "object" && payload.config) ||
         payload;
 
-      if (Object.prototype.hasOwnProperty.call(source, "banner1")) {
-        banner1Url.value = String(source.banner1 || "").trim();
-        updateBannerPreview(banner1Url, banner1PreviewWrap, banner1PreviewImg);
-      }
-      if (Object.prototype.hasOwnProperty.call(source, "banner2")) {
-        banner2Url.value = String(source.banner2 || "").trim();
-        updateBannerPreview(banner2Url, banner2PreviewWrap, banner2PreviewImg);
-      }
+      BANNER_SLOTS.forEach((slot) => {
+        if (Object.prototype.hasOwnProperty.call(source, slot.key)) {
+          slot.urlInput.value = String(source[slot.key] || "").trim();
+          updateBannerPreview(slot.urlInput, slot.previewWrap, slot.previewImg);
+        }
+        if (Object.prototype.hasOwnProperty.call(source, slot.linkKey)) {
+          slot.linkInput.value = String(source[slot.linkKey] || "").trim();
+        }
+      });
     }
 
     async function guardarBanners() {
@@ -1644,10 +2929,13 @@
       const payload = {
         accion: "guardar_banners",
         clave: clave,
-        password: clave,
-        banner1: banner1Url.value.trim(),
-        banner2: banner2Url.value.trim()
+        password: clave
       };
+
+      BANNER_SLOTS.forEach((slot) => {
+        payload[slot.key] = slot.urlInput.value.trim();
+        payload[slot.linkKey] = slot.linkInput.value.trim();
+      });
 
       isSavingBanners = true;
       saveBannersBtn.disabled = true;
@@ -1691,6 +2979,196 @@
       }
     }
 
+    // =========================================================================
+    // CAJA Y REGISTRO DE VENTAS
+    // =========================================================================
+    function showCajaAlert(message, type = "error") {
+      cajaAlertText.textContent = message;
+      cajaAlert.className = `form-alert visible ${type}`;
+      cajaAlertIcon.className = type === "success"
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-circle-exclamation";
+    }
+
+    function hideCajaAlert() {
+      cajaAlert.className = "form-alert";
+      cajaAlertText.textContent = "";
+    }
+
+    function applyVentasAndCajaFromPayload(payload) {
+      if (!payload || Array.isArray(payload) || typeof payload !== "object") return;
+
+      if (Array.isArray(payload.ventas)) {
+        ventasHistorial = payload.ventas;
+      }
+
+      if (payload.caja && typeof payload.caja === "object") {
+        cajaResumen = {
+          dinero_en_caja: parseSafeNumber(payload.caja.dinero_en_caja, 0),
+          ventas_hoy: parseSafeNumber(payload.caja.ventas_hoy, 0),
+          cantidad_ventas: parseSafeNumber(payload.caja.cantidad_ventas, ventasHistorial.length)
+        };
+      } else {
+        let dinero = 0;
+        ventasHistorial.forEach((v) => {
+          const monto = parseSafeNumber(v.total, 0);
+          const tipo = String(v.tipo || "INGRESO").trim().toUpperCase();
+          dinero += tipo === "EGRESO" ? -monto : monto;
+        });
+        cajaResumen = {
+          dinero_en_caja: dinero,
+          ventas_hoy: 0,
+          cantidad_ventas: ventasHistorial.length
+        };
+      }
+
+      renderCajaAndSales();
+    }
+
+    function renderCajaAndSales() {
+      kpiDineroCaja.textContent = formatARS(cajaResumen.dinero_en_caja);
+      kpiVentasHoy.textContent = formatARS(cajaResumen.ventas_hoy);
+      kpiCantidadVentas.textContent = String(cajaResumen.cantidad_ventas);
+
+      if (!Array.isArray(ventasHistorial) || ventasHistorial.length === 0) {
+        salesList.innerHTML = `
+          <div class="list-state">
+            <i class="fa-solid fa-receipt"></i>
+            Todavía no hay ventas o movimientos registrados en caja.
+          </div>
+        `;
+        return;
+      }
+
+      const ordered = [...ventasHistorial].reverse().slice(0, 60);
+      salesList.innerHTML = ordered.map((v) => {
+        const tipo = String(v.tipo || "INGRESO").trim().toUpperCase();
+        const isOut = tipo === "EGRESO";
+        const monto = parseSafeNumber(v.total, 0);
+        const signo = isOut ? "−" : "+";
+        const badgeClass = isOut ? "badge-sale-out" : "badge-sale-in";
+        const origenLabel = String(v.origen || "").trim() || (isOut ? "Egreso" : "Venta");
+        const metodo = String(v.metodo_pago || v.entrega || "").trim();
+        const cliente = String(v.cliente || "").trim();
+        const fecha = String(v.fecha || "").trim();
+        const detalle = String(v.detalle || "Movimiento de caja").trim();
+
+        return `
+          <div class="sale-row">
+            <div class="sale-info">
+              <div class="sale-title">${escapeHtml(detalle)}</div>
+              <div class="sale-meta">
+                <span class="badge ${badgeClass}">${escapeHtml(origenLabel)}</span>
+                ${metodo ? `<span><i class="fa-solid fa-credit-card"></i> ${escapeHtml(metodo)}</span>` : ""}
+                ${cliente ? `<span><i class="fa-solid fa-user"></i> ${escapeHtml(cliente)}</span>` : ""}
+                ${fecha ? `<span><i class="fa-regular fa-clock"></i> ${escapeHtml(fecha)}</span>` : ""}
+              </div>
+            </div>
+            <div class="sale-amount ${isOut ? "is-out" : "is-in"}">${signo} ${formatARS(monto)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function registrarVentaManual(event) {
+      event.preventDefault();
+      hideCajaAlert();
+
+      if (isPlaceholder(API_URL)) {
+        showCajaAlert("Falta configurar API_URL en admin.html.", "error");
+        return;
+      }
+
+      const clave = adminClave.value.trim();
+      if (!clave) {
+        showCajaAlert("Ingresá la Clave de administrador en el formulario superior antes de registrar un movimiento.", "error");
+        adminClave.focus();
+        adminClave.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const detalle = saleDetalle.value.trim();
+      const montoRaw = String(saleMonto.value ?? "").trim();
+      const monto = parseSafeNumber(montoRaw, NaN);
+      const tipo = saleTipo.value === "EGRESO" ? "EGRESO" : "INGRESO";
+      const metodo_pago = saleMetodo.value || "Efectivo";
+      const cliente = saleCliente.value.trim() || "Mostrador";
+
+      if (!detalle) {
+        showCajaAlert("Ingresá el concepto o producto vendido.", "error");
+        saleDetalle.focus();
+        return;
+      }
+
+      if (montoRaw === "" || !Number.isFinite(monto) || monto <= 0) {
+        showCajaAlert("Ingresá un monto válido mayor a 0.", "error");
+        saleMonto.focus();
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(ADMIN_KEY_SESSION, clave);
+      } catch (_) {
+        // Ignorar
+      }
+
+      const payload = {
+        accion: "registrar_venta",
+        clave: clave,
+        password: clave,
+        cliente: cliente,
+        detalle: detalle,
+        total: monto,
+        tipo: tipo,
+        metodo_pago: metodo_pago
+      };
+
+      isSavingSale = true;
+      saveSaleBtn.disabled = true;
+      saveSaleBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Registrando...`;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        const rawText = await response.text();
+        let result = null;
+        try {
+          result = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Respuesta inválida del servidor. Revisá tu Google Apps Script.");
+        }
+
+        if (result && result.ok === true) {
+          showCajaAlert(
+            tipo === "EGRESO"
+              ? `Egreso de ${formatARS(monto)} registrado en caja.`
+              : `Venta de ${formatARS(monto)} registrada en caja.`,
+            "success"
+          );
+          saleForm.reset();
+          await cargarProductos();
+        } else {
+          const errMsg = (result && (result.error || result.mensaje || result.message))
+            || "No se pudo registrar el movimiento. Verificá la clave de administrador.";
+          showCajaAlert(errMsg, "error");
+        }
+      } catch (err) {
+        console.error("Error registrando venta manual:", err);
+        showCajaAlert(err.message || "Error de conexión al registrar en caja.", "error");
+      } finally {
+        isSavingSale = false;
+        saveSaleBtn.disabled = false;
+        saveSaleBtn.innerHTML = `<i class="fa-solid fa-cash-register"></i> Registrar en Caja`;
+      }
+    }
+
     function hideFormAlert() {
       formAlert.className = "form-alert";
       formAlertText.textContent = "";
@@ -1723,17 +3201,132 @@
     }
 
     // =========================================================================
-    // VISTAS PREVIAS Y SUBIDA A CLOUDINARY
+    // VISTAS PREVIAS Y SUBIDA A CLOUDINARY (MULTI-FOTO + VIDEO)
     // =========================================================================
     function updateFotoPreview() {
-      const url = prodFotoUrl.value.trim();
-      const isValidPreviewUrl = /^(https?:\/\/|assets\/|\.\/|\/)/i.test(url);
-      if (url && isValidPreviewUrl) {
-        fotoPreviewImg.src = url;
-        fotoPreviewWrap.classList.add("visible");
+      const urls = parsePhotoUrls(prodFotoUrl.value).filter((u) => /^(https?:\/\/|assets\/|\.\/|\/)/i.test(u));
+      if (urls.length === 0) {
+        fotoGalleryPreview.innerHTML = "";
+        fotoGalleryPreview.classList.remove("visible");
+        return;
+      }
+
+      fotoGalleryPreview.innerHTML = urls.map((url, idx) => `
+        <div class="photo-thumb-item">
+          <img src="${escapeHtml(url)}" alt="Foto ${idx + 1}" onerror="this.style.opacity='0.25';">
+          ${idx === 0 ? `<span class="photo-thumb-main-tag">Principal</span>` : ""}
+          <button type="button" class="photo-thumb-remove" data-remove-photo-idx="${idx}" title="Quitar esta foto" aria-label="Quitar foto ${idx + 1}">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join("");
+      fotoGalleryPreview.classList.add("visible");
+    }
+
+    function uploadSingleFilePromise(file, resourceType, onProgress) {
+      return new Promise((resolve, reject) => {
+        const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CLOUD_NAME.trim())}/${resourceType}/upload`;
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("upload_preset", CLOUDINARY_PRESET.trim());
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", endpoint, true);
+
+        xhr.upload.onprogress = (e) => {
+          if (e.lengthComputable && typeof onProgress === "function") {
+            onProgress(Math.round((e.loaded / e.total) * 100));
+          }
+        };
+
+        xhr.onload = () => {
+          try {
+            const data = JSON.parse(xhr.responseText);
+            const uploadedUrl = data && (data.secure_url || data.url);
+            if (xhr.status >= 200 && xhr.status < 300 && uploadedUrl) {
+              resolve(uploadedUrl);
+            } else {
+              const msg = (data && data.error && data.error.message) || `Error HTTP ${xhr.status}`;
+              reject(new Error(msg));
+            }
+          } catch (_) {
+            reject(new Error("Respuesta inválida de Cloudinary."));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error("Error de red al subir a Cloudinary."));
+        xhr.send(formData);
+      });
+    }
+
+    async function uploadMultipleImagesToCloudinary(fileList) {
+      const files = Array.from(fileList || []).filter(Boolean);
+      if (files.length === 0) return;
+
+      if (!isCloudinaryConfigured()) {
+        fotoUploadStatus.textContent = "Cloudinary aún no está configurado: pegá las URLs separadas por coma abajo.";
+        fotoUploadStatus.className = "upload-status";
+        fotoFileInput.value = "";
+        prodFotoUrl.focus();
+        return;
+      }
+
+      activeUploads += 1;
+      saveBtn.disabled = true;
+      if (saveBannersBtn) saveBannersBtn.disabled = true;
+      fotoFileInput.disabled = true;
+      fotoProgressTrack.classList.add("active");
+      fotoProgressBar.style.width = "0%";
+      fotoUploadStatus.className = "upload-status";
+
+      const uploadedUrls = [];
+      let failedCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        fotoUploadStatus.textContent = files.length > 1
+          ? `Subiendo foto ${i + 1} de ${files.length}...`
+          : `Subiendo ${file.name}...`;
+        try {
+          const url = await uploadSingleFilePromise(file, "image", (pct) => {
+            const overallPct = Math.round(((i + pct / 100) / files.length) * 100);
+            fotoProgressBar.style.width = `${overallPct}%`;
+            fotoUploadStatus.textContent = files.length > 1
+              ? `Subiendo foto ${i + 1} de ${files.length}... ${pct}%`
+              : `Subiendo... ${pct}%`;
+          });
+          uploadedUrls.push(url);
+        } catch (err) {
+          console.error("Error subiendo foto:", err);
+          failedCount += 1;
+        }
+      }
+
+      activeUploads = Math.max(0, activeUploads - 1);
+      saveBtn.disabled = isSaving || activeUploads > 0;
+      if (saveBannersBtn) saveBannersBtn.disabled = isSavingBanners || activeUploads > 0;
+      fotoFileInput.disabled = false;
+      fotoProgressTrack.classList.remove("active");
+      fotoFileInput.value = "";
+
+      if (uploadedUrls.length > 0) {
+        const existingUrls = parsePhotoUrls(prodFotoUrl.value);
+        const merged = [...existingUrls];
+        uploadedUrls.forEach((u) => {
+          if (!merged.includes(u)) merged.push(u);
+        });
+        prodFotoUrl.value = merged.join(", ");
+        updateFotoPreview();
+
+        fotoUploadStatus.textContent = failedCount > 0
+          ? `Se subieron ${uploadedUrls.length} foto(s) (${failedCount} fallaron).`
+          : uploadedUrls.length === 1
+            ? "Imagen subida correctamente a Cloudinary."
+            : `${uploadedUrls.length} imágenes subidas correctamente a Cloudinary.`;
+        fotoUploadStatus.className = "upload-status ok";
       } else {
-        fotoPreviewImg.removeAttribute("src");
-        fotoPreviewWrap.classList.remove("visible");
+        fotoUploadStatus.textContent = "No se pudo subir ninguna imagen a Cloudinary. Revisá el preset o tu conexión.";
+        fotoUploadStatus.className = "upload-status err";
       }
     }
 
@@ -1849,6 +3442,10 @@
 
       refreshListBtn.classList.add("spinning");
       refreshListBtn.disabled = true;
+      if (refreshCajaBtn) {
+        refreshCajaBtn.classList.add("spinning");
+        refreshCajaBtn.disabled = true;
+      }
 
       try {
         const separator = API_URL.includes("?") ? "&" : "?";
@@ -1877,6 +3474,8 @@
 
         productos = extractProductsArray(data).map(normalizeProduct);
         applyBannersFromPayload(data);
+        applyDolarConfigFromPayload(data);
+        applyVentasAndCajaFromPayload(data);
         renderProductsList();
       } catch (err) {
         console.error("Error cargando productos en admin:", err);
@@ -1889,6 +3488,10 @@
       } finally {
         refreshListBtn.classList.remove("spinning");
         refreshListBtn.disabled = false;
+        if (refreshCajaBtn) {
+          refreshCajaBtn.classList.remove("spinning");
+          refreshCajaBtn.disabled = false;
+        }
       }
     }
 
@@ -1906,11 +3509,28 @@
       const totalCount = productos.length;
       const activeCount = productos.filter((p) => p.activo === "SI").length;
       const noStockCount = productos.filter((p) => p.stock <= 0).length;
+      const productosEnTope = productos.filter((p) => calcularPrecioProducto(p).tocandoTope);
+
+      if (topeWarningBanner && topeWarningText) {
+        if (productosEnTope.length > 0) {
+          const nombresMuestra = productosEnTope
+            .slice(0, 4)
+            .map((p) => escapeHtml(p.nombre))
+            .join(", ");
+          const extra = productosEnTope.length > 4 ? ` y ${productosEnTope.length - 4} más` : "";
+          topeWarningText.innerHTML = `<strong>Aviso de tope de protección (${productosEnTope.length} producto${productosEnTope.length === 1 ? "" : "s"}):</strong> ${nombresMuestra}${extra}. El Dólar Blue actual quedó por debajo de su base/tope configurado; el precio en tienda se mantiene protegido en su piso mínimo para que los revises.`;
+          topeWarningBanner.classList.add("visible");
+        } else {
+          topeWarningBanner.classList.remove("visible");
+          topeWarningText.innerHTML = "";
+        }
+      }
 
       statsStrip.innerHTML = `
         <span class="stat-chip">Total: <strong>${totalCount}</strong></span>
         <span class="stat-chip">Activos: <strong>${activeCount}</strong></span>
         <span class="stat-chip">Sin stock: <strong>${noStockCount}</strong></span>
+        ${productosEnTope.length > 0 ? `<span class="stat-chip" style="border-color:rgba(251,191,36,0.5);color:#fde68a;"><i class="fa-solid fa-triangle-exclamation"></i> En tope: <strong>${productosEnTope.length}</strong></span>` : ""}
       `;
 
       if (filtered.length === 0) {
@@ -1926,6 +3546,8 @@
       }
 
       productsList.innerHTML = filtered.map((p) => {
+        const pricing = calcularPrecioProducto(p);
+        const usdStr = formatUSD(pricing.precioUsd);
         const stockClass = p.stock <= 0
           ? "badge-stock-zero"
           : p.stock <= 3
@@ -1936,8 +3558,9 @@
         const activeLabel = p.activo === "SI" ? "Activo (SI)" : "Oculto (NO)";
         const isEditingRow = editingId && editingId === p.id;
 
-        const thumbHtml = p.foto_url
-          ? `<img src="${escapeHtml(p.foto_url)}" alt="${escapeHtml(p.nombre)}" loading="lazy" onerror="this.parentElement.innerHTML='<i class=&quot;fa-solid fa-image&quot;></i>';">`
+        const firstPhoto = (p.fotos && p.fotos[0]) || "";
+        const thumbHtml = firstPhoto
+          ? `<img src="${escapeHtml(firstPhoto)}" alt="${escapeHtml(p.nombre)}" loading="lazy" onerror="this.parentElement.innerHTML='<i class=&quot;fa-solid fa-image&quot;></i>';">`
           : `<i class="fa-solid fa-microchip"></i>`;
 
         return `
@@ -1946,7 +3569,10 @@
             <div class="row-info">
               <div class="row-name" title="${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)}</div>
               <div class="row-meta">
-                <span class="row-price">${formatARS(p.precio)}</span>
+                <span class="row-price">${formatARS(pricing.precioArs)}</span>
+                ${usdStr ? `<span class="row-price-usd">(${escapeHtml(usdStr)})</span>` : ""}
+                ${pricing.actualizadoPorDolar ? `<span class="badge badge-dolar-up" title="Subió respecto al precio base (${formatARS(p.precio)})"><i class="fa-solid fa-arrow-trend-up"></i> Blue</span>` : ""}
+                ${pricing.tocandoTope ? `<span class="badge badge-tope-warn" title="Protegido en piso mínimo: ${formatARS(pricing.pisoArs)}"><i class="fa-solid fa-triangle-exclamation"></i> Tope protección</span>` : ""}
                 <span class="badge badge-cat" data-cat="${escapeHtml(p.categoria)}">${escapeHtml(p.categoria)}</span>
                 <span class="badge ${stockClass}">${stockLabel}</span>
                 <span class="badge ${activeClass}">${activeLabel}</span>
@@ -1969,10 +3595,16 @@
       if (!p) return;
 
       editingId = p.id;
+      usdManuallyEdited = p.precio_usd > 0;
       prodId.value = p.id;
       prodNombre.value = p.nombre;
       prodCategoria.value = VALID_CATEGORIES.includes(p.categoria) ? p.categoria : "Otros";
       prodPrecio.value = String(p.precio);
+      prodPrecioUsd.value = p.precio_usd > 0 ? String(p.precio_usd) : "";
+      if (!(p.precio_usd > 0)) {
+        autoCalculateFormUsd(true);
+      }
+      prodTopeArs.value = p.tope_ars > 0 ? String(p.tope_ars) : "";
       prodStock.value = String(p.stock);
       prodDescripcion.value = p.descripcion;
       prodFotoUrl.value = p.foto_url;
@@ -1986,6 +3618,7 @@
 
       updateFotoPreview();
       updateVideoPreview();
+      updateFormPricingPreview();
 
       formModeBadge.textContent = `Editando ID: ${p.id}`;
       formModeBadge.classList.add("editing");
@@ -1999,8 +3632,11 @@
     function clearForm(keepAlert = false) {
       const savedClave = adminClave.value;
       editingId = "";
+      usdManuallyEdited = false;
       productForm.reset();
       prodId.value = "";
+      prodPrecioUsd.value = "";
+      prodTopeArs.value = "";
       adminClave.value = savedClave;
       prodCategoria.value = "Cargadores";
       prodActivo.value = "SI";
@@ -2009,6 +3645,7 @@
 
       updateFotoPreview();
       updateVideoPreview();
+      updateFormPricingPreview();
 
       formModeBadge.textContent = "Nuevo producto";
       formModeBadge.classList.remove("editing");
@@ -2038,6 +3675,18 @@
       const stockRaw = String(prodStock.value ?? "").trim();
       const precio = parseSafeNumber(precioRaw, NaN);
       const stock = parseSafeNumber(stockRaw, NaN);
+      const dolarActivo = getDolarBlueVigente().valor;
+      const precioUsdInputVal = parseSafeNumber(prodPrecioUsd.value, 0);
+      const precio_usd = precioUsdInputVal > 0
+        ? roundUsd2(precioUsdInputVal)
+        : (precio > 0 && dolarActivo > 0 ? roundUsd2(precio / dolarActivo) : 0);
+      const tope_ars = Math.max(0, parseSafeNumber(prodTopeArs.value, 0));
+      const previewEval = calcularPrecioProducto({
+        precio: Number.isFinite(precio) ? precio : 0,
+        precio_usd: precio_usd,
+        tope_ars: tope_ars
+      });
+      const aviso_tope = previewEval.tocandoTope ? "SI" : "NO";
       const descripcion = prodDescripcion.value.trim();
       const foto_url = prodFotoUrl.value.trim();
       const video_url = prodVideoUrl.value.trim();
@@ -2081,6 +3730,10 @@
         nombre: nombre,
         categoria: categoria,
         precio: precio,
+        precio_usd: precio_usd,
+        base_usd: precio_usd,
+        tope_ars: tope_ars,
+        aviso_tope: aviso_tope,
         stock: Math.floor(stock),
         descripcion: descripcion,
         foto_url: foto_url,
@@ -2146,56 +3799,48 @@
         : `<i class="fa-solid fa-eye"></i>`;
     });
 
-    banner1FileInput.addEventListener("change", () => {
-      const file = banner1FileInput.files && banner1FileInput.files[0];
-      uploadToCloudinary(file, "image", {
-        input: banner1FileInput,
-        urlField: banner1Url,
-        status: banner1UploadStatus,
-        progressTrack: banner1ProgressTrack,
-        progressBar: banner1ProgressBar,
-        onPreview: () => updateBannerPreview(banner1Url, banner1PreviewWrap, banner1PreviewImg)
+    BANNER_SLOTS.forEach((slot) => {
+      slot.fileInput.addEventListener("change", () => {
+        const file = slot.fileInput.files && slot.fileInput.files[0];
+        uploadToCloudinary(file, "image", {
+          input: slot.fileInput,
+          urlField: slot.urlInput,
+          status: slot.status,
+          progressTrack: slot.progressTrack,
+          progressBar: slot.progressBar,
+          onPreview: () => updateBannerPreview(slot.urlInput, slot.previewWrap, slot.previewImg)
+        });
       });
-    });
 
-    banner2FileInput.addEventListener("change", () => {
-      const file = banner2FileInput.files && banner2FileInput.files[0];
-      uploadToCloudinary(file, "image", {
-        input: banner2FileInput,
-        urlField: banner2Url,
-        status: banner2UploadStatus,
-        progressTrack: banner2ProgressTrack,
-        progressBar: banner2ProgressBar,
-        onPreview: () => updateBannerPreview(banner2Url, banner2PreviewWrap, banner2PreviewImg)
+      slot.urlInput.addEventListener("input", () => {
+        updateBannerPreview(slot.urlInput, slot.previewWrap, slot.previewImg);
+        if (bannersAlert.classList.contains("error")) hideBannersAlert();
       });
-    });
 
-    banner1Url.addEventListener("input", () => {
-      updateBannerPreview(banner1Url, banner1PreviewWrap, banner1PreviewImg);
-      if (bannersAlert.classList.contains("error")) hideBannersAlert();
-    });
-    banner2Url.addEventListener("input", () => {
-      updateBannerPreview(banner2Url, banner2PreviewWrap, banner2PreviewImg);
-      if (bannersAlert.classList.contains("error")) hideBannersAlert();
-    });
-    banner1PreviewImg.addEventListener("error", () => {
-      banner1PreviewWrap.classList.remove("visible");
-    });
-    banner2PreviewImg.addEventListener("error", () => {
-      banner2PreviewWrap.classList.remove("visible");
+      slot.linkInput.addEventListener("input", () => {
+        if (bannersAlert.classList.contains("error")) hideBannersAlert();
+      });
+
+      slot.previewImg.addEventListener("error", () => {
+        slot.previewWrap.classList.remove("visible");
+      });
     });
     saveBannersBtn.addEventListener("click", guardarBanners);
 
     fotoFileInput.addEventListener("change", () => {
-      const file = fotoFileInput.files && fotoFileInput.files[0];
-      uploadToCloudinary(file, "image", {
-        input: fotoFileInput,
-        urlField: prodFotoUrl,
-        status: fotoUploadStatus,
-        progressTrack: fotoProgressTrack,
-        progressBar: fotoProgressBar,
-        onPreview: updateFotoPreview
-      });
+      uploadMultipleImagesToCloudinary(fotoFileInput.files);
+    });
+
+    fotoGalleryPreview.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-photo-idx]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-remove-photo-idx"));
+      const urls = parsePhotoUrls(prodFotoUrl.value);
+      if (idx >= 0 && idx < urls.length) {
+        urls.splice(idx, 1);
+        prodFotoUrl.value = urls.join(", ");
+        updateFotoPreview();
+      }
     });
 
     videoFileInput.addEventListener("change", () => {
@@ -2212,9 +3857,47 @@
 
     prodFotoUrl.addEventListener("input", updateFotoPreview);
     prodVideoUrl.addEventListener("input", updateVideoPreview);
-    fotoPreviewImg.addEventListener("error", () => {
-      fotoPreviewWrap.classList.remove("visible");
+
+    prodPrecio.addEventListener("input", () => {
+      autoCalculateFormUsd(false);
+      updateFormPricingPreview();
     });
+    prodPrecioUsd.addEventListener("input", () => {
+      usdManuallyEdited = prodPrecioUsd.value.trim() !== "";
+      updateFormPricingPreview();
+    });
+    prodTopeArs.addEventListener("input", updateFormPricingPreview);
+    recalcUsdBtn.addEventListener("click", () => {
+      usdManuallyEdited = false;
+      autoCalculateFormUsd(true);
+      updateFormPricingPreview();
+    });
+
+    refreshDolarBtn.addEventListener("click", () => fetchDolarBlueLive(true));
+    saveDolarConfigBtn.addEventListener("click", guardarDolarConfig);
+    dolarModoSelect.addEventListener("change", () => {
+      dolarState.modo = dolarModoSelect.value === "manual" ? "manual" : "auto";
+      renderDolarUI();
+      renderProductsList();
+    });
+    dolarManualInput.addEventListener("input", () => {
+      const v = parseSafeNumber(dolarManualInput.value, 0);
+      dolarState.manual = v > 0 ? v : 0;
+      renderDolarUI();
+      renderProductsList();
+    });
+    dolarProteccionPct.addEventListener("input", () => {
+      const v = parseSafeNumber(dolarProteccionPct.value, 0);
+      dolarState.proteccionPct = v >= 0 ? v : 0;
+      renderDolarUI();
+      renderProductsList();
+    });
+
+    saleForm.addEventListener("submit", registrarVentaManual);
+    saleForm.addEventListener("input", () => {
+      if (cajaAlert.classList.contains("error")) hideCajaAlert();
+    });
+    refreshCajaBtn.addEventListener("click", cargarProductos);
 
     productForm.addEventListener("input", () => {
       if (formAlert.classList.contains("error")) {
@@ -2241,7 +3924,10 @@
       // Ignorar
     }
 
+    loadCachedDolarBlue();
+    renderDolarUI();
     checkConfigWarnings();
+    fetchDolarBlueLive(false);
     cargarProductos();
   </script>
 </body>
