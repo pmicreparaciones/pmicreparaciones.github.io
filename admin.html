@@ -903,6 +903,13 @@
       border: 1px solid rgba(251, 191, 36, 0.58);
     }
 
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
     .edit-btn {
       padding: 0.54rem 0.9rem;
       border-radius: 9px;
@@ -924,6 +931,43 @@
       background: var(--orange-neon);
       border-color: var(--orange-neon);
       color: #050608;
+    }
+
+    .delete-btn {
+      padding: 0.54rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .delete-btn:hover:not(:disabled) {
+      background: var(--red-danger);
+      border-color: #f87171;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.32);
+    }
+
+    .delete-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .row-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .list-state {
@@ -966,8 +1010,13 @@
         width: 52px;
         height: 52px;
       }
-      .edit-btn {
+      .row-actions {
         grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .edit-btn,
+      .delete-btn {
         justify-content: center;
       }
       .nav-btn span {
@@ -1508,6 +1557,211 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ==========================================================================
+       PESTAÑAS DE NAVEGACIÓN DEL PANEL ADMIN + FILTROS DE LISTADO
+       ========================================================================== */
+    .admin-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.35rem;
+      padding: 0.45rem;
+      border-radius: var(--radius-md);
+      background: rgba(15, 19, 27, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      flex-wrap: wrap;
+    }
+
+    .admin-tab-btn {
+      flex: 1;
+      min-width: 210px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.15rem;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--chrome-300);
+      font-family: var(--font-heading);
+      font-size: 1.06rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .admin-tab-btn:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--chrome-100);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 106, 0, 0.24), rgba(245, 158, 11, 0.16));
+      border-color: rgba(255, 145, 0, 0.65);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(255, 106, 0, 0.24);
+    }
+
+    .admin-tab-btn.active i {
+      color: var(--orange-light);
+    }
+
+    .tab-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      padding: 0.1rem 0.52rem;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.18);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: var(--cyan-tech);
+      font-family: var(--font-body);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .admin-tab-btn.active .tab-count-badge {
+      background: var(--orange-neon);
+      border-color: #fde68a;
+      color: #050608;
+    }
+
+    .admin-tab-panel {
+      display: none;
+    }
+
+    .admin-tab-panel.active {
+      display: block;
+    }
+
+    .admin-form-single {
+      margin-bottom: 1.5rem;
+    }
+
+    .list-filters-bar {
+      display: grid;
+      grid-template-columns: 1fr minmax(210px, 280px) auto;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .list-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .list-search-wrap i.fa-magnifying-glass {
+      position: absolute;
+      left: 0.88rem;
+      color: var(--text-dark);
+      font-size: 0.88rem;
+      pointer-events: none;
+    }
+
+    .list-search-wrap input {
+      width: 100%;
+      padding: 0.68rem 2.3rem 0.68rem 2.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--chrome-100);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .list-search-wrap input:focus {
+      border-color: var(--orange-neon);
+      box-shadow: 0 0 0 3px var(--orange-alpha-10);
+    }
+
+    .list-clear-search-btn {
+      position: absolute;
+      right: 0.45rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .list-clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .list-clear-search-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--chrome-100);
+    }
+
+    .list-results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .list-results-counter {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--chrome-200);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .list-results-counter i {
+      color: var(--cyan-tech);
+    }
+
+    .tope-jump-btn {
+      margin-left: 0.5rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 7px;
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tope-jump-btn:hover {
+      background: #f59e0b;
+      color: #050608;
+    }
+
+    @media (max-width: 760px) {
+      .list-filters-bar {
+        grid-template-columns: 1fr;
+      }
+      .admin-tab-btn {
+        min-width: 150px;
+        font-size: 0.98rem;
+        padding: 0.7rem 0.85rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1550,8 +1804,514 @@
         <div id="configWarningText"></div>
       </div>
 
+      <!-- PESTAÑAS PRINCIPALES DEL PANEL -->
+      <nav class="admin-tabs-bar" role="tablist" aria-label="Secciones del panel de administración">
+        <button
+          type="button"
+          id="tabBtnGestion"
+          class="admin-tab-btn active"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tabPanelGestion"
+          data-admin-tab="gestion"
+        >
+          <i class="fa-solid fa-sliders"></i>
+          <span>Cargar / Editar y Caja</span>
+        </button>
+
+        <button
+          type="button"
+          id="tabBtnProductos"
+          class="admin-tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tabPanelProductos"
+          data-admin-tab="productos"
+        >
+          <i class="fa-solid fa-boxes-stacked"></i>
+          <span>Productos cargados</span>
+          <span id="tabProductosCount" class="tab-count-badge">0</span>
+        </button>
+      </nav>
+
+      <!-- PESTAÑA 1: CARGAR / EDITAR, CAJA, DÓLAR BLUE Y BANNERS -->
+      <div id="tabPanelGestion" class="admin-tab-panel active" role="tabpanel" aria-labelledby="tabBtnGestion">
+      <!-- SECCIÓN DÓLAR BLUE Y PROTECCIÓN DE PRECIOS -->
+      <section class="panel-card dolar-panel" aria-labelledby="dolarPanelTitle">
+        <div class="panel-header">
+          <h2 id="dolarPanelTitle" class="panel-title">
+            <i class="fa-solid fa-dollar-sign"></i> Dólar Blue y Protección de Precios
+          </h2>
+          <button type="button" id="refreshDolarBtn" class="refresh-list-btn">
+            <i class="fa-solid fa-arrows-rotate"></i> Consultar Blue en vivo
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <div id="dolarAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
+            <i id="dolarAlertIcon" class="fa-solid fa-circle-info"></i>
+            <div id="dolarAlertText"></div>
+          </div>
+
+          <div class="dolar-grid">
+            <div class="dolar-rate-box">
+              <div class="dolar-rate-top">
+                <span class="dolar-rate-label"><i class="fa-solid fa-chart-line"></i> Dólar Blue Venta</span>
+                <span id="dolarFuenteBadge" class="dolar-source-pill">Consultando...</span>
+              </div>
+              <div id="dolarVigenteValor" class="dolar-rate-value">$ 0</div>
+              <div id="dolarFechaInfo" class="dolar-rate-sub">Consultando cotización en vivo (DolarApi)...</div>
+            </div>
+
+            <div>
+              <div class="dolar-controls-grid">
+                <div class="form-group">
+                  <label class="form-label" for="dolarModoSelect">
+                    <span>Modo de cotización</span>
+                  </label>
+                  <select id="dolarModoSelect" class="form-select">
+                    <option value="auto">Automático (DolarApi + respaldo)</option>
+                    <option value="manual">Manual fijo (referencia Ámbito / propia)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="dolarManualInput">
+                    <span>Dólar respaldo / manual (ARS)</span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="dolarManualInput"
+                    class="form-input"
+                    placeholder="Ej: 1250"
+                    min="0"
+                    step="any"
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="dolarProteccionPct">
+                    <span>Resguardo mínimo global (%)</span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="dolarProteccionPct"
+                    class="form-input"
+                    placeholder="Ej: 0"
+                    min="0"
+                    max="100"
+                    step="0.5"
+                    value="0"
+                  >
+                </div>
+              </div>
+
+              <div class="dolar-actions-row">
+                <span class="banners-hint">
+                  Si el Dólar Blue sube, los precios se actualizan según su base en USD. El resguardo global (%) es solo colchón de referencia; las alertas de tope aplican únicamente a productos con tope manual cargado.
+                </span>
+                <button type="button" id="saveDolarConfigBtn" class="btn-save-banners" style="min-width: 210px;">
+                  <i class="fa-solid fa-shield-halved"></i> Guardar config. Dólar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="topeWarningBanner" class="tope-warning-banner" role="alert">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div id="topeWarningText"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULARIO CARGAR / EDITAR PRODUCTO -->
+      <section class="panel-card admin-form-single" id="formPanel">
+          <div class="panel-header">
+            <h1 class="panel-title">
+              <i class="fa-solid fa-box-open"></i> Cargar / Editar Producto
+            </h1>
+            <span id="formModeBadge" class="mode-badge">Nuevo producto</span>
+          </div>
+
+          <div class="panel-body">
+            <form id="productForm" class="admin-form" novalidate>
+              <input type="hidden" id="prodId" value="">
+
+              <div id="formAlert" class="form-alert" role="alert">
+                <i id="formAlertIcon" class="fa-solid fa-circle-info"></i>
+                <div id="formAlertText"></div>
+              </div>
+
+              <!-- Clave de administrador -->
+              <div class="form-group">
+                <label class="form-label" for="adminClave">
+                  <span>Clave de administrador <span class="req">*</span></span>
+                </label>
+                <div class="password-wrap">
+                  <input
+                    type="password"
+                    id="adminClave"
+                    class="form-input"
+                    placeholder="Ingresá tu clave de administrador"
+                    autocomplete="current-password"
+                    required
+                  >
+                  <button type="button" id="togglePassBtn" class="toggle-pass-btn" aria-label="Mostrar u ocultar clave">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Nombre -->
+              <div class="form-group">
+                <label class="form-label" for="prodNombre">
+                  <span>Nombre del producto <span class="req">*</span></span>
+                </label>
+                <input
+                  type="text"
+                  id="prodNombre"
+                  class="form-input"
+                  placeholder="Ej: Cargador Original Turbo 33W USB-C"
+                  required
+                >
+              </div>
+
+              <!-- Categoría y Estado -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="prodCategoria">
+                    <span>Categoría <span class="req">*</span></span>
+                  </label>
+                  <select id="prodCategoria" class="form-select" required>
+                    <option value="Cargadores">Cargadores</option>
+                    <option value="Cables">Cables</option>
+                    <option value="Cable HDMI">Cable HDMI</option>
+                    <option value="Cable de red">Cable de red</option>
+                    <option value="Mouse y teclados">Mouse y teclados</option>
+                    <option value="Cables PS">Cables PS</option>
+                    <option value="Joysticks">Joysticks</option>
+                    <option value="Auriculares">Auriculares</option>
+                    <option value="Parlantes">Parlantes</option>
+                    <option value="Otros">Otros</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prodActivo">
+                    <span>Estado (Visible) <span class="req">*</span></span>
+                  </label>
+                  <select id="prodActivo" class="form-select" required>
+                    <option value="SI">SI (Activo en tienda)</option>
+                    <option value="NO">NO (Oculto)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Precio y Stock -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="prodPrecio">
+                    <span>Precio (ARS $) <span class="req">*</span></span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="prodPrecio"
+                    class="form-input"
+                    placeholder="Ej: 25000"
+                    min="0"
+                    step="any"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prodStock">
+                    <span>Stock disponible <span class="req">*</span></span>
+                  </label>
+                  <input
+                    type="number"
+                    id="prodStock"
+                    class="form-input"
+                    placeholder="Ej: 10"
+                    min="0"
+                    step="1"
+                    required
+                  >
+                </div>
+              </div>
+
+              <!-- Precio base USD y Tope de protección -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="prodPrecioUsd">
+                    <span>Precio base (USD)</span>
+                    <button type="button" id="recalcUsdBtn" class="mini-auto-btn" title="Recalcular USD según precio en pesos y Dólar Blue vigente">
+                      <i class="fa-solid fa-wand-magic-sparkles"></i> Auto
+                    </button>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="prodPrecioUsd"
+                    class="form-input"
+                    placeholder="Se calcula automático"
+                    min="0"
+                    step="0.01"
+                  >
+                  <span class="field-hint">Equivalente en USD al cargar el producto (editable).</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prodTopeArs">
+                    <span>Precio mínimo / tope (ARS)</span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="prodTopeArs"
+                    class="form-input"
+                    placeholder="Opcional (dejalo vacío si no querés tope)"
+                    min="0"
+                    step="any"
+                  >
+                  <span class="field-hint">Opcional: solo si cargás un monto, el precio no baja de ese piso y avisa si lo toca.</span>
+                </div>
+              </div>
+
+              <div id="pricingPreviewBox" class="pricing-preview-box">
+                <div class="pricing-preview-row">
+                  <span>Precio publicado en tienda:</span>
+                  <span id="previewPrecioTienda" class="pricing-preview-strong">$ 0</span>
+                </div>
+                <div class="pricing-preview-row">
+                  <span id="previewDetalleUsd">Equivalente: —</span>
+                  <span id="previewEstadoTope">Sin tope manual</span>
+                </div>
+              </div>
+
+              <!-- Descripción -->
+              <div class="form-group">
+                <label class="form-label" for="prodDescripcion">
+                  <span>Descripción corta</span>
+                </label>
+                <textarea
+                  id="prodDescripcion"
+                  class="form-textarea"
+                  placeholder="Detalles clave, compatibilidad, potencia, largo del cable, etc."
+                ></textarea>
+              </div>
+
+              <!-- Subida de Fotos (una o varias) -->
+              <div class="form-group">
+                <label class="form-label" for="prodFotoUrl">
+                  <span>Fotos del producto (podés subir varias)</span>
+                </label>
+                <div class="media-upload-box">
+                  <div class="upload-row">
+                    <label class="file-upload-label">
+                      <i class="fa-solid fa-cloud-arrow-up"></i> Subir imágenes
+                      <input type="file" id="fotoFileInput" accept="image/*" multiple>
+                    </label>
+                    <span id="fotoUploadStatus" class="upload-status">Podés seleccionar varias fotos a la vez o pegar URLs separadas por coma.</span>
+                  </div>
+
+                  <div id="fotoProgressTrack" class="upload-progress-track">
+                    <div id="fotoProgressBar" class="upload-progress-bar"></div>
+                  </div>
+
+                  <input
+                    type="text"
+                    inputmode="url"
+                    id="prodFotoUrl"
+                    class="form-input"
+                    placeholder="https://..., https://... (URLs separadas por coma)"
+                  >
+
+                  <div id="fotoGalleryPreview" class="photo-gallery-preview" aria-label="Vista previa de fotos"></div>
+                </div>
+              </div>
+
+              <!-- Subida de Video -->
+              <div class="form-group">
+                <label class="form-label" for="prodVideoUrl">
+                  <span>Video del producto (opcional)</span>
+                </label>
+                <div class="media-upload-box">
+                  <div class="upload-row">
+                    <label class="file-upload-label">
+                      <i class="fa-solid fa-film"></i> Subir video
+                      <input type="file" id="videoFileInput" accept="video/*">
+                    </label>
+                    <span id="videoUploadStatus" class="upload-status">Opcional: subí un clip corto o pegá una URL.</span>
+                  </div>
+
+                  <div id="videoProgressTrack" class="upload-progress-track">
+                    <div id="videoProgressBar" class="upload-progress-bar"></div>
+                  </div>
+
+                  <input
+                    type="text"
+                    inputmode="url"
+                    id="prodVideoUrl"
+                    class="form-input"
+                    placeholder="https://... (URL directa del video o YouTube)"
+                  >
+
+                  <div id="videoPreviewWrap" class="media-preview-wrap">
+                    <video id="videoPreviewPlayer" controls playsinline muted preload="metadata"></video>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Botones -->
+              <div class="form-actions">
+                <button type="submit" id="saveBtn" class="btn-save">
+                  <i class="fa-solid fa-floppy-disk"></i> Guardar Producto
+                </button>
+                <button type="button" id="clearFormBtn" class="btn-clear">
+                  <i class="fa-solid fa-eraser"></i> Limpiar formulario / Nuevo
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      <!-- SECCIÓN CAJA Y REGISTRO DE VENTAS -->
+      <section class="panel-card caja-panel" aria-labelledby="cajaPanelTitle">
+        <div class="panel-header">
+          <h2 id="cajaPanelTitle" class="panel-title">
+            <i class="fa-solid fa-cash-register"></i> Caja y Registro de Ventas
+          </h2>
+          <button type="button" id="refreshCajaBtn" class="refresh-list-btn">
+            <i class="fa-solid fa-arrows-rotate"></i> Actualizar caja
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <div id="cajaAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
+            <i id="cajaAlertIcon" class="fa-solid fa-circle-info"></i>
+            <div id="cajaAlertText"></div>
+          </div>
+
+          <div class="caja-kpi-grid">
+            <div class="caja-kpi-card kpi-cash">
+              <span class="caja-kpi-label"><i class="fa-solid fa-wallet"></i> Dinero en Caja</span>
+              <span id="kpiDineroCaja" class="caja-kpi-value">$ 0</span>
+            </div>
+            <div class="caja-kpi-card">
+              <span class="caja-kpi-label"><i class="fa-solid fa-calendar-day" style="color:#ff9d3b;"></i> Ventas de Hoy</span>
+              <span id="kpiVentasHoy" class="caja-kpi-value">$ 0</span>
+            </div>
+            <div class="caja-kpi-card">
+              <span class="caja-kpi-label"><i class="fa-solid fa-receipt" style="color:#00e5ff;"></i> Movimientos Registrados</span>
+              <span id="kpiCantidadVentas" class="caja-kpi-value">0</span>
+            </div>
+            <div class="caja-kpi-card">
+              <span class="caja-kpi-label"><i class="fa-solid fa-dollar-sign" style="color:#38bdf8;"></i> Dólar Blue Vigente</span>
+              <span id="kpiDolarBlue" class="caja-kpi-value">$ 0</span>
+              <span id="kpiDolarFuente" class="field-hint">Consultando...</span>
+            </div>
+          </div>
+
+          <div class="caja-layout">
+            <form id="saleForm" class="caja-form-box" novalidate>
+              <div class="caja-sub-title">
+                <i class="fa-solid fa-circle-plus"></i> Registrar venta / movimiento manual
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="saleDetalle">
+                  <span>Concepto / Producto vendido <span class="req">*</span></span>
+                </label>
+                <input
+                  type="text"
+                  id="saleDetalle"
+                  class="form-input"
+                  placeholder="Ej: Venta mostrador - Cargador 33W USB-C"
+                  required
+                >
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="saleMonto">
+                    <span>Monto (ARS $) <span class="req">*</span></span>
+                  </label>
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="saleMonto"
+                    class="form-input"
+                    placeholder="Ej: 18500"
+                    min="0"
+                    step="any"
+                    required
+                  >
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="saleTipo">
+                    <span>Tipo de movimiento</span>
+                  </label>
+                  <select id="saleTipo" class="form-select">
+                    <option value="INGRESO">Ingreso / Venta (+)</option>
+                    <option value="EGRESO">Egreso / Retiro (−)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label class="form-label" for="saleMetodo">
+                    <span>Medio de pago</span>
+                  </label>
+                  <select id="saleMetodo" class="form-select">
+                    <option value="Efectivo">Efectivo</option>
+                    <option value="Transferencia">Transferencia</option>
+                    <option value="Mercado Pago">Mercado Pago</option>
+                    <option value="Tarjeta">Tarjeta</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="saleCliente">
+                    <span>Cliente (opcional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="saleCliente"
+                    class="form-input"
+                    placeholder="Ej: Mostrador"
+                  >
+                </div>
+              </div>
+
+              <button type="submit" id="saveSaleBtn" class="btn-save-banners" style="width: 100%;">
+                <i class="fa-solid fa-cash-register"></i> Registrar en Caja
+              </button>
+            </form>
+
+            <div>
+              <div class="caja-sub-title" style="margin-bottom: 0.75rem;">
+                <i class="fa-solid fa-clock-rotate-left" style="color: #00e5ff;"></i> Historial reciente de Ventas y Caja
+              </div>
+              <div id="salesList" class="sales-list">
+                <div class="list-state">
+                  <i class="fa-solid fa-receipt"></i>
+                  Aún no hay movimientos registrados.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- SECCIÓN BANNERS DE PORTADA (CARRUSEL - 4 BANNERS) -->
-      <section class="panel-card banners-panel" aria-labelledby="bannersPanelTitle">
+      <section class="panel-card banners-panel" aria-labelledby="bannersPanelTitle" style="margin-top: 1.5rem; margin-bottom: 0;">
         <div class="panel-header">
           <h2 id="bannersPanelTitle" class="panel-title">
             <i class="fa-solid fa-images"></i> Banners de Portada (Carrusel)
@@ -1701,7 +2461,7 @@
 
           <div class="banners-footer">
             <div class="banners-hint">
-              <i class="fa-solid fa-key" style="color: #ff9d3b;"></i> Usa la misma <strong>Clave de administrador</strong> ingresada abajo. Cada banner tiene su propio enlace independiente (o ninguno si lo dejás vacío).
+              <i class="fa-solid fa-key" style="color: #ff9d3b;"></i> Usa la misma <strong>Clave de administrador</strong> ingresada arriba. Cada banner tiene su propio enlace independiente (o ninguno si lo dejás vacío).
             </div>
             <button type="button" id="saveBannersBtn" class="btn-save-banners">
               <i class="fa-solid fa-floppy-disk"></i> Guardar Banners
@@ -1709,356 +2469,14 @@
           </div>
         </div>
       </section>
+      </div>
 
-      <!-- SECCIÓN DÓLAR BLUE Y PROTECCIÓN DE PRECIOS -->
-      <section class="panel-card dolar-panel" aria-labelledby="dolarPanelTitle">
-        <div class="panel-header">
-          <h2 id="dolarPanelTitle" class="panel-title">
-            <i class="fa-solid fa-dollar-sign"></i> Dólar Blue y Protección de Precios
-          </h2>
-          <button type="button" id="refreshDolarBtn" class="refresh-list-btn">
-            <i class="fa-solid fa-arrows-rotate"></i> Consultar Blue en vivo
-          </button>
-        </div>
-
-        <div class="panel-body">
-          <div id="dolarAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
-            <i id="dolarAlertIcon" class="fa-solid fa-circle-info"></i>
-            <div id="dolarAlertText"></div>
-          </div>
-
-          <div class="dolar-grid">
-            <div class="dolar-rate-box">
-              <div class="dolar-rate-top">
-                <span class="dolar-rate-label"><i class="fa-solid fa-chart-line"></i> Dólar Blue Venta</span>
-                <span id="dolarFuenteBadge" class="dolar-source-pill">Consultando...</span>
-              </div>
-              <div id="dolarVigenteValor" class="dolar-rate-value">$ 0</div>
-              <div id="dolarFechaInfo" class="dolar-rate-sub">Consultando cotización en vivo (DolarApi)...</div>
-            </div>
-
-            <div>
-              <div class="dolar-controls-grid">
-                <div class="form-group">
-                  <label class="form-label" for="dolarModoSelect">
-                    <span>Modo de cotización</span>
-                  </label>
-                  <select id="dolarModoSelect" class="form-select">
-                    <option value="auto">Automático (DolarApi + respaldo)</option>
-                    <option value="manual">Manual fijo (referencia Ámbito / propia)</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="dolarManualInput">
-                    <span>Dólar respaldo / manual (ARS)</span>
-                  </label>
-                  <input
-                    type="number"
-                    inputmode="decimal"
-                    id="dolarManualInput"
-                    class="form-input"
-                    placeholder="Ej: 1250"
-                    min="0"
-                    step="any"
-                  >
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="dolarProteccionPct">
-                    <span>Resguardo mínimo global (%)</span>
-                  </label>
-                  <input
-                    type="number"
-                    inputmode="decimal"
-                    id="dolarProteccionPct"
-                    class="form-input"
-                    placeholder="Ej: 0"
-                    min="0"
-                    max="100"
-                    step="0.5"
-                    value="0"
-                  >
-                </div>
-              </div>
-
-              <div class="dolar-actions-row">
-                <span class="banners-hint">
-                  Si el Dólar Blue sube, los precios se actualizan según su base en USD. Si baja, nunca caen por debajo del piso/tope configurado.
-                </span>
-                <button type="button" id="saveDolarConfigBtn" class="btn-save-banners" style="min-width: 210px;">
-                  <i class="fa-solid fa-shield-halved"></i> Guardar config. Dólar
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div id="topeWarningBanner" class="tope-warning-banner" role="alert">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <div id="topeWarningText"></div>
-          </div>
-        </div>
-      </section>
-
-      <div class="admin-grid">
-        <!-- COLUMNA 1: FORMULARIO -->
-        <section class="panel-card" id="formPanel">
-          <div class="panel-header">
-            <h1 class="panel-title">
-              <i class="fa-solid fa-box-open"></i> Cargar / Editar Producto
-            </h1>
-            <span id="formModeBadge" class="mode-badge">Nuevo producto</span>
-          </div>
-
-          <div class="panel-body">
-            <form id="productForm" class="admin-form" novalidate>
-              <input type="hidden" id="prodId" value="">
-
-              <div id="formAlert" class="form-alert" role="alert">
-                <i id="formAlertIcon" class="fa-solid fa-circle-info"></i>
-                <div id="formAlertText"></div>
-              </div>
-
-              <!-- Clave de administrador -->
-              <div class="form-group">
-                <label class="form-label" for="adminClave">
-                  <span>Clave de administrador <span class="req">*</span></span>
-                </label>
-                <div class="password-wrap">
-                  <input
-                    type="password"
-                    id="adminClave"
-                    class="form-input"
-                    placeholder="Ingresá tu clave de administrador"
-                    autocomplete="current-password"
-                    required
-                  >
-                  <button type="button" id="togglePassBtn" class="toggle-pass-btn" aria-label="Mostrar u ocultar clave">
-                    <i class="fa-solid fa-eye"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Nombre -->
-              <div class="form-group">
-                <label class="form-label" for="prodNombre">
-                  <span>Nombre del producto <span class="req">*</span></span>
-                </label>
-                <input
-                  type="text"
-                  id="prodNombre"
-                  class="form-input"
-                  placeholder="Ej: Cargador Original Turbo 33W USB-C"
-                  required
-                >
-              </div>
-
-              <!-- Categoría y Estado -->
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="prodCategoria">
-                    <span>Categoría <span class="req">*</span></span>
-                  </label>
-                  <select id="prodCategoria" class="form-select" required>
-                    <option value="Cargadores">Cargadores</option>
-                    <option value="Cables">Cables</option>
-                    <option value="Cable HDMI">Cable HDMI</option>
-                    <option value="Cable de red">Cable de red</option>
-                    <option value="Mouse y teclados">Mouse y teclados</option>
-                    <option value="Cables PS">Cables PS</option>
-                    <option value="Joysticks">Joysticks</option>
-                    <option value="Auriculares">Auriculares</option>
-                    <option value="Parlantes">Parlantes</option>
-                    <option value="Otros">Otros</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="prodActivo">
-                    <span>Estado (Visible) <span class="req">*</span></span>
-                  </label>
-                  <select id="prodActivo" class="form-select" required>
-                    <option value="SI">SI (Activo en tienda)</option>
-                    <option value="NO">NO (Oculto)</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Precio y Stock -->
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="prodPrecio">
-                    <span>Precio (ARS $) <span class="req">*</span></span>
-                  </label>
-                  <input
-                    type="number"
-                    inputmode="decimal"
-                    id="prodPrecio"
-                    class="form-input"
-                    placeholder="Ej: 25000"
-                    min="0"
-                    step="any"
-                    required
-                  >
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="prodStock">
-                    <span>Stock disponible <span class="req">*</span></span>
-                  </label>
-                  <input
-                    type="number"
-                    id="prodStock"
-                    class="form-input"
-                    placeholder="Ej: 10"
-                    min="0"
-                    step="1"
-                    required
-                  >
-                </div>
-              </div>
-
-              <!-- Precio base USD y Tope de protección -->
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="prodPrecioUsd">
-                    <span>Precio base (USD)</span>
-                    <button type="button" id="recalcUsdBtn" class="mini-auto-btn" title="Recalcular USD según precio en pesos y Dólar Blue vigente">
-                      <i class="fa-solid fa-wand-magic-sparkles"></i> Auto
-                    </button>
-                  </label>
-                  <input
-                    type="number"
-                    inputmode="decimal"
-                    id="prodPrecioUsd"
-                    class="form-input"
-                    placeholder="Se calcula automático"
-                    min="0"
-                    step="0.01"
-                  >
-                  <span class="field-hint">Equivalente en USD al cargar el producto (editable).</span>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="prodTopeArs">
-                    <span>Precio mínimo / tope (ARS)</span>
-                  </label>
-                  <input
-                    type="number"
-                    inputmode="decimal"
-                    id="prodTopeArs"
-                    class="form-input"
-                    placeholder="Opcional (default: precio base)"
-                    min="0"
-                    step="any"
-                  >
-                  <span class="field-hint">Piso de protección: el precio nunca baja de este monto.</span>
-                </div>
-              </div>
-
-              <div id="pricingPreviewBox" class="pricing-preview-box">
-                <div class="pricing-preview-row">
-                  <span>Precio publicado en tienda:</span>
-                  <span id="previewPrecioTienda" class="pricing-preview-strong">$ 0</span>
-                </div>
-                <div class="pricing-preview-row">
-                  <span id="previewDetalleUsd">Equivalente: —</span>
-                  <span id="previewEstadoTope">Sin aviso de tope</span>
-                </div>
-              </div>
-
-              <!-- Descripción -->
-              <div class="form-group">
-                <label class="form-label" for="prodDescripcion">
-                  <span>Descripción corta</span>
-                </label>
-                <textarea
-                  id="prodDescripcion"
-                  class="form-textarea"
-                  placeholder="Detalles clave, compatibilidad, potencia, largo del cable, etc."
-                ></textarea>
-              </div>
-
-              <!-- Subida de Fotos (una o varias) -->
-              <div class="form-group">
-                <label class="form-label" for="prodFotoUrl">
-                  <span>Fotos del producto (podés subir varias)</span>
-                </label>
-                <div class="media-upload-box">
-                  <div class="upload-row">
-                    <label class="file-upload-label">
-                      <i class="fa-solid fa-cloud-arrow-up"></i> Subir imágenes
-                      <input type="file" id="fotoFileInput" accept="image/*" multiple>
-                    </label>
-                    <span id="fotoUploadStatus" class="upload-status">Podés seleccionar varias fotos a la vez o pegar URLs separadas por coma.</span>
-                  </div>
-
-                  <div id="fotoProgressTrack" class="upload-progress-track">
-                    <div id="fotoProgressBar" class="upload-progress-bar"></div>
-                  </div>
-
-                  <input
-                    type="text"
-                    inputmode="url"
-                    id="prodFotoUrl"
-                    class="form-input"
-                    placeholder="https://..., https://... (URLs separadas por coma)"
-                  >
-
-                  <div id="fotoGalleryPreview" class="photo-gallery-preview" aria-label="Vista previa de fotos"></div>
-                </div>
-              </div>
-
-              <!-- Subida de Video -->
-              <div class="form-group">
-                <label class="form-label" for="prodVideoUrl">
-                  <span>Video del producto (opcional)</span>
-                </label>
-                <div class="media-upload-box">
-                  <div class="upload-row">
-                    <label class="file-upload-label">
-                      <i class="fa-solid fa-film"></i> Subir video
-                      <input type="file" id="videoFileInput" accept="video/*">
-                    </label>
-                    <span id="videoUploadStatus" class="upload-status">Opcional: subí un clip corto o pegá una URL.</span>
-                  </div>
-
-                  <div id="videoProgressTrack" class="upload-progress-track">
-                    <div id="videoProgressBar" class="upload-progress-bar"></div>
-                  </div>
-
-                  <input
-                    type="text"
-                    inputmode="url"
-                    id="prodVideoUrl"
-                    class="form-input"
-                    placeholder="https://... (URL directa del video o YouTube)"
-                  >
-
-                  <div id="videoPreviewWrap" class="media-preview-wrap">
-                    <video id="videoPreviewPlayer" controls playsinline muted preload="metadata"></video>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Botones -->
-              <div class="form-actions">
-                <button type="submit" id="saveBtn" class="btn-save">
-                  <i class="fa-solid fa-floppy-disk"></i> Guardar Producto
-                </button>
-                <button type="button" id="clearFormBtn" class="btn-clear">
-                  <i class="fa-solid fa-eraser"></i> Limpiar formulario / Nuevo
-                </button>
-              </div>
-            </form>
-          </div>
-        </section>
-
-        <!-- COLUMNA 2: LISTA DE PRODUCTOS -->
+      <!-- PESTAÑA 2: PRODUCTOS CARGADOS -->
+      <div id="tabPanelProductos" class="admin-tab-panel" role="tabpanel" aria-labelledby="tabBtnProductos">
         <section class="panel-card">
           <div class="panel-header">
             <h2 class="panel-title">
-              <i class="fa-solid fa-boxes-stacked"></i> Productos Actuales
+              <i class="fa-solid fa-boxes-stacked"></i> Productos Cargados
             </h2>
             <button type="button" id="refreshListBtn" class="refresh-list-btn">
               <i class="fa-solid fa-arrows-rotate"></i> Actualizar lista
@@ -2066,19 +2484,51 @@
           </div>
 
           <div class="panel-body">
-            <div class="list-toolbar">
-              <div class="list-search">
+            <div id="productsListAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
+              <i id="productsListAlertIcon" class="fa-solid fa-circle-info"></i>
+              <div id="productsListAlertText"></div>
+            </div>
+
+            <div class="list-filters-bar">
+              <div class="list-search-wrap">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input
                   type="text"
                   id="listSearchInput"
-                  placeholder="Filtrar por nombre o categoría..."
+                  placeholder="Buscar por nombre o descripción..."
                   autocomplete="off"
                 >
+                <button type="button" id="clearListSearchBtn" class="list-clear-search-btn" aria-label="Limpiar búsqueda">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
               </div>
+
+              <select id="listCategoryFilter" class="form-select" aria-label="Filtrar por categoría">
+                <option value="Todas">Todas las categorías</option>
+                <option value="Cargadores">Cargadores</option>
+                <option value="Cables">Cables</option>
+                <option value="Joysticks">Joysticks</option>
+                <option value="Auriculares">Auriculares</option>
+                <option value="Cable HDMI">Cables HDMI</option>
+                <option value="Cable de red">Cable de red</option>
+                <option value="Mouse y teclados">Mouse y teclados</option>
+                <option value="Cables PS">Cables PS</option>
+                <option value="Parlantes">Parlantes</option>
+                <option value="Otros">Otros</option>
+              </select>
+
+              <button type="button" id="resetListFiltersBtn" class="refresh-list-btn" title="Mostrar todos los productos">
+                <i class="fa-solid fa-filter-circle-xmark"></i> Limpiar filtros
+              </button>
             </div>
 
-            <div id="statsStrip" class="stats-strip"></div>
+            <div class="list-results-bar">
+              <div id="listResultsCounter" class="list-results-counter">
+                <i class="fa-solid fa-list-check"></i> Mostrando 0 de 0 productos cargados
+              </div>
+              <div id="statsStrip" class="stats-strip" style="margin-bottom: 0;"></div>
+            </div>
+
             <div id="productsList" class="products-list">
               <div class="list-state">
                 <i class="fa-solid fa-spinner fa-spin"></i>
@@ -2088,137 +2538,6 @@
           </div>
         </section>
       </div>
-
-      <!-- SECCIÓN CAJA Y REGISTRO DE VENTAS -->
-      <section class="panel-card caja-panel" aria-labelledby="cajaPanelTitle">
-        <div class="panel-header">
-          <h2 id="cajaPanelTitle" class="panel-title">
-            <i class="fa-solid fa-cash-register"></i> Caja y Registro de Ventas
-          </h2>
-          <button type="button" id="refreshCajaBtn" class="refresh-list-btn">
-            <i class="fa-solid fa-arrows-rotate"></i> Actualizar caja
-          </button>
-        </div>
-
-        <div class="panel-body">
-          <div id="cajaAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
-            <i id="cajaAlertIcon" class="fa-solid fa-circle-info"></i>
-            <div id="cajaAlertText"></div>
-          </div>
-
-          <div class="caja-kpi-grid">
-            <div class="caja-kpi-card kpi-cash">
-              <span class="caja-kpi-label"><i class="fa-solid fa-wallet"></i> Dinero en Caja</span>
-              <span id="kpiDineroCaja" class="caja-kpi-value">$ 0</span>
-            </div>
-            <div class="caja-kpi-card">
-              <span class="caja-kpi-label"><i class="fa-solid fa-calendar-day" style="color:#ff9d3b;"></i> Ventas de Hoy</span>
-              <span id="kpiVentasHoy" class="caja-kpi-value">$ 0</span>
-            </div>
-            <div class="caja-kpi-card">
-              <span class="caja-kpi-label"><i class="fa-solid fa-receipt" style="color:#00e5ff;"></i> Movimientos Registrados</span>
-              <span id="kpiCantidadVentas" class="caja-kpi-value">0</span>
-            </div>
-            <div class="caja-kpi-card">
-              <span class="caja-kpi-label"><i class="fa-solid fa-dollar-sign" style="color:#38bdf8;"></i> Dólar Blue Vigente</span>
-              <span id="kpiDolarBlue" class="caja-kpi-value">$ 0</span>
-              <span id="kpiDolarFuente" class="field-hint">Consultando...</span>
-            </div>
-          </div>
-
-          <div class="caja-layout">
-            <form id="saleForm" class="caja-form-box" novalidate>
-              <div class="caja-sub-title">
-                <i class="fa-solid fa-circle-plus"></i> Registrar venta / movimiento manual
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="saleDetalle">
-                  <span>Concepto / Producto vendido <span class="req">*</span></span>
-                </label>
-                <input
-                  type="text"
-                  id="saleDetalle"
-                  class="form-input"
-                  placeholder="Ej: Venta mostrador - Cargador 33W USB-C"
-                  required
-                >
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="saleMonto">
-                    <span>Monto (ARS $) <span class="req">*</span></span>
-                  </label>
-                  <input
-                    type="number"
-                    inputmode="decimal"
-                    id="saleMonto"
-                    class="form-input"
-                    placeholder="Ej: 18500"
-                    min="0"
-                    step="any"
-                    required
-                  >
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="saleTipo">
-                    <span>Tipo de movimiento</span>
-                  </label>
-                  <select id="saleTipo" class="form-select">
-                    <option value="INGRESO">Ingreso / Venta (+)</option>
-                    <option value="EGRESO">Egreso / Retiro (−)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label class="form-label" for="saleMetodo">
-                    <span>Medio de pago</span>
-                  </label>
-                  <select id="saleMetodo" class="form-select">
-                    <option value="Efectivo">Efectivo</option>
-                    <option value="Transferencia">Transferencia</option>
-                    <option value="Mercado Pago">Mercado Pago</option>
-                    <option value="Tarjeta">Tarjeta</option>
-                    <option value="Otro">Otro</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="saleCliente">
-                    <span>Cliente (opcional)</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="saleCliente"
-                    class="form-input"
-                    placeholder="Ej: Mostrador"
-                  >
-                </div>
-              </div>
-
-              <button type="submit" id="saveSaleBtn" class="btn-save-banners" style="width: 100%;">
-                <i class="fa-solid fa-cash-register"></i> Registrar en Caja
-              </button>
-            </form>
-
-            <div>
-              <div class="caja-sub-title" style="margin-bottom: 0.75rem;">
-                <i class="fa-solid fa-clock-rotate-left" style="color: #00e5ff;"></i> Historial reciente de Ventas y Caja
-              </div>
-              <div id="salesList" class="sales-list">
-                <div class="list-state">
-                  <i class="fa-solid fa-receipt"></i>
-                  Aún no hay movimientos registrados.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   </main>
 
@@ -2268,9 +2587,16 @@
     let isSavingBanners = false;
     let isSavingDolarConfig = false;
     let isSavingSale = false;
+    let isDeletingProduct = false;
     let activeUploads = 0;
     let usdManuallyEdited = false;
+    let activeAdminTab = "gestion";
 
+    const tabBtnGestion = document.getElementById("tabBtnGestion");
+    const tabBtnProductos = document.getElementById("tabBtnProductos");
+    const tabProductosCount = document.getElementById("tabProductosCount");
+    const tabPanelGestion = document.getElementById("tabPanelGestion");
+    const tabPanelProductos = document.getElementById("tabPanelProductos");
     const configWarning = document.getElementById("configWarning");
     const configWarningText = document.getElementById("configWarningText");
     const bannersAlert = document.getElementById("bannersAlert");
@@ -2346,7 +2672,14 @@
     const saveBtn = document.getElementById("saveBtn");
     const clearFormBtn = document.getElementById("clearFormBtn");
     const refreshListBtn = document.getElementById("refreshListBtn");
+    const productsListAlert = document.getElementById("productsListAlert");
+    const productsListAlertIcon = document.getElementById("productsListAlertIcon");
+    const productsListAlertText = document.getElementById("productsListAlertText");
     const listSearchInput = document.getElementById("listSearchInput");
+    const clearListSearchBtn = document.getElementById("clearListSearchBtn");
+    const listCategoryFilter = document.getElementById("listCategoryFilter");
+    const resetListFiltersBtn = document.getElementById("resetListFiltersBtn");
+    const listResultsCounter = document.getElementById("listResultsCounter");
     const statsStrip = document.getElementById("statsStrip");
     const productsList = document.getElementById("productsList");
 
@@ -2488,33 +2821,41 @@
       const baseArs = Math.max(0, parseSafeNumber(product && product.precio, 0));
       const baseUsd = Math.max(0, parseSafeNumber(product && product.precio_usd, 0));
       const topeArs = Math.max(0, parseSafeNumber(product && product.tope_ars, 0));
-      const proteccionPct = Math.max(0, parseSafeNumber(dolarState.proteccionPct, 0));
       const dolar = getDolarBlueVigente().valor;
+      const tieneTopeManual = topeArs > 0;
+      const pisoArs = tieneTopeManual ? topeArs : 0;
+      const toleranciaRedondeo = dolar > 0 ? Math.max(10, Math.ceil(dolar * 0.006)) : 0;
 
-      const pisoArs = topeArs > 0
-        ? topeArs
-        : (proteccionPct > 0 ? Math.round(baseArs * (1 + proteccionPct / 100)) : baseArs);
-
-      let precioArs = Math.max(baseArs, pisoArs);
+      let precioArs = baseArs;
       let tocandoTope = false;
       let actualizadoPorDolar = false;
 
       if (dolar > 0 && baseUsd > 0) {
         const arsPorDolar = Math.round(baseUsd * dolar);
-        const toleranciaRedondeo = Math.max(10, Math.ceil(dolar * 0.006));
+        const esRuidoSobreBase = Math.abs(arsPorDolar - baseArs) <= toleranciaRedondeo;
+        const arsEvaluado = esRuidoSobreBase ? baseArs : arsPorDolar;
 
-        if (arsPorDolar > pisoArs) {
-          const esSoloRuidoBase = topeArs === 0 && proteccionPct === 0 && Math.abs(arsPorDolar - baseArs) <= toleranciaRedondeo;
-          precioArs = esSoloRuidoBase ? baseArs : arsPorDolar;
-          actualizadoPorDolar = precioArs > baseArs;
-        } else {
-          precioArs = pisoArs;
-          if (topeArs > 0) {
-            tocandoTope = arsPorDolar <= topeArs;
+        if (tieneTopeManual) {
+          if (arsEvaluado < (topeArs - toleranciaRedondeo)) {
+            precioArs = topeArs;
+            tocandoTope = true;
           } else {
-            tocandoTope = arsPorDolar < (pisoArs - toleranciaRedondeo);
+            precioArs = Math.max(topeArs, arsEvaluado);
+            tocandoTope = false;
+            actualizadoPorDolar = precioArs > baseArs;
           }
+        } else {
+          if (arsEvaluado > baseArs) {
+            precioArs = arsEvaluado;
+            actualizadoPorDolar = true;
+          } else {
+            precioArs = baseArs;
+          }
+          tocandoTope = false;
         }
+      } else if (tieneTopeManual && baseArs < topeArs) {
+        precioArs = topeArs;
+        tocandoTope = true;
       }
 
       const precioUsd = dolar > 0
@@ -2525,6 +2866,7 @@
         precioArs,
         precioUsd,
         pisoArs,
+        tieneTopeManual,
         tocandoTope,
         actualizadoPorDolar,
         dolar
@@ -2559,6 +2901,11 @@
           : "Usando última cotización guardada en este navegador.";
       } else {
         dolarFechaInfo.textContent = "No hay cotización disponible. Podés cargar un valor manual de respaldo.";
+      }
+
+      if (dolarState.proteccionPct > 0 && active.valor > 0) {
+        const dolarRefColchon = Math.round(active.valor * (1 + dolarState.proteccionPct / 100));
+        dolarFechaInfo.textContent += ` · Ref. colchón +${dolarState.proteccionPct}%: ${formatARS(dolarRefColchon)}`;
       }
 
       if (kpiDolarBlue) {
@@ -2752,9 +3099,15 @@
 
       previewPrecioTienda.textContent = formatARS(pricing.precioArs);
       const usdStr = formatUSD(pricing.precioUsd);
-      previewDetalleUsd.textContent = usdStr
-        ? `Equivalente: ${usdStr} · Piso: ${formatARS(pricing.pisoArs)}`
-        : `Piso de protección: ${formatARS(pricing.pisoArs)}`;
+      if (pricing.tieneTopeManual) {
+        previewDetalleUsd.textContent = usdStr
+          ? `Equivalente: ${usdStr} · Tope manual: ${formatARS(pricing.pisoArs)}`
+          : `Tope manual: ${formatARS(pricing.pisoArs)}`;
+      } else {
+        previewDetalleUsd.textContent = usdStr
+          ? `Equivalente: ${usdStr} · Sin tope manual`
+          : "Sin tope manual";
+      }
 
       if (pricing.tocandoTope) {
         pricingPreviewBox.classList.add("is-tope");
@@ -2762,9 +3115,12 @@
       } else if (pricing.actualizadoPorDolar) {
         pricingPreviewBox.classList.remove("is-tope");
         previewEstadoTope.innerHTML = `<i class="fa-solid fa-arrow-trend-up" style="color:#6ee7b7;"></i> Actualizado por suba del Blue`;
-      } else {
+      } else if (pricing.tieneTopeManual) {
         pricingPreviewBox.classList.remove("is-tope");
         previewEstadoTope.textContent = "Dentro de rango normal";
+      } else {
+        pricingPreviewBox.classList.remove("is-tope");
+        previewEstadoTope.textContent = "Sin tope manual";
       }
     }
 
@@ -3174,6 +3530,40 @@
       formAlertText.textContent = "";
     }
 
+    function showProductsListAlert(message, type = "error") {
+      productsListAlertText.textContent = message;
+      productsListAlert.className = `form-alert visible ${type}`;
+      productsListAlertIcon.className = type === "success"
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-circle-exclamation";
+    }
+
+    function hideProductsListAlert() {
+      productsListAlert.className = "form-alert";
+      productsListAlertText.textContent = "";
+    }
+
+    function setActiveAdminTab(tabName) {
+      const target = tabName === "productos" ? "productos" : "gestion";
+      activeAdminTab = target;
+      const isProductos = target === "productos";
+
+      if (tabBtnGestion) {
+        tabBtnGestion.classList.toggle("active", !isProductos);
+        tabBtnGestion.setAttribute("aria-selected", !isProductos ? "true" : "false");
+      }
+      if (tabBtnProductos) {
+        tabBtnProductos.classList.toggle("active", isProductos);
+        tabBtnProductos.setAttribute("aria-selected", isProductos ? "true" : "false");
+      }
+      if (tabPanelGestion) {
+        tabPanelGestion.classList.toggle("active", !isProductos);
+      }
+      if (tabPanelProductos) {
+        tabPanelProductos.classList.toggle("active", isProductos);
+      }
+    }
+
     function isCloudinaryConfigured() {
       return !isPlaceholder(CLOUDINARY_CLOUD_NAME) && !isPlaceholder(CLOUDINARY_PRESET);
     }
@@ -3497,10 +3887,21 @@
 
     function renderProductsList() {
       const term = listSearchInput.value.trim().toLowerCase();
+      const selectedCat = listCategoryFilter ? listCategoryFilter.value : "Todas";
+
+      if (clearListSearchBtn) {
+        clearListSearchBtn.classList.toggle("visible", term.length > 0);
+      }
+
       const filtered = productos.filter((p) => {
+        if (selectedCat && selectedCat !== "Todas") {
+          const canonicalSelected = resolveCanonicalCategory(selectedCat);
+          if (p.categoria !== canonicalSelected) return false;
+        }
         if (!term) return true;
         return (
           p.nombre.toLowerCase().includes(term) ||
+          p.descripcion.toLowerCase().includes(term) ||
           p.categoria.toLowerCase().includes(term) ||
           p.id.toLowerCase().includes(term)
         );
@@ -3509,7 +3910,18 @@
       const totalCount = productos.length;
       const activeCount = productos.filter((p) => p.activo === "SI").length;
       const noStockCount = productos.filter((p) => p.stock <= 0).length;
-      const productosEnTope = productos.filter((p) => calcularPrecioProducto(p).tocandoTope);
+      const productosEnTope = productos.filter((p) => {
+        const pr = calcularPrecioProducto(p);
+        return pr.tieneTopeManual && pr.tocandoTope;
+      });
+
+      if (tabProductosCount) {
+        tabProductosCount.textContent = String(totalCount);
+      }
+
+      if (listResultsCounter) {
+        listResultsCounter.innerHTML = `<i class="fa-solid fa-list-check"></i> Mostrando <strong>${filtered.length}</strong> de <strong>${totalCount}</strong> producto${totalCount === 1 ? "" : "s"} cargado${totalCount === 1 ? "" : "s"}`;
+      }
 
       if (topeWarningBanner && topeWarningText) {
         if (productosEnTope.length > 0) {
@@ -3518,7 +3930,7 @@
             .map((p) => escapeHtml(p.nombre))
             .join(", ");
           const extra = productosEnTope.length > 4 ? ` y ${productosEnTope.length - 4} más` : "";
-          topeWarningText.innerHTML = `<strong>Aviso de tope de protección (${productosEnTope.length} producto${productosEnTope.length === 1 ? "" : "s"}):</strong> ${nombresMuestra}${extra}. El Dólar Blue actual quedó por debajo de su base/tope configurado; el precio en tienda se mantiene protegido en su piso mínimo para que los revises.`;
+          topeWarningText.innerHTML = `<strong>Aviso de tope de protección (${productosEnTope.length} producto${productosEnTope.length === 1 ? "" : "s"}):</strong> ${nombresMuestra}${extra}. El Dólar Blue actual quedó por debajo de su base/tope configurado; el precio en tienda se mantiene protegido en su piso mínimo para que los revises. <button type="button" class="tope-jump-btn" data-jump-productos>Ver en Productos cargados →</button>`;
           topeWarningBanner.classList.add("visible");
         } else {
           topeWarningBanner.classList.remove("visible");
@@ -3538,8 +3950,8 @@
           <div class="list-state">
             <i class="fa-solid fa-box-open"></i>
             ${productos.length === 0
-              ? "Todavía no hay productos cargados. Usá el formulario para crear el primero."
-              : "No hay productos que coincidan con tu búsqueda."}
+              ? "Todavía no hay productos cargados. Usá la pestaña \"Cargar / Editar y Caja\" para crear el primero."
+              : "No hay productos que coincidan con el texto o la categoría seleccionada."}
           </div>
         `;
         return;
@@ -3568,6 +3980,7 @@
             <div class="row-thumb">${thumbHtml}</div>
             <div class="row-info">
               <div class="row-name" title="${escapeHtml(p.nombre)}">${escapeHtml(p.nombre)}</div>
+              ${p.descripcion ? `<div class="row-desc" title="${escapeHtml(p.descripcion)}">${escapeHtml(p.descripcion)}</div>` : ""}
               <div class="row-meta">
                 <span class="row-price">${formatARS(pricing.precioArs)}</span>
                 ${usdStr ? `<span class="row-price-usd">(${escapeHtml(usdStr)})</span>` : ""}
@@ -3579,12 +3992,111 @@
                 ${p.video_url ? `<span title="Tiene video"><i class="fa-solid fa-video" style="color:#00e5ff;"></i></span>` : ""}
               </div>
             </div>
-            <button type="button" class="edit-btn" data-edit-id="${escapeHtml(p.id)}">
-              <i class="fa-solid fa-pen-to-square"></i> Editar
-            </button>
+            <div class="row-actions">
+              <button type="button" class="edit-btn" data-edit-id="${escapeHtml(p.id)}">
+                <i class="fa-solid fa-pen-to-square"></i> Editar
+              </button>
+              <button type="button" class="delete-btn" data-delete-id="${escapeHtml(p.id)}" ${isDeletingProduct ? "disabled" : ""}>
+                <i class="fa-solid fa-trash-can"></i> Eliminar
+              </button>
+            </div>
           </div>
         `;
       }).join("");
+    }
+
+    async function eliminarProducto(productId, triggerBtn) {
+      hideProductsListAlert();
+
+      if (isDeletingProduct) return;
+
+      const product = productos.find((item) => item.id === productId);
+      if (!product) {
+        showProductsListAlert("No se encontró el producto seleccionado.", "error");
+        return;
+      }
+
+      if (isPlaceholder(API_URL)) {
+        showProductsListAlert("Falta configurar API_URL en admin.html antes de eliminar productos.", "error");
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `¿Seguro que querés eliminar el producto "${product.nombre}" (ID: ${product.id})?\n\nEsta acción borrará la fila de Google Sheets y NO se puede deshacer.`
+      );
+      if (!confirmed) return;
+
+      let clave = adminClave.value.trim();
+      if (!clave) {
+        const entered = window.prompt("Ingresá tu clave de administrador para confirmar la eliminación:");
+        if (entered === null) return;
+        clave = String(entered).trim();
+        if (!clave) {
+          showProductsListAlert("Ingresá la clave de administrador para eliminar un producto.", "error");
+          return;
+        }
+        adminClave.value = clave;
+      }
+
+      try {
+        sessionStorage.setItem(ADMIN_KEY_SESSION, clave);
+      } catch (_) {
+        // Ignorar
+      }
+
+      isDeletingProduct = true;
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Eliminando...`;
+      }
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            accion: "eliminar_producto",
+            clave: clave,
+            password: clave,
+            id: product.id
+          }),
+          redirect: "follow"
+        });
+
+        const rawText = await response.text();
+        let result = null;
+        try {
+          result = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Respuesta inválida del servidor. Revisá tu Google Apps Script.");
+        }
+
+        if (result && result.ok === true) {
+          if (editingId && editingId === product.id) {
+            clearForm(false);
+          }
+          await cargarProductos();
+          showProductsListAlert(
+            `Producto "${product.nombre}" eliminado correctamente de Google Sheets.`,
+            "success"
+          );
+        } else {
+          const errMsg = (result && (result.error || result.mensaje || result.message))
+            || "No se pudo eliminar el producto. Verificá la clave de administrador.";
+          showProductsListAlert(errMsg, "error");
+        }
+      } catch (err) {
+        console.error("Error eliminando producto:", err);
+        showProductsListAlert(
+          err.message || "Error de conexión al eliminar el producto.",
+          "error"
+        );
+      } finally {
+        isDeletingProduct = false;
+        renderProductsList();
+      }
     }
 
     // =========================================================================
@@ -3625,8 +4137,11 @@
       hideFormAlert();
       renderProductsList();
 
-      formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-      prodNombre.focus();
+      setActiveAdminTab("gestion");
+      setTimeout(() => {
+        formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        prodNombre.focus();
+      }, 40);
     }
 
     function clearForm(keepAlert = false) {
@@ -3907,13 +4422,50 @@
 
     productForm.addEventListener("submit", guardarProducto);
     clearFormBtn.addEventListener("click", () => clearForm(false));
-    refreshListBtn.addEventListener("click", cargarProductos);
+    refreshListBtn.addEventListener("click", () => {
+      hideProductsListAlert();
+      cargarProductos();
+    });
+
+    tabBtnGestion.addEventListener("click", () => setActiveAdminTab("gestion"));
+    tabBtnProductos.addEventListener("click", () => {
+      setActiveAdminTab("productos");
+      renderProductsList();
+    });
+
+    if (topeWarningBanner) {
+      topeWarningBanner.addEventListener("click", (e) => {
+        if (e.target.closest("[data-jump-productos]")) {
+          setActiveAdminTab("productos");
+          renderProductsList();
+        }
+      });
+    }
+
     listSearchInput.addEventListener("input", renderProductsList);
+    clearListSearchBtn.addEventListener("click", () => {
+      listSearchInput.value = "";
+      listSearchInput.focus();
+      renderProductsList();
+    });
+    listCategoryFilter.addEventListener("change", renderProductsList);
+    resetListFiltersBtn.addEventListener("click", () => {
+      listSearchInput.value = "";
+      listCategoryFilter.value = "Todas";
+      hideProductsListAlert();
+      renderProductsList();
+    });
 
     productsList.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-edit-id]");
-      if (!btn) return;
-      loadProductIntoForm(btn.getAttribute("data-edit-id"));
+      const editBtn = e.target.closest("[data-edit-id]");
+      if (editBtn) {
+        loadProductIntoForm(editBtn.getAttribute("data-edit-id"));
+        return;
+      }
+      const deleteBtn = e.target.closest("[data-delete-id]");
+      if (deleteBtn && !deleteBtn.disabled) {
+        eliminarProducto(deleteBtn.getAttribute("data-delete-id"), deleteBtn);
+      }
     });
 
     // Restaurar clave guardada temporalmente en la pestaña actual

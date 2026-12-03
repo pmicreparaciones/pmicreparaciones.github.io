@@ -3239,31 +3239,34 @@
       const baseArs = Math.max(0, parseSafeNumber(product && product.precio, 0));
       const baseUsd = Math.max(0, parseSafeNumber(product && product.precio_usd, 0));
       const topeArs = Math.max(0, parseSafeNumber(product && product.tope_ars, 0));
-      const proteccionPct = Math.max(0, parseSafeNumber(dolarState.proteccionPct, 0));
       const dolar = getDolarBlueVigente().valor;
+      const tieneTopeManual = topeArs > 0;
+      const pisoArs = tieneTopeManual ? topeArs : 0;
+      const toleranciaRedondeo = dolar > 0 ? Math.max(10, Math.ceil(dolar * 0.006)) : 0;
 
-      const pisoArs = topeArs > 0
-        ? topeArs
-        : (proteccionPct > 0 ? Math.round(baseArs * (1 + proteccionPct / 100)) : baseArs);
-
-      let precioArs = Math.max(baseArs, pisoArs);
+      let precioArs = baseArs;
       let tocandoTope = false;
 
       if (dolar > 0 && baseUsd > 0) {
         const arsPorDolar = Math.round(baseUsd * dolar);
-        const toleranciaRedondeo = Math.max(10, Math.ceil(dolar * 0.006));
+        const esRuidoSobreBase = Math.abs(arsPorDolar - baseArs) <= toleranciaRedondeo;
+        const arsEvaluado = esRuidoSobreBase ? baseArs : arsPorDolar;
 
-        if (arsPorDolar > pisoArs) {
-          const esSoloRuidoBase = topeArs === 0 && proteccionPct === 0 && Math.abs(arsPorDolar - baseArs) <= toleranciaRedondeo;
-          precioArs = esSoloRuidoBase ? baseArs : arsPorDolar;
-        } else {
-          precioArs = pisoArs;
-          if (topeArs > 0) {
-            tocandoTope = arsPorDolar <= topeArs;
+        if (tieneTopeManual) {
+          if (arsEvaluado < (topeArs - toleranciaRedondeo)) {
+            precioArs = topeArs;
+            tocandoTope = true;
           } else {
-            tocandoTope = arsPorDolar < (pisoArs - toleranciaRedondeo);
+            precioArs = Math.max(topeArs, arsEvaluado);
+            tocandoTope = false;
           }
+        } else {
+          precioArs = arsEvaluado > baseArs ? arsEvaluado : baseArs;
+          tocandoTope = false;
         }
+      } else if (tieneTopeManual && baseArs < topeArs) {
+        precioArs = topeArs;
+        tocandoTope = true;
       }
 
       const precioUsd = dolar > 0
@@ -3274,6 +3277,7 @@
         precioArs,
         precioUsd,
         pisoArs,
+        tieneTopeManual,
         tocandoTope,
         dolar
       };
