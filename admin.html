@@ -2310,6 +2310,104 @@
         </div>
       </section>
 
+      <!-- SECCIÓN DATOS DE COBRO (NARANJA X / TRANSFERENCIA) -->
+      <section class="panel-card" aria-labelledby="pagoPanelTitle" style="margin-top: 1.5rem;">
+        <div class="panel-header">
+          <h2 id="pagoPanelTitle" class="panel-title">
+            <i class="fa-solid fa-building-columns"></i> Datos de Cobro (Naranja X / Transferencia)
+          </h2>
+          <span class="mode-badge">Checkout Tienda</span>
+        </div>
+
+        <div class="panel-body">
+          <div id="pagoAlert" class="form-alert" role="alert" style="margin-bottom: 1rem;">
+            <i id="pagoAlertIcon" class="fa-solid fa-circle-info"></i>
+            <div id="pagoAlertText"></div>
+          </div>
+
+          <div class="admin-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="pagoTitularInput">
+                  <span>Titular de la cuenta</span>
+                </label>
+                <input
+                  type="text"
+                  id="pagoTitularInput"
+                  class="form-input"
+                  placeholder="Ej: Marcelo / PMIC Reparaciones"
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="pagoAliasInput">
+                  <span>Alias Naranja X</span>
+                </label>
+                <input
+                  type="text"
+                  id="pagoAliasInput"
+                  class="form-input"
+                  placeholder="Ej: pmic.reparaciones.nx"
+                >
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="pagoCvuInput">
+                  <span>CVU Naranja X</span>
+                </label>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  id="pagoCvuInput"
+                  class="form-input"
+                  placeholder="Ej: 453000080001..."
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="pagoDescuentoPctInput">
+                  <span>Descuento por transferencia (%)</span>
+                </label>
+                <input
+                  type="number"
+                  inputmode="decimal"
+                  id="pagoDescuentoPctInput"
+                  class="form-input"
+                  placeholder="0"
+                  min="0"
+                  max="100"
+                  step="0.5"
+                  value="0"
+                >
+                <span class="field-hint">Opcional (default 0%). Si es mayor a 0, se aplica automáticamente al elegir Transferencia / MODO en la tienda.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pagoNotaTarjetaInput">
+                <span>Texto / nota para Tarjeta / Plan Z (opcional)</span>
+              </label>
+              <textarea
+                id="pagoNotaTarjetaInput"
+                class="form-textarea"
+                placeholder="Ej: Aceptamos tarjetas y Plan Z en 3 cuotas mediante Link de pago o QR de Naranja X"
+              ></textarea>
+            </div>
+
+            <div class="banners-footer" style="margin-top: 0.25rem;">
+              <div class="banners-hint">
+                <i class="fa-solid fa-key" style="color: #ff9d3b;"></i> Usa la misma <strong>Clave de administrador</strong> del formulario. Los datos se guardan en la hoja <strong>Config</strong> y se muestran al instante en el checkout de <strong>tienda.html</strong>.
+              </div>
+              <button type="button" id="savePagoConfigBtn" class="btn-save-banners">
+                <i class="fa-solid fa-floppy-disk"></i> Guardar datos de cobro
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- SECCIÓN BANNERS DE PORTADA (CARRUSEL - 4 BANNERS) -->
       <section class="panel-card banners-panel" aria-labelledby="bannersPanelTitle" style="margin-top: 1.5rem; margin-bottom: 0;">
         <div class="panel-header">
@@ -2586,6 +2684,7 @@
     let isSaving = false;
     let isSavingBanners = false;
     let isSavingDolarConfig = false;
+    let isSavingPagoConfig = false;
     let isSavingSale = false;
     let isDeletingProduct = false;
     let activeUploads = 0;
@@ -2653,6 +2752,16 @@
     const saveDolarConfigBtn = document.getElementById("saveDolarConfigBtn");
     const topeWarningBanner = document.getElementById("topeWarningBanner");
     const topeWarningText = document.getElementById("topeWarningText");
+
+    const pagoAlert = document.getElementById("pagoAlert");
+    const pagoAlertIcon = document.getElementById("pagoAlertIcon");
+    const pagoAlertText = document.getElementById("pagoAlertText");
+    const pagoTitularInput = document.getElementById("pagoTitularInput");
+    const pagoAliasInput = document.getElementById("pagoAliasInput");
+    const pagoCvuInput = document.getElementById("pagoCvuInput");
+    const pagoDescuentoPctInput = document.getElementById("pagoDescuentoPctInput");
+    const pagoNotaTarjetaInput = document.getElementById("pagoNotaTarjetaInput");
+    const savePagoConfigBtn = document.getElementById("savePagoConfigBtn");
     const prodFotoUrl = document.getElementById("prodFotoUrl");
     const prodVideoUrl = document.getElementById("prodVideoUrl");
 
@@ -2769,6 +2878,130 @@
     function hideDolarAlert() {
       dolarAlert.className = "form-alert";
       dolarAlertText.textContent = "";
+    }
+
+    function showPagoAlert(message, type = "error") {
+      pagoAlertText.textContent = message;
+      pagoAlert.className = `form-alert visible ${type}`;
+      pagoAlertIcon.className = type === "success"
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-circle-exclamation";
+    }
+
+    function hidePagoAlert() {
+      pagoAlert.className = "form-alert";
+      pagoAlertText.textContent = "";
+    }
+
+    function applyPagoConfigFromPayload(payload) {
+      if (!payload || Array.isArray(payload) || typeof payload !== "object") return;
+      const cfg =
+        (payload.pago_config && typeof payload.pago_config === "object" && payload.pago_config) ||
+        (payload.config && typeof payload.config === "object" && payload.config) ||
+        payload;
+
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_titular")) {
+        pagoTitularInput.value = String(cfg.pago_titular || "").trim();
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_alias")) {
+        pagoAliasInput.value = String(cfg.pago_alias || "").trim();
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_cvu")) {
+        pagoCvuInput.value = String(cfg.pago_cvu || "").trim();
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_descuento_pct")) {
+        const pct = parseSafeNumber(cfg.pago_descuento_pct, 0);
+        pagoDescuentoPctInput.value = String(pct >= 0 && pct <= 100 ? pct : 0);
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_nota_tarjeta")) {
+        pagoNotaTarjetaInput.value = String(cfg.pago_nota_tarjeta || "").trim();
+      }
+    }
+
+    async function guardarPagoConfig() {
+      hidePagoAlert();
+
+      if (isSavingPagoConfig) return;
+
+      if (isPlaceholder(API_URL)) {
+        showPagoAlert("Falta configurar API_URL en admin.html.", "error");
+        return;
+      }
+
+      const clave = adminClave.value.trim();
+      if (!clave) {
+        showPagoAlert("Ingresá la Clave de administrador en el formulario antes de guardar los datos de cobro.", "error");
+        adminClave.focus();
+        adminClave.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const titular = pagoTitularInput.value.trim();
+      const alias = pagoAliasInput.value.trim();
+      const cvu = pagoCvuInput.value.trim();
+      const descuentoPct = parseSafeNumber(pagoDescuentoPctInput.value, 0);
+      const notaTarjeta = pagoNotaTarjetaInput.value.trim();
+
+      if (descuentoPct < 0 || descuentoPct > 100) {
+        showPagoAlert("El descuento por transferencia (%) debe estar entre 0 y 100.", "error");
+        pagoDescuentoPctInput.focus();
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(ADMIN_KEY_SESSION, clave);
+      } catch (_) {
+        // Ignorar
+      }
+
+      const payload = {
+        accion: "guardar_pago_config",
+        clave: clave,
+        password: clave,
+        pago_titular: titular,
+        pago_alias: alias,
+        pago_cvu: cvu,
+        pago_descuento_pct: descuentoPct,
+        pago_nota_tarjeta: notaTarjeta
+      };
+
+      isSavingPagoConfig = true;
+      savePagoConfigBtn.disabled = true;
+      savePagoConfigBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Guardando datos...`;
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload),
+          redirect: "follow"
+        });
+
+        const rawText = await response.text();
+        let result = null;
+        try {
+          result = JSON.parse(rawText);
+        } catch (_) {
+          throw new Error("Respuesta inválida del servidor. Revisá tu Google Apps Script.");
+        }
+
+        if (result && result.ok === true) {
+          showPagoAlert("¡Datos de cobro Naranja X guardados correctamente! Ya se muestran en el checkout de la tienda.", "success");
+        } else {
+          const errMsg = (result && (result.error || result.mensaje || result.message))
+            || "No se pudieron guardar los datos de cobro. Verificá la clave de administrador.";
+          showPagoAlert(errMsg, "error");
+        }
+      } catch (err) {
+        console.error("Error guardando datos de cobro:", err);
+        showPagoAlert(err.message || "Error de conexión al guardar los datos de cobro.", "error");
+      } finally {
+        isSavingPagoConfig = false;
+        savePagoConfigBtn.disabled = false;
+        savePagoConfigBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> Guardar datos de cobro`;
+      }
     }
 
     function loadCachedDolarBlue() {
@@ -3865,6 +4098,7 @@
         productos = extractProductsArray(data).map(normalizeProduct);
         applyBannersFromPayload(data);
         applyDolarConfigFromPayload(data);
+        applyPagoConfigFromPayload(data);
         applyVentasAndCajaFromPayload(data);
         renderProductsList();
       } catch (err) {
@@ -4390,6 +4624,13 @@
 
     refreshDolarBtn.addEventListener("click", () => fetchDolarBlueLive(true));
     saveDolarConfigBtn.addEventListener("click", guardarDolarConfig);
+    savePagoConfigBtn.addEventListener("click", guardarPagoConfig);
+    [pagoTitularInput, pagoAliasInput, pagoCvuInput, pagoDescuentoPctInput, pagoNotaTarjetaInput].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("input", () => {
+        if (pagoAlert.classList.contains("error")) hidePagoAlert();
+      });
+    });
     dolarModoSelect.addEventListener("change", () => {
       dolarState.modo = dolarModoSelect.value === "manual" ? "manual" : "auto";
       renderDolarUI();

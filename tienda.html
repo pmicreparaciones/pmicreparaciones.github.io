@@ -2191,6 +2191,473 @@
     }
 
     /* ==========================================================================
+       MODAL DE CHECKOUT (NARANJA X / TRANSFERENCIA / PLAN Z / EFECTIVO)
+       ========================================================================== */
+    .cart-transfer-promo {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.78rem;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #c2410c;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .cart-transfer-promo.visible {
+      display: flex;
+    }
+
+    .open-checkout-btn {
+      width: 100%;
+      padding: 0.94rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--orange-dark);
+      background: linear-gradient(135deg, #ff6a00 0%, #f59e0b 100%);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 1.14rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      transition: var(--transition);
+      box-shadow: 0 8px 22px rgba(255, 106, 0, 0.28);
+    }
+
+    .open-checkout-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ea580c 0%, #d97706 100%);
+      box-shadow: 0 10px 26px rgba(255, 106, 0, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .open-checkout-btn:disabled {
+      opacity: 0.55;
+      border-color: var(--border-light);
+      background: var(--bg-surface-soft);
+      color: #94a3b8;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .checkout-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .checkout-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .checkout-modal {
+      width: min(100%, 620px);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.26);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .checkout-modal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6a00, #f59e0b, #10b981);
+    }
+
+    .checkout-modal-backdrop.open .checkout-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .checkout-modal-header {
+      padding: 1.25rem 1.4rem 1.05rem;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .checkout-modal-title {
+      font-family: var(--font-logo);
+      font-size: 1.06rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.52rem;
+    }
+
+    .checkout-modal-title i {
+      color: var(--orange-neon);
+    }
+
+    .checkout-modal-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.22rem;
+    }
+
+    .checkout-modal-body {
+      padding: 1.25rem 1.4rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .checkout-summary-box {
+      padding: 0.95rem 1.05rem;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .checkout-summary-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      max-height: 145px;
+      overflow-y: auto;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .checkout-summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .checkout-summary-item strong {
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .checkout-summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .checkout-summary-line.is-discount {
+      color: #047857;
+      font-weight: 700;
+    }
+
+    .checkout-summary-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.35rem;
+      border-top: 1px solid #e2e8f0;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .checkout-summary-total span:last-child {
+      font-size: 1.55rem;
+      color: var(--emerald-dark);
+    }
+
+    .checkout-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .payment-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .payment-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .payment-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .payment-option-card {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.82rem 0.95rem;
+      border-radius: 13px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      transition: var(--transition);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .payment-option-card:hover {
+      border-color: #fb923c;
+      background: #fffaf5;
+    }
+
+    .payment-option input:checked + .payment-option-card {
+      border-color: var(--orange-neon);
+      background: #fff7ed;
+      box-shadow: inset 0 0 0 1px var(--orange-neon), 0 4px 12px rgba(255, 106, 0, 0.12);
+    }
+
+    .payment-option-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .payment-option input:checked + .payment-option-card .payment-option-icon {
+      background: linear-gradient(135deg, #ff6a00, #f59e0b);
+      color: #ffffff;
+    }
+
+    .payment-option-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .payment-option-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .payment-option-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .payment-discount-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+    }
+
+    .payment-detail-panel {
+      display: none;
+      padding: 1rem 1.05rem;
+      border-radius: 14px;
+      border: 1px solid #fed7aa;
+      background: linear-gradient(180deg, #fffaf5 0%, #fff7ed 100%);
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .payment-detail-panel.visible {
+      display: flex;
+    }
+
+    .payment-detail-panel.is-card {
+      border-color: #bae6fd;
+      background: linear-gradient(180deg, #f8fcff 0%, #f0f9ff 100%);
+    }
+
+    .payment-detail-panel.is-cash {
+      border-color: #a7f3d0;
+      background: linear-gradient(180deg, #f6fef9 0%, #ecfdf5 100%);
+    }
+
+    .payment-detail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      color: #c2410c;
+    }
+
+    .payment-detail-panel.is-card .payment-detail-badge { color: #0369a1; }
+    .payment-detail-panel.is-cash .payment-detail-badge { color: #047857; }
+
+    .nx-bank-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      background: #ffffff;
+      border: 1px solid #fed7aa;
+      border-radius: 11px;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .nx-bank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .nx-bank-row strong,
+    .nx-bank-row code {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .nx-bank-row code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      background: #f1f5f9;
+      padding: 0.16rem 0.45rem;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .nx-copy-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .copy-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid #fb923c;
+      background: #fff7ed;
+      color: #c2410c;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .copy-mini-btn:hover:not(:disabled) {
+      background: #ff6a00;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+
+    .copy-mini-btn.copied {
+      background: #10b981;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .copy-mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .payment-detail-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+    }
+
+    .payment-detail-note i {
+      margin-top: 0.18rem;
+      color: #ea580c;
+      flex-shrink: 0;
+    }
+
+    .payment-detail-panel.is-card .payment-detail-note i { color: #0284c7; }
+    .payment-detail-panel.is-cash .payment-detail-note i { color: #059669; }
+
+    .checkout-back-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .checkout-back-btn:hover {
+      color: var(--orange-dark);
+    }
+
+    @media (max-width: 600px) {
+      .checkout-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .checkout-modal-body {
+        padding: 1rem 1.05rem 1.25rem;
+      }
+    }
+
+    /* ==========================================================================
        TOAST FLOTANTE
        ========================================================================== */
     .toast-container {
@@ -2747,86 +3214,245 @@
     </div>
 
     <div class="cart-body">
-      <div id="cartAlert" class="cart-alert" role="alert">
-        <i id="cartAlertIcon" class="fa-solid fa-circle-info"></i>
-        <div id="cartAlertText"></div>
+      <div id="cartItemsContainer"></div>
+    </div>
+
+    <div class="cart-footer">
+      <div id="cartTransferPromo" class="cart-transfer-promo">
+        <i class="fa-solid fa-tag"></i>
+        <span id="cartTransferPromoText">Descuento pagando por Transferencia / MODO (Naranja X)</span>
+      </div>
+      <div class="cart-total-row">
+        <span class="cart-total-label">Subtotal</span>
+        <span id="cartTotalValue" class="cart-total-value">$ 0</span>
+      </div>
+      <button type="button" id="openCheckoutModalBtn" class="open-checkout-btn" disabled>
+        <i class="fa-solid fa-bag-shopping"></i> Finalizar compra
+      </button>
+    </div>
+  </aside>
+
+  <!-- MODAL DE CHECKOUT (NARANJA X / TRANSFERENCIA / TARJETA PLAN Z / EFECTIVO) -->
+  <div id="checkoutModalBackdrop" class="checkout-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle" aria-hidden="true">
+    <div class="checkout-modal">
+      <div class="checkout-modal-header">
+        <div>
+          <h2 id="checkoutModalTitle" class="checkout-modal-title">
+            <i class="fa-solid fa-credit-card"></i> Finalizar Compra
+          </h2>
+          <p class="checkout-modal-sub">
+            Completá tus datos, elegí cómo pagar y confirmá tu pedido directo por WhatsApp.
+          </p>
+        </div>
+        <button type="button" id="closeCheckoutModalBtn" class="cart-close-btn" aria-label="Cerrar checkout">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
 
-      <a id="waFallbackLink" class="wa-fallback-link" href="#" target="_blank" rel="noopener noreferrer">
-        <i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp con mi pedido
-      </a>
+      <form id="checkoutForm" class="checkout-modal-body" novalidate>
+        <div id="cartAlert" class="cart-alert" role="alert">
+          <i id="cartAlertIcon" class="fa-solid fa-circle-info"></i>
+          <div id="cartAlertText"></div>
+        </div>
 
-      <div id="cartItemsContainer"></div>
+        <a id="waFallbackLink" class="wa-fallback-link" href="#" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp con mi pedido
+        </a>
 
-      <form id="checkoutForm" class="checkout-form" novalidate>
+        <!-- Resumen compacto del pedido -->
+        <div class="checkout-summary-box">
+          <div id="checkoutItemsList" class="checkout-summary-items"></div>
+          <div class="checkout-summary-line">
+            <span>Subtotal productos</span>
+            <strong id="checkoutSubtotalValue">$ 0</strong>
+          </div>
+          <div id="checkoutDiscountRow" class="checkout-summary-line is-discount" style="display: none;">
+            <span id="checkoutDiscountLabel">Descuento transferencia</span>
+            <strong id="checkoutDiscountValue">-$ 0</strong>
+          </div>
+          <div class="checkout-summary-total">
+            <span>Total final</span>
+            <span id="checkoutFinalTotalValue">$ 0</span>
+          </div>
+        </div>
+
+        <!-- Datos del comprador -->
         <div class="checkout-section-title">
-          <i class="fa-solid fa-user-check"></i> Datos para el pedido
+          <i class="fa-solid fa-user-check"></i> Tus datos y entrega
+        </div>
+
+        <div class="checkout-form-grid">
+          <div class="form-field">
+            <label for="clienteNombre">Nombre y Apellido *</label>
+            <input
+              type="text"
+              id="clienteNombre"
+              class="form-control"
+              placeholder="Ej: Juan Pérez"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="clienteWhatsapp">Teléfono / WhatsApp *</label>
+            <input
+              type="tel"
+              id="clienteWhatsapp"
+              class="form-control"
+              placeholder="Ej: 2954 123456"
+              required
+            >
+          </div>
         </div>
 
         <div class="form-field">
-          <label for="clienteNombre">Nombre y Apellido *</label>
-          <input
-            type="text"
-            id="clienteNombre"
-            class="form-control"
-            placeholder="Ej: Juan Pérez"
-            required
-          >
-        </div>
-
-        <div class="form-field">
-          <label for="clienteWhatsapp">Tu número de WhatsApp *</label>
-          <input
-            type="tel"
-            id="clienteWhatsapp"
-            class="form-control"
-            placeholder="Ej: 2954 123456"
-            required
-          >
-        </div>
-
-        <div class="form-field">
-          <label>Tipo de entrega *</label>
+          <label>Modalidad de entrega *</label>
           <div class="delivery-options">
             <label class="delivery-option">
-              <input type="radio" name="tipoEntrega" value="Retiro en el local" checked>
+              <input type="radio" name="tipoEntrega" value="Retiro en local" checked>
               <span class="delivery-option-card">
                 <i class="fa-solid fa-store"></i>
-                Retiro en el local
+                Retiro en local
               </span>
             </label>
             <label class="delivery-option">
-              <input type="radio" name="tipoEntrega" value="Envío a domicilio">
+              <input type="radio" name="tipoEntrega" value="Envío / Coordinar entrega">
               <span class="delivery-option-card">
                 <i class="fa-solid fa-truck-fast"></i>
-                Envío a domicilio
+                Envío / Coordinar entrega
               </span>
             </label>
           </div>
         </div>
 
         <div id="direccionField" class="form-field" style="display: none;">
-          <label for="clienteDireccion">Dirección / Referencia (opcional)</label>
+          <label for="clienteDireccion">Dirección / Zona / Referencia (opcional)</label>
           <input
             type="text"
             id="clienteDireccion"
             class="form-control"
-            placeholder="Calle, altura y referencia"
+            placeholder="Calle, altura, barrio o referencia para coordinar"
           >
         </div>
+
+        <!-- Opciones de pago -->
+        <div class="checkout-section-title">
+          <i class="fa-solid fa-wallet"></i> Elegí cómo pagar
+        </div>
+
+        <div class="payment-options-list">
+          <label class="payment-option">
+            <input type="radio" name="metodoPago" value="Transferencia / MODO (Naranja X)" checked>
+            <span class="payment-option-card">
+              <span class="payment-option-icon"><i class="fa-solid fa-building-columns"></i></span>
+              <span class="payment-option-text">
+                <span class="payment-option-title">
+                  Transferencia bancaria / MODO (Naranja X)
+                  <span id="transferDiscountBadge" class="payment-discount-pill" style="display: none;"></span>
+                </span>
+                <span class="payment-option-sub">Transferís al Alias o CVU y enviás el comprobante por WhatsApp</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="metodoPago" value="Tarjeta / Plan Z (Naranja X)">
+            <span class="payment-option-card">
+              <span class="payment-option-icon"><i class="fa-solid fa-credit-card"></i></span>
+              <span class="payment-option-text">
+                <span class="payment-option-title">Tarjeta de Débito / Crédito / Plan Z (3 cuotas)</span>
+                <span class="payment-option-sub">Te enviamos el Link de pago o QR de Naranja X por WhatsApp</span>
+              </span>
+            </span>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="metodoPago" value="Efectivo en el local">
+            <span class="payment-option-card">
+              <span class="payment-option-icon"><i class="fa-solid fa-money-bill-wave"></i></span>
+              <span class="payment-option-text">
+                <span class="payment-option-title">Efectivo al retirar en el local</span>
+                <span class="payment-option-sub">Pagás directamente al pasar a buscar tu pedido en Santa Rosa</span>
+              </span>
+            </span>
+          </label>
+        </div>
+
+        <!-- Detalle dinámico del medio de pago seleccionado -->
+        <div id="payInfoTransferencia" class="payment-detail-panel visible">
+          <div class="payment-detail-badge">
+            <i class="fa-solid fa-building-columns"></i> Datos para transferir — Naranja X
+          </div>
+
+          <div class="nx-bank-rows">
+            <div class="nx-bank-row">
+              <span>Titular:</span>
+              <strong id="nxTitularVal">PMIC Reparaciones</strong>
+            </div>
+            <div class="nx-bank-row">
+              <span>Entidad:</span>
+              <strong>Naranja X</strong>
+            </div>
+            <div class="nx-bank-row">
+              <span>Alias:</span>
+              <span class="nx-copy-group">
+                <code id="nxAliasVal">A confirmar por WhatsApp</code>
+                <button type="button" id="copyAliasBtn" class="copy-mini-btn">
+                  <i class="fa-regular fa-copy"></i> Copiar Alias
+                </button>
+              </span>
+            </div>
+            <div class="nx-bank-row">
+              <span>CVU:</span>
+              <span class="nx-copy-group">
+                <code id="nxCvuVal">A confirmar por WhatsApp</code>
+                <button type="button" id="copyCvuBtn" class="copy-mini-btn">
+                  <i class="fa-regular fa-copy"></i> Copiar CVU
+                </button>
+              </span>
+            </div>
+            <div class="nx-bank-row">
+              <span>Total a transferir:</span>
+              <strong id="nxTotalTransferVal" style="color: #047857; font-size: 0.98rem;">$ 0</strong>
+            </div>
+          </div>
+
+          <div class="payment-detail-note">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Al confirmar el pedido se reserva tu stock y se abre WhatsApp para que nos envíes el <strong>comprobante de transferencia</strong>.</span>
+          </div>
+        </div>
+
+        <div id="payInfoTarjeta" class="payment-detail-panel is-card">
+          <div class="payment-detail-badge">
+            <i class="fa-solid fa-credit-card"></i> Pago con Tarjeta / Plan Z (3 cuotas) — Naranja X
+          </div>
+          <div class="payment-detail-note">
+            <i class="fa-solid fa-link"></i>
+            <span id="nxNotaTarjetaVal">Aceptamos tarjetas de débito, crédito y Plan Z en 3 cuotas mediante Link de pago o QR de Naranja X. Al confirmar el pedido te enviamos el Link o QR directo por WhatsApp.</span>
+          </div>
+        </div>
+
+        <div id="payInfoEfectivo" class="payment-detail-panel is-cash">
+          <div class="payment-detail-badge">
+            <i class="fa-solid fa-money-bill-wave"></i> Pago en Efectivo en el Local
+          </div>
+          <div class="payment-detail-note">
+            <i class="fa-solid fa-store"></i>
+            <span>Reservamos tus productos y abonás en efectivo al retirar en nuestro local en Santa Rosa, La Pampa.</span>
+          </div>
+        </div>
+
+        <button type="button" id="confirmOrderBtn" class="confirm-order-btn" disabled>
+          <i class="fa-brands fa-whatsapp"></i> Confirmar pedido y abrir WhatsApp
+        </button>
+
+        <button type="button" id="backToCartBtn" class="checkout-back-btn">
+          <i class="fa-solid fa-arrow-left"></i> Volver al carrito
+        </button>
       </form>
     </div>
-
-    <div class="cart-footer">
-      <div class="cart-total-row">
-        <span class="cart-total-label">Total</span>
-        <span id="cartTotalValue" class="cart-total-value">$ 0</span>
-      </div>
-      <button type="button" id="confirmOrderBtn" class="confirm-order-btn" disabled>
-        <i class="fa-brands fa-whatsapp"></i> Confirmar pedido
-      </button>
-    </div>
-  </aside>
+  </div>
 
   <!-- MENÚ RÁPIDO LATERAL (Acceso a web principal, cotizador y categorías) -->
   <div id="quickDrawerBackdrop" class="quick-drawer-backdrop" aria-hidden="true"></div>
@@ -3065,6 +3691,13 @@
     let productos = [];
     let bannersFotosActivos = BANNERS_FOTOS.map((b) => ({ ...b }));
     let carrito = [];
+    const pagoConfig = {
+      titular: "",
+      alias: "",
+      cvu: "",
+      descuento_pct: 0,
+      nota_tarjeta: ""
+    };
     let categoriaActiva = "Todos";
     let busquedaTexto = "";
     let isSubmittingOrder = false;
@@ -3118,6 +3751,29 @@
     const cartCountBadge = document.getElementById("cartCountBadge");
     const cartItemsContainer = document.getElementById("cartItemsContainer");
     const cartTotalValue = document.getElementById("cartTotalValue");
+    const cartTransferPromo = document.getElementById("cartTransferPromo");
+    const cartTransferPromoText = document.getElementById("cartTransferPromoText");
+    const openCheckoutModalBtn = document.getElementById("openCheckoutModalBtn");
+    const checkoutModalBackdrop = document.getElementById("checkoutModalBackdrop");
+    const closeCheckoutModalBtn = document.getElementById("closeCheckoutModalBtn");
+    const backToCartBtn = document.getElementById("backToCartBtn");
+    const checkoutItemsList = document.getElementById("checkoutItemsList");
+    const checkoutSubtotalValue = document.getElementById("checkoutSubtotalValue");
+    const checkoutDiscountRow = document.getElementById("checkoutDiscountRow");
+    const checkoutDiscountLabel = document.getElementById("checkoutDiscountLabel");
+    const checkoutDiscountValue = document.getElementById("checkoutDiscountValue");
+    const checkoutFinalTotalValue = document.getElementById("checkoutFinalTotalValue");
+    const transferDiscountBadge = document.getElementById("transferDiscountBadge");
+    const payInfoTransferencia = document.getElementById("payInfoTransferencia");
+    const payInfoTarjeta = document.getElementById("payInfoTarjeta");
+    const payInfoEfectivo = document.getElementById("payInfoEfectivo");
+    const nxTitularVal = document.getElementById("nxTitularVal");
+    const nxAliasVal = document.getElementById("nxAliasVal");
+    const nxCvuVal = document.getElementById("nxCvuVal");
+    const nxTotalTransferVal = document.getElementById("nxTotalTransferVal");
+    const nxNotaTarjetaVal = document.getElementById("nxNotaTarjetaVal");
+    const copyAliasBtn = document.getElementById("copyAliasBtn");
+    const copyCvuBtn = document.getElementById("copyCvuBtn");
     const confirmOrderBtn = document.getElementById("confirmOrderBtn");
     const checkoutForm = document.getElementById("checkoutForm");
     const clienteNombre = document.getElementById("clienteNombre");
@@ -3521,6 +4177,7 @@
 
         applyRemoteBanners(data);
         applyDolarConfigFromPayload(data);
+        applyPagoConfigFromPayload(data);
         syncCartWithLatestStock();
         renderCatalog();
         renderCart();
@@ -3938,6 +4595,7 @@
             : `${totalItems} productos seleccionados`;
       }
       cartTotalValue.textContent = formatARS(totalPrice);
+      renderPagoConfigUI();
 
       if (carrito.length === 0) {
         cartItemsContainer.innerHTML = `
@@ -3946,10 +4604,15 @@
             <p>Tu carrito está vacío.<br>Agregá productos del catálogo para armar tu pedido.</p>
           </div>
         `;
+        if (openCheckoutModalBtn) openCheckoutModalBtn.disabled = true;
         confirmOrderBtn.disabled = true;
+        if (checkoutModalBackdrop && checkoutModalBackdrop.classList.contains("open")) {
+          renderCheckoutModal();
+        }
         return;
       }
 
+      if (openCheckoutModalBtn) openCheckoutModalBtn.disabled = false;
       confirmOrderBtn.disabled = isSubmittingOrder;
 
       cartItemsContainer.innerHTML = `
@@ -3986,6 +4649,10 @@
           }).join("")}
         </div>
       `;
+
+      if (checkoutModalBackdrop && checkoutModalBackdrop.classList.contains("open")) {
+        renderCheckoutModal();
+      }
     }
 
     function openCart() {
@@ -3997,7 +4664,222 @@
     function closeCart() {
       cartBackdrop.classList.remove("open");
       cartDrawer.classList.remove("open");
-      document.body.style.overflow = "";
+      if (
+        (!checkoutModalBackdrop || !checkoutModalBackdrop.classList.contains("open")) &&
+        (!quoteModalBackdrop || !quoteModalBackdrop.classList.contains("open")) &&
+        (!quickDrawer || !quickDrawer.classList.contains("open"))
+      ) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    // =========================================================================
+    // CHECKOUT MODAL + CONFIGURACIÓN DE COBRO (NARANJA X)
+    // =========================================================================
+    const DEFAULT_NOTA_TARJETA = "Aceptamos tarjetas de débito, crédito y Plan Z en 3 cuotas mediante Link de pago o QR de Naranja X. Al confirmar el pedido te enviamos el Link o QR por WhatsApp.";
+
+    function applyPagoConfigFromPayload(payload) {
+      if (!payload || Array.isArray(payload) || typeof payload !== "object") return;
+      const cfg =
+        (payload.pago_config && typeof payload.pago_config === "object" && payload.pago_config) ||
+        (payload.config && typeof payload.config === "object" && payload.config) ||
+        payload;
+
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_titular")) {
+        pagoConfig.titular = String(cfg.pago_titular || "").trim();
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_alias")) {
+        pagoConfig.alias = String(cfg.pago_alias || "").trim();
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_cvu")) {
+        pagoConfig.cvu = String(cfg.pago_cvu || "").trim();
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_descuento_pct")) {
+        const pct = parseSafeNumber(cfg.pago_descuento_pct, 0);
+        pagoConfig.descuento_pct = pct > 0 && pct <= 100 ? pct : 0;
+      }
+      if (Object.prototype.hasOwnProperty.call(cfg, "pago_nota_tarjeta")) {
+        pagoConfig.nota_tarjeta = String(cfg.pago_nota_tarjeta || "").trim();
+      }
+
+      renderPagoConfigUI();
+      if (checkoutModalBackdrop && checkoutModalBackdrop.classList.contains("open")) {
+        renderCheckoutModal();
+      }
+    }
+
+    function getSelectedPaymentMethod() {
+      const checked = document.querySelector('input[name="metodoPago"]:checked');
+      return checked ? checked.value : "Transferencia / MODO (Naranja X)";
+    }
+
+    function getCheckoutTotals() {
+      const subtotal = getCartTotal();
+      const metodoPago = getSelectedPaymentMethod();
+      const isTransfer = metodoPago === "Transferencia / MODO (Naranja X)";
+      const descuentoPct = (isTransfer && pagoConfig.descuento_pct > 0) ? pagoConfig.descuento_pct : 0;
+      const descuentoMonto = descuentoPct > 0 ? Math.round(subtotal * (descuentoPct / 100)) : 0;
+      const totalFinal = Math.max(0, subtotal - descuentoMonto);
+      return { subtotal, metodoPago, isTransfer, descuentoPct, descuentoMonto, totalFinal };
+    }
+
+    function renderPagoConfigUI() {
+      const hasDiscount = pagoConfig.descuento_pct > 0;
+      if (cartTransferPromo && cartTransferPromoText) {
+        if (hasDiscount) {
+          cartTransferPromoText.textContent = `${pagoConfig.descuento_pct}% OFF pagando por Transferencia / MODO (Naranja X)`;
+          cartTransferPromo.classList.add("visible");
+        } else {
+          cartTransferPromo.classList.remove("visible");
+        }
+      }
+
+      if (transferDiscountBadge) {
+        if (hasDiscount) {
+          transferDiscountBadge.textContent = `${pagoConfig.descuento_pct}% OFF`;
+          transferDiscountBadge.style.display = "inline-flex";
+        } else {
+          transferDiscountBadge.style.display = "none";
+        }
+      }
+
+      if (nxTitularVal) {
+        nxTitularVal.textContent = pagoConfig.titular || "PMIC Reparaciones";
+      }
+      if (nxAliasVal) {
+        nxAliasVal.textContent = pagoConfig.alias || "Te lo enviamos por WhatsApp";
+      }
+      if (copyAliasBtn) {
+        copyAliasBtn.disabled = !pagoConfig.alias;
+      }
+      if (nxCvuVal) {
+        nxCvuVal.textContent = pagoConfig.cvu || "Te lo enviamos por WhatsApp";
+      }
+      if (copyCvuBtn) {
+        copyCvuBtn.disabled = !pagoConfig.cvu;
+      }
+      if (nxNotaTarjetaVal) {
+        nxNotaTarjetaVal.textContent = pagoConfig.nota_tarjeta || DEFAULT_NOTA_TARJETA;
+      }
+    }
+
+    function updatePaymentPanelsVisibility() {
+      const metodo = getSelectedPaymentMethod();
+      if (payInfoTransferencia) {
+        payInfoTransferencia.classList.toggle("visible", metodo === "Transferencia / MODO (Naranja X)");
+      }
+      if (payInfoTarjeta) {
+        payInfoTarjeta.classList.toggle("visible", metodo === "Tarjeta / Plan Z (Naranja X)");
+      }
+      if (payInfoEfectivo) {
+        payInfoEfectivo.classList.toggle("visible", metodo === "Efectivo en el local");
+      }
+    }
+
+    function renderCheckoutModal() {
+      renderPagoConfigUI();
+      updatePaymentPanelsVisibility();
+
+      const totals = getCheckoutTotals();
+      if (checkoutItemsList) {
+        if (carrito.length === 0) {
+          checkoutItemsList.innerHTML = `<div class="checkout-summary-item"><span>No hay productos en el carrito.</span></div>`;
+        } else {
+          checkoutItemsList.innerHTML = carrito.map((item) => `
+            <div class="checkout-summary-item">
+              <span>${item.cantidad}x ${escapeHtml(item.nombre)}</span>
+              <strong>${formatARS(item.precio * item.cantidad)}</strong>
+            </div>
+          `).join("");
+        }
+      }
+
+      if (checkoutSubtotalValue) checkoutSubtotalValue.textContent = formatARS(totals.subtotal);
+
+      if (checkoutDiscountRow && checkoutDiscountLabel && checkoutDiscountValue) {
+        if (totals.descuentoMonto > 0) {
+          checkoutDiscountLabel.textContent = `Descuento transferencia (${totals.descuentoPct}%)`;
+          checkoutDiscountValue.textContent = `-${formatARS(totals.descuentoMonto)}`;
+          checkoutDiscountRow.style.display = "flex";
+        } else {
+          checkoutDiscountRow.style.display = "none";
+        }
+      }
+
+      if (checkoutFinalTotalValue) checkoutFinalTotalValue.textContent = formatARS(totals.totalFinal);
+      if (nxTotalTransferVal) nxTotalTransferVal.textContent = formatARS(totals.totalFinal);
+      confirmOrderBtn.disabled = isSubmittingOrder || carrito.length === 0;
+    }
+
+    function openCheckoutModal() {
+      if (carrito.length === 0) {
+        showToast("Agregá al menos un producto para finalizar la compra.", "warn");
+        return;
+      }
+      closeQuickMenu();
+      closeQuoteModal();
+      closeCart();
+      hideCartAlert();
+      waFallbackLink.classList.remove("visible");
+      renderCheckoutModal();
+      checkoutModalBackdrop.classList.add("open");
+      checkoutModalBackdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => clienteNombre.focus(), 100);
+    }
+
+    function closeCheckoutModal() {
+      checkoutModalBackdrop.classList.remove("open");
+      checkoutModalBackdrop.setAttribute("aria-hidden", "true");
+      if (
+        !cartDrawer.classList.contains("open") &&
+        !quoteModalBackdrop.classList.contains("open") &&
+        !quickDrawer.classList.contains("open")
+      ) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    async function copyTextWithFeedback(text, buttonEl, defaultHtml, label) {
+      const val = String(text || "").trim();
+      if (!val) return;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(val);
+          copied = true;
+        }
+      } catch (_) {
+        copied = false;
+      }
+
+      if (!copied) {
+        try {
+          const tmp = document.createElement("textarea");
+          tmp.value = val;
+          tmp.setAttribute("readonly", "");
+          tmp.style.position = "fixed";
+          tmp.style.opacity = "0";
+          document.body.appendChild(tmp);
+          tmp.select();
+          copied = document.execCommand("copy");
+          document.body.removeChild(tmp);
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (copied) {
+        buttonEl.classList.add("copied");
+        buttonEl.innerHTML = `<i class="fa-solid fa-check"></i> ¡Copiado!`;
+        showToast(`${label} copiado: ${val}`);
+        setTimeout(() => {
+          buttonEl.classList.remove("copied");
+          buttonEl.innerHTML = defaultHtml;
+        }, 1900);
+      } else {
+        showToast(`No se pudo copiar automáticamente. Copiá manualmente: ${val}`, "warn");
+      }
     }
 
     // =========================================================================
@@ -4016,11 +4898,13 @@
 
       lines.push(`*Cliente:* ${orderData.nombre}`);
       lines.push(`*WhatsApp:* ${orderData.whatsapp}`);
-      lines.push(`*Entrega:* ${orderData.entrega}`);
+      lines.push(`*Modalidad:* ${orderData.entrega}`);
 
-      if (orderData.entrega === "Envío a domicilio" && orderData.direccion) {
-        lines.push(`*Dirección:* ${orderData.direccion}`);
+      if (orderData.entrega !== "Retiro en local" && orderData.direccion) {
+        lines.push(`*Dirección / Zona:* ${orderData.direccion}`);
       }
+
+      lines.push(`*Medio de pago:* ${orderData.metodo_pago}`);
 
       lines.push("");
       lines.push("*Detalle del pedido:*");
@@ -4030,9 +4914,20 @@
       });
 
       lines.push("");
-      lines.push(`*TOTAL: ${formatARS(orderData.total)}*`);
+      if (orderData.descuento_monto > 0) {
+        lines.push(`Subtotal: ${formatARS(orderData.subtotal)}`);
+        lines.push(`Descuento transferencia (${orderData.descuento_pct}%): -${formatARS(orderData.descuento_monto)}`);
+      }
+      lines.push(`*TOTAL FINAL: ${formatARS(orderData.total)}*`);
       lines.push("");
-      lines.push("¡Quedo a la espera para coordinar pago y entrega!");
+
+      if (orderData.metodo_pago === "Transferencia / MODO (Naranja X)") {
+        lines.push("*Siguiente paso:* Te envío por acá el comprobante de transferencia a Naranja X para acreditar el pedido.");
+      } else if (orderData.metodo_pago === "Tarjeta / Plan Z (Naranja X)") {
+        lines.push("*Siguiente paso:* Por favor envíenme el Link de pago o QR de Naranja X para abonar con tarjeta / Plan Z (3 cuotas).");
+      } else {
+        lines.push("*Siguiente paso:* Abono en efectivo al retirar en el local. ¡Coordinamos horario!");
+      }
 
       const text = encodeURIComponent(lines.join("\n"));
       return `https://wa.me/${cleanPhone}?text=${text}`;
@@ -4060,8 +4955,9 @@
       const nombre = clienteNombre.value.trim();
       const whatsapp = clienteWhatsapp.value.trim();
       const entregaRadio = document.querySelector('input[name="tipoEntrega"]:checked');
-      const entrega = entregaRadio ? entregaRadio.value : "Retiro en el local";
-      const direccion = entrega === "Envío a domicilio" ? clienteDireccion.value.trim() : "";
+      const entrega = entregaRadio ? entregaRadio.value : "Retiro en local";
+      const direccion = entrega !== "Retiro en local" ? clienteDireccion.value.trim() : "";
+      const totals = getCheckoutTotals();
 
       if (!nombre) {
         showCartAlert("Ingresá tu nombre y apellido para continuar.", "error");
@@ -4083,8 +4979,6 @@
         subtotal: item.precio * item.cantidad
       }));
 
-      const total = getCartTotal();
-
       const payload = {
         accion: "comprar",
         nombre: nombre,
@@ -4095,13 +4989,17 @@
         entrega: entrega,
         tipo_entrega: entrega,
         direccion: direccion,
-        total: total,
+        metodo_pago: totals.metodoPago,
+        subtotal: totals.subtotal,
+        descuento_pct: totals.descuentoPct,
+        descuento_monto: totals.descuentoMonto,
+        total: totals.totalFinal,
         items: itemsSnapshot
       };
 
       isSubmittingOrder = true;
       confirmOrderBtn.disabled = true;
-      confirmOrderBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Procesando pedido...`;
+      confirmOrderBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Registrando pedido...`;
 
       try {
         const response = await fetch(API_URL, {
@@ -4124,7 +5022,18 @@
         if (result && result.ok === true) {
           const orderId = result.pedido_id || result.id_venta || result.id || "";
           const waUrl = buildWhatsAppUrl(
-            { nombre, whatsapp, entrega, direccion, total, items: itemsSnapshot },
+            {
+              nombre,
+              whatsapp,
+              entrega,
+              direccion,
+              metodo_pago: totals.metodoPago,
+              subtotal: totals.subtotal,
+              descuento_pct: totals.descuentoPct,
+              descuento_monto: totals.descuentoMonto,
+              total: totals.totalFinal,
+              items: itemsSnapshot
+            },
             orderId
           );
 
@@ -4134,18 +5043,22 @@
           renderCart();
           checkoutForm.reset();
           direccionField.style.display = "none";
+          renderCheckoutModal();
 
-          showCartAlert(
-            "¡Pedido registrado y stock reservado! Abriendo WhatsApp para enviarnos el detalle...",
-            "success"
-          );
+          const successText = totals.metodoPago === "Transferencia / MODO (Naranja X)"
+            ? "¡Pedido registrado y stock reservado! Abriendo WhatsApp para que nos envíes tu comprobante de transferencia..."
+            : totals.metodoPago === "Tarjeta / Plan Z (Naranja X)"
+              ? "¡Pedido registrado y stock reservado! Abriendo WhatsApp para enviarte el Link de pago o QR de Naranja X..."
+              : "¡Pedido registrado y stock reservado! Abriendo WhatsApp para coordinar tu retiro en el local...";
+
+          showCartAlert(successText, "success");
           waFallbackLink.href = waUrl;
           waFallbackLink.classList.add("visible");
 
           // Abrir WhatsApp
           const win = window.open(waUrl, "_blank", "noopener,noreferrer");
           if (!win) {
-            showToast("Tocá el botón verde en el carrito para abrir WhatsApp.", "warn");
+            showToast("Tocá el botón verde en el checkout para abrir WhatsApp.", "warn");
           }
 
           await cargarProductos();
@@ -4162,7 +5075,7 @@
         );
       } finally {
         isSubmittingOrder = false;
-        confirmOrderBtn.innerHTML = `<i class="fa-brands fa-whatsapp"></i> Confirmar pedido`;
+        confirmOrderBtn.innerHTML = `<i class="fa-brands fa-whatsapp"></i> Confirmar pedido y abrir WhatsApp`;
         confirmOrderBtn.disabled = carrito.length === 0;
       }
     }
@@ -4234,10 +5147,59 @@
 
     document.querySelectorAll('input[name="tipoEntrega"]').forEach((radio) => {
       radio.addEventListener("change", () => {
-        const isEnvio = radio.value === "Envío a domicilio" && radio.checked;
+        const isEnvio = radio.value !== "Retiro en local" && radio.checked;
         direccionField.style.display = isEnvio ? "flex" : "none";
       });
     });
+
+    document.querySelectorAll('input[name="metodoPago"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        renderCheckoutModal();
+      });
+    });
+
+    if (openCheckoutModalBtn) {
+      openCheckoutModalBtn.addEventListener("click", openCheckoutModal);
+    }
+    if (closeCheckoutModalBtn) {
+      closeCheckoutModalBtn.addEventListener("click", closeCheckoutModal);
+    }
+    if (backToCartBtn) {
+      backToCartBtn.addEventListener("click", () => {
+        closeCheckoutModal();
+        openCart();
+      });
+    }
+    if (checkoutModalBackdrop) {
+      checkoutModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === checkoutModalBackdrop) closeCheckoutModal();
+      });
+    }
+    if (copyAliasBtn) {
+      copyAliasBtn.addEventListener("click", () => {
+        copyTextWithFeedback(
+          pagoConfig.alias,
+          copyAliasBtn,
+          `<i class="fa-regular fa-copy"></i> Copiar Alias`,
+          "Alias"
+        );
+      });
+    }
+    if (copyCvuBtn) {
+      copyCvuBtn.addEventListener("click", () => {
+        copyTextWithFeedback(
+          pagoConfig.cvu,
+          copyCvuBtn,
+          `<i class="fa-regular fa-copy"></i> Copiar CVU`,
+          "CVU"
+        );
+      });
+    }
+    if (checkoutForm) {
+      checkoutForm.addEventListener("input", () => {
+        if (cartAlert.classList.contains("error")) hideCartAlert();
+      });
+    }
 
     // =========================================================================
     // CARRUSEL DE FOTOS + MENÚ RÁPIDO + COTIZADOR ONLINE DE REPARACIÓN
@@ -4653,6 +5615,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (checkoutModalBackdrop && checkoutModalBackdrop.classList.contains("open")) closeCheckoutModal();
         if (quoteModalBackdrop.classList.contains("open")) closeQuoteModal();
         if (quickDrawer.classList.contains("open")) closeQuickMenu();
         if (cartDrawer.classList.contains("open")) closeCart();
