@@ -627,6 +627,88 @@
       flex-shrink: 0;
     }
 
+    .order-sent-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #34d399;
+      background: #ecfdf5;
+      color: #065f46;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+    }
+
+    .order-sent-banner.visible {
+      display: flex;
+    }
+
+    .order-sent-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .order-sent-banner-info i {
+      font-size: 1.15rem;
+      color: #059669;
+      flex-shrink: 0;
+    }
+
+    .order-sent-banner-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .order-sent-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.52rem 0.92rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .order-sent-wa-link:hover {
+      background: linear-gradient(135deg, #16a34a, #0f766e);
+      color: #ffffff;
+    }
+
+    .order-sent-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #a7f3d0;
+      background: #ffffff;
+      color: #065f46;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .order-sent-close-btn:hover {
+      background: #d1fae5;
+    }
+
     /* ==========================================================================
        CONTROLES: BUSCADOR + FILTROS DE CATEGORÍA
        ========================================================================== */
@@ -3181,6 +3263,21 @@
         <div id="systemBannerText"></div>
       </div>
 
+      <div id="orderSentBanner" class="order-sent-banner" role="status" aria-live="polite">
+        <div class="order-sent-banner-info">
+          <i class="fa-solid fa-circle-check"></i>
+          <span id="orderSentBannerText">¡Pedido confirmado! Carrito vaciado y stock actualizado.</span>
+        </div>
+        <div class="order-sent-banner-actions">
+          <a id="orderSentWaLink" class="order-sent-wa-link" href="#" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Abrir WhatsApp ahora
+          </a>
+          <button type="button" id="closeOrderSentBannerBtn" class="order-sent-close-btn" aria-label="Cerrar aviso">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
       <div class="controls-bar">
         <div class="search-row">
           <div class="search-box">
@@ -3779,6 +3876,7 @@
     let categoriaActiva = "Todos";
     let busquedaTexto = "";
     let isSubmittingOrder = false;
+    let pendingStockRefreshAfterOrder = false;
     let justAddedProductId = "";
     let justAddedTimer = null;
     let currentSlideIndex = 0;
@@ -3821,6 +3919,10 @@
     const categoryPills = document.getElementById("categoryPills");
     const systemBanner = document.getElementById("systemBanner");
     const systemBannerText = document.getElementById("systemBannerText");
+    const orderSentBanner = document.getElementById("orderSentBanner");
+    const orderSentBannerText = document.getElementById("orderSentBannerText");
+    const orderSentWaLink = document.getElementById("orderSentWaLink");
+    const closeOrderSentBannerBtn = document.getElementById("closeOrderSentBannerBtn");
 
     const openCartBtn = document.getElementById("openCartBtn");
     const closeCartBtn = document.getElementById("closeCartBtn");
@@ -5075,6 +5177,63 @@
       }
     }
 
+    function applyUpdatedStocksLocally(updatedStocks) {
+      if (!Array.isArray(updatedStocks) || updatedStocks.length === 0) return;
+      updatedStocks.forEach((u) => {
+        if (!u || typeof u !== "object") return;
+        const uId = String(u.id ?? "").trim();
+        const uNameKey = normalizeMatchKey(u.nombre);
+        const nextStock = Math.max(0, Math.floor(parseSafeNumber(u.stock, NaN)));
+        if (!Number.isFinite(nextStock)) return;
+
+        const target = productos.find((p) => uId && String(p.id ?? "").trim() === uId)
+          || (uNameKey ? productos.find((p) => normalizeMatchKey(p.nombre) === uNameKey) : null);
+        if (target) {
+          target.stock = nextStock;
+        }
+      });
+    }
+
+    function vaciarCarritoYResetearCheckout(updatedStocks = null) {
+      // 1) Vaciar carrito en memoria y en localStorage
+      carrito = [];
+      justAddedProductId = "";
+      if (justAddedTimer) {
+        clearTimeout(justAddedTimer);
+        justAddedTimer = null;
+      }
+      try {
+        localStorage.removeItem(CART_STORAGE_KEY);
+      } catch (_) {
+        // Ignorar si storage está bloqueado
+      }
+
+      // 2) Aplicar stock descontado en memoria inmediatamente si el backend lo informó
+      applyUpdatedStocksLocally(updatedStocks);
+
+      // 3) Actualizar contador superior (0), carrito y quitar "X en carrito" de las tarjetas
+      renderCart();
+      renderCatalog();
+
+      // 4) Resetear formulario y cerrar modal de checkout / carrito
+      if (checkoutForm) checkoutForm.reset();
+      if (direccionField) direccionField.style.display = "none";
+      hideCartAlert();
+      if (waFallbackLink) waFallbackLink.classList.remove("visible");
+      if (checkoutWaConfirmBox) {
+        checkoutWaConfirmBox.classList.remove("visible", "is-warn");
+      }
+      renderCheckoutModal();
+      closeCheckoutModal();
+      closeCart();
+    }
+
+    function showOrderSentBanner(waUrl, message) {
+      if (orderSentBannerText) orderSentBannerText.textContent = message;
+      if (orderSentWaLink) orderSentWaLink.href = waUrl;
+      if (orderSentBanner) orderSentBanner.classList.add("visible");
+    }
+
     async function confirmarPedido() {
       if (isSubmittingOrder) return;
 
@@ -5082,6 +5241,9 @@
       if (waFallbackLink) waFallbackLink.classList.remove("visible");
       if (checkoutWaConfirmBox) {
         checkoutWaConfirmBox.classList.remove("visible", "is-warn");
+      }
+      if (orderSentBanner) {
+        orderSentBanner.classList.remove("visible");
       }
 
       if (carrito.length === 0) {
@@ -5188,10 +5350,11 @@
       let registeredOk = false;
       let isStockError = false;
       let serverErrorMessage = "";
+      let updatedStocksFromServer = null;
 
       if (!isPlaceholder(API_URL)) {
         const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-        const timeoutId = controller ? setTimeout(() => controller.abort(), 10000) : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
 
         try {
           const response = await fetch(API_URL, {
@@ -5217,6 +5380,9 @@
             const orderId = result.pedido_id || result.id_venta || result.id || "";
             if (orderId) {
               finalWaUrl = buildWhatsAppUrl(orderSummaryData, orderId);
+            }
+            if (Array.isArray(result.updated_stocks)) {
+              updatedStocksFromServer = result.updated_stocks;
             }
             if (Array.isArray(result.items_no_encontrados) && result.items_no_encontrados.length > 0) {
               console.warn("Ítems sin descuento automático de stock:", result.items_no_encontrados);
@@ -5252,34 +5418,26 @@
           return;
         }
 
-        if (registeredOk) {
-          carrito = [];
-          saveCartToStorage();
-          renderCart();
-          if (checkoutForm) checkoutForm.reset();
-          if (direccionField) direccionField.style.display = "none";
-          renderCheckoutModal();
+        // Vaciar carrito por completo, resetear contador a 0, quitar "X en carrito" y cerrar checkout
+        vaciarCarritoYResetearCheckout(updatedStocksFromServer);
+        pendingStockRefreshAfterOrder = true;
 
-          const successText = totals.metodoPago === "Transferencia / MODO (Naranja X)"
-            ? "¡Pedido registrado y stock reservado! Abrimos WhatsApp para que nos envíes el comprobante de transferencia."
+        const bannerMsg = registeredOk
+          ? (totals.metodoPago === "Transferencia / MODO (Naranja X)"
+            ? "¡Pedido registrado y stock actualizado! Si WhatsApp no se abrió automáticamente, tocá el botón verde para enviar tu comprobante."
             : totals.metodoPago === "Tarjeta / Plan Z (Naranja X)"
-              ? "¡Pedido registrado y stock reservado! Abrimos WhatsApp para enviarte el Link de pago o QR de Naranja X."
-              : "¡Pedido registrado y stock reservado! Abrimos WhatsApp para coordinar tu retiro en el local.";
+              ? "¡Pedido registrado y stock actualizado! Si WhatsApp no se abrió automáticamente, tocá el botón verde para pedir tu Link/QR de Naranja X."
+              : "¡Pedido registrado y stock actualizado! Si WhatsApp no se abrió automáticamente, tocá el botón verde para coordinar tu retiro.")
+          : "¡Pedido listo para enviar por WhatsApp! Si no saltó automáticamente, tocá el botón verde para enviarlo ahora.";
 
-          showCartAlert(successText, "success");
-          showCheckoutWaConfirm(finalWaUrl, successText, false);
-          redirectToWhatsApp(waTab, finalWaUrl);
-          cargarProductos();
-        } else {
-          // Si API_URL falló/CORS/timeout, igual abrimos WhatsApp y mostramos el botón visible
-          const fallbackMsg = "Tu mensaje de pedido ya está listo para WhatsApp. Si el navegador no saltó automáticamente, tocá el botón de abajo:";
-          showCartAlert(
-            `No se pudo registrar automáticamente (${serverErrorMessage || "sin conexión"}), pero abrimos WhatsApp con tu pedido completo.`,
-            "success"
-          );
-          showCheckoutWaConfirm(finalWaUrl, fallbackMsg, true);
-          redirectToWhatsApp(waTab, finalWaUrl);
-        }
+        showOrderSentBanner(finalWaUrl, bannerMsg);
+        showToast(registeredOk ? "¡Pedido confirmado! Stock actualizado." : "Pedido listo para enviar por WhatsApp.");
+
+        // Redirigir a WhatsApp (pestaña sincrónica o fallback same-tab en móvil)
+        redirectToWhatsApp(waTab, finalWaUrl);
+
+        // Volver a consultar GET a API_URL para reflejar stock real actualizado en pantalla
+        await cargarProductos();
       } finally {
         isSubmittingOrder = false;
         if (confirmOrderBtn) {
@@ -5832,6 +5990,19 @@
         if (quoteModalBackdrop.classList.contains("open")) closeQuoteModal();
         if (quickDrawer.classList.contains("open")) closeQuickMenu();
         if (cartDrawer.classList.contains("open")) closeCart();
+      }
+    });
+
+    if (closeOrderSentBannerBtn) {
+      closeOrderSentBannerBtn.addEventListener("click", () => {
+        if (orderSentBanner) orderSentBanner.classList.remove("visible");
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && pendingStockRefreshAfterOrder) {
+        pendingStockRefreshAfterOrder = false;
+        cargarProductos();
       }
     });
 
