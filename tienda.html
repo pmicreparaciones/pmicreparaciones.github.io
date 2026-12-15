@@ -646,14 +646,43 @@
       display: flex;
     }
 
+    .order-sent-banner.is-warn {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
+    }
+
+    .order-sent-banner.is-warn .order-sent-banner-info i {
+      color: #d97706;
+    }
+
     .order-sent-banner-info {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.6rem;
       font-size: 0.88rem;
       font-weight: 600;
       flex: 1;
       min-width: 220px;
+    }
+
+    .order-sent-banner-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+    }
+
+    .order-sent-banner-note {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #b45309;
+      line-height: 1.35;
+    }
+
+    .order-sent-banner-note.visible {
+      display: block;
     }
 
     .order-sent-banner-info i {
@@ -3265,8 +3294,11 @@
 
       <div id="orderSentBanner" class="order-sent-banner" role="status" aria-live="polite">
         <div class="order-sent-banner-info">
-          <i class="fa-solid fa-circle-check"></i>
-          <span id="orderSentBannerText">¡Pedido confirmado! Carrito vaciado y stock actualizado.</span>
+          <i id="orderSentBannerIcon" class="fa-solid fa-circle-check"></i>
+          <div class="order-sent-banner-copy">
+            <span id="orderSentBannerText">¡Pedido confirmado! Carrito vaciado y stock actualizado.</span>
+            <span id="orderSentBannerNote" class="order-sent-banner-note"></span>
+          </div>
         </div>
         <div class="order-sent-banner-actions">
           <a id="orderSentWaLink" class="order-sent-wa-link" href="#" target="_blank" rel="noopener">
@@ -3920,7 +3952,9 @@
     const systemBanner = document.getElementById("systemBanner");
     const systemBannerText = document.getElementById("systemBannerText");
     const orderSentBanner = document.getElementById("orderSentBanner");
+    const orderSentBannerIcon = document.getElementById("orderSentBannerIcon");
     const orderSentBannerText = document.getElementById("orderSentBannerText");
+    const orderSentBannerNote = document.getElementById("orderSentBannerNote");
     const orderSentWaLink = document.getElementById("orderSentWaLink");
     const closeOrderSentBannerBtn = document.getElementById("closeOrderSentBannerBtn");
 
@@ -4191,6 +4225,7 @@
 
     function normalizeProduct(raw, index) {
       const id = String(raw.id ?? raw.ID ?? `prod-${index + 1}`).trim();
+      const row_num = Math.max(0, Math.floor(parseSafeNumber(raw.row_num ?? raw.fila, 0)));
       const nombre = String(raw.nombre ?? raw.Nombre ?? "Producto sin nombre").trim();
       const categoria = resolveCanonicalCategory(raw.categoria ?? raw.Categoria);
       const precio = parseSafeNumber(raw.precio ?? raw.Precio, 0);
@@ -4206,6 +4241,7 @@
 
       return {
         id,
+        row_num,
         nombre,
         categoria,
         precio: precio >= 0 ? precio : 0,
@@ -4298,6 +4334,29 @@
       return null;
     }
 
+    function deduplicateProductsById(list) {
+      if (!Array.isArray(list) || list.length <= 1) return Array.isArray(list) ? list : [];
+      const result = [];
+      const indexByKey = new Map();
+
+      for (const item of list) {
+        const cleanId = String(item.id || "").trim();
+        const nameKey = normalizeMatchKey(item.nombre);
+        const dedupKey = cleanId ? `${cleanId}::${nameKey}` : "";
+
+        if (dedupKey && indexByKey.has(dedupKey)) {
+          // Si hay filas duplicadas con el mismo ID y nombre (ej. fila original con celda id vacía
+          // + fila editada al final), conservar la posición original pero con los datos más recientes
+          const pos = indexByKey.get(dedupKey);
+          result[pos] = item;
+        } else {
+          if (dedupKey) indexByKey.set(dedupKey, result.length);
+          result.push(item);
+        }
+      }
+      return result;
+    }
+
     // =========================================================================
     // CARGA DE PRODUCTOS DESDE GOOGLE APPS SCRIPT (GET)
     // =========================================================================
@@ -4332,6 +4391,7 @@
         const separator = API_URL.includes("?") ? "&" : "?";
         const response = await fetch(`${API_URL}${separator}_t=${Date.now()}`, {
           method: "GET",
+          cache: "no-store",
           redirect: "follow"
         });
 
@@ -4354,9 +4414,11 @@
         }
 
         const rawList = extractProductsArray(data);
-        productos = rawList
-          .map(normalizeProduct)
-          .filter((item) => item.activo === "SI");
+        productos = deduplicateProductsById(
+          rawList
+            .map(normalizeProduct)
+            .filter((item) => item.activo === "SI")
+        );
 
         applyRemoteBanners(data);
         applyDolarConfigFromPayload(data);
@@ -4553,6 +4615,7 @@
                   class="add-to-cart-btn ${justAdded ? "added-flash" : ""}"
                   data-action="add-cart"
                   data-id="${escapeHtml(p.id)}"
+                  data-row-num="${p.row_num || 0}"
                   ${sinStock || alcanzoStock ? "disabled" : ""}
                 >
                   ${btnLabel}
@@ -4617,10 +4680,15 @@
     function loadCartFromStorage() {
       try {
         const saved = localStorage.getItem(CART_STORAGE_KEY);
-        if (!saved) return;
+        if (!saved) {
+          carrito = [];
+          return;
+        }
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
           carrito = parsed.filter((item) => item && item.id && Number(item.cantidad) > 0);
+        } else {
+          carrito = [];
         }
       } catch (_) {
         carrito = [];
@@ -4636,7 +4704,11 @@
     }
 
     function normalizeMatchKey(val) {
-      return String(val ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+      let str = String(val ?? "").trim().toLowerCase();
+      if (typeof str.normalize === "function") {
+        str = str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+      return str.replace(/\s+/g, " ");
     }
 
     function syncCartWithLatestStock() {
@@ -4646,8 +4718,10 @@
 
       for (const item of carrito) {
         const itemIdClean = String(item.id ?? "").trim();
+        const itemRowNum = Math.max(0, Math.floor(Number(item.row_num) || 0));
         const itemNameKey = normalizeMatchKey(item.nombre);
-        const live = productos.find((p) => String(p.id ?? "").trim() === itemIdClean)
+        const live = (itemRowNum > 0 ? productos.find((p) => p.row_num === itemRowNum) : null)
+          || productos.find((p) => String(p.id ?? "").trim() === itemIdClean)
           || (itemNameKey ? productos.find((p) => normalizeMatchKey(p.nombre) === itemNameKey) : null);
 
         if (!live || live.stock <= 0) {
@@ -4659,7 +4733,9 @@
         const livePricing = calcularPrecioProducto(live);
         updated.push({
           id: live.id,
+          row_num: live.row_num || 0,
           nombre: live.nombre,
+          descripcion: live.descripcion || "",
           precio: livePricing.precioArs,
           stock: live.stock,
           foto_url: live.foto_url,
@@ -4674,8 +4750,10 @@
       }
     }
 
-    function addToCart(productId) {
-      const product = productos.find((p) => p.id === productId);
+    function addToCart(productId, rowNum = 0) {
+      const targetRow = Math.max(0, Math.floor(Number(rowNum) || 0));
+      const product = (targetRow > 0 ? productos.find((p) => p.row_num === targetRow) : null)
+        || productos.find((p) => p.id === productId);
       if (!product) return;
 
       if (product.stock <= 0) {
@@ -4691,12 +4769,16 @@
           return;
         }
         existing.cantidad += 1;
+        existing.row_num = product.row_num || existing.row_num || 0;
+        existing.descripcion = product.descripcion || existing.descripcion || "";
         existing.stock = product.stock;
         existing.precio = livePricing.precioArs;
       } else {
         carrito.push({
           id: product.id,
+          row_num: product.row_num || 0,
           nombre: product.nombre,
+          descripcion: product.descripcion || "",
           precio: livePricing.precioArs,
           stock: product.stock,
           foto_url: product.foto_url,
@@ -5182,11 +5264,13 @@
       updatedStocks.forEach((u) => {
         if (!u || typeof u !== "object") return;
         const uId = String(u.id ?? "").trim();
+        const uRowNum = Math.max(0, Math.floor(parseSafeNumber(u.row_num ?? u.fila, 0)));
         const uNameKey = normalizeMatchKey(u.nombre);
-        const nextStock = Math.max(0, Math.floor(parseSafeNumber(u.stock, NaN)));
+        const nextStock = Math.max(0, Math.floor(parseSafeNumber(u.stockNuevo ?? u.stock, NaN)));
         if (!Number.isFinite(nextStock)) return;
 
-        const target = productos.find((p) => uId && String(p.id ?? "").trim() === uId)
+        const target = (uRowNum > 0 ? productos.find((p) => p.row_num === uRowNum) : null)
+          || (uId ? productos.find((p) => String(p.id ?? "").trim() === uId) : null)
           || (uNameKey ? productos.find((p) => normalizeMatchKey(p.nombre) === uNameKey) : null);
         if (target) {
           target.stock = nextStock;
@@ -5228,10 +5312,23 @@
       closeCart();
     }
 
-    function showOrderSentBanner(waUrl, message) {
+    function showOrderSentBanner(waUrl, message, diagnosticNote = "", isWarn = false) {
       if (orderSentBannerText) orderSentBannerText.textContent = message;
       if (orderSentWaLink) orderSentWaLink.href = waUrl;
-      if (orderSentBanner) orderSentBanner.classList.add("visible");
+      if (orderSentBannerNote) {
+        const cleanNote = String(diagnosticNote || "").trim();
+        orderSentBannerNote.textContent = cleanNote;
+        orderSentBannerNote.classList.toggle("visible", cleanNote.length > 0);
+      }
+      if (orderSentBannerIcon) {
+        orderSentBannerIcon.className = isWarn
+          ? "fa-solid fa-triangle-exclamation"
+          : "fa-solid fa-circle-check";
+      }
+      if (orderSentBanner) {
+        orderSentBanner.classList.toggle("is-warn", Boolean(isWarn));
+        orderSentBanner.classList.add("visible");
+      }
     }
 
     async function confirmarPedido() {
@@ -5281,7 +5378,9 @@
 
       const itemsSnapshot = carrito.map((item) => ({
         id: String(item.id ?? "").trim(),
+        row_num: Math.max(0, Math.floor(Number(item.row_num) || 0)),
         nombre: String(item.nombre ?? "").trim(),
+        descripcion: String(item.descripcion ?? "").trim(),
         cantidad: Math.max(1, Math.floor(Number(item.cantidad) || 1)),
         precio: Number(item.precio) || 0,
         subtotal: (Number(item.precio) || 0) * Math.max(1, Math.floor(Number(item.cantidad) || 1))
@@ -5351,6 +5450,8 @@
       let isStockError = false;
       let serverErrorMessage = "";
       let updatedStocksFromServer = null;
+      let sinDescontarFromServer = [];
+      let serverStockNotice = "";
 
       if (!isPlaceholder(API_URL)) {
         const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -5381,11 +5482,26 @@
             if (orderId) {
               finalWaUrl = buildWhatsAppUrl(orderSummaryData, orderId);
             }
-            if (Array.isArray(result.updated_stocks)) {
+            if (Array.isArray(result.stockActualizado)) {
+              updatedStocksFromServer = result.stockActualizado;
+            } else if (Array.isArray(result.updated_stocks)) {
               updatedStocksFromServer = result.updated_stocks;
             }
-            if (Array.isArray(result.items_no_encontrados) && result.items_no_encontrados.length > 0) {
-              console.warn("Ítems sin descuento automático de stock:", result.items_no_encontrados);
+
+            const rawSinDescontar = Array.isArray(result.sinDescontar)
+              ? result.sinDescontar
+              : (Array.isArray(result.sin_descuento)
+                ? result.sin_descuento
+                : (Array.isArray(result.items_no_encontrados) ? result.items_no_encontrados : []));
+            sinDescontarFromServer = rawSinDescontar.map((x) => String(x || "").trim()).filter(Boolean);
+
+            if (sinDescontarFromServer.length > 0) {
+              serverStockNotice = `Aviso de stock: no se pudo descontar automáticamente (${sinDescontarFromServer.join(", ")}).`;
+              console.warn(serverStockNotice);
+            } else if (result.advertencia) {
+              serverStockNotice = `Aviso del servidor: ${String(result.advertencia)}`;
+            } else if (Array.isArray(updatedStocksFromServer) && updatedStocksFromServer.length === 0 && itemsSnapshot.length > 0) {
+              serverStockNotice = "Aviso: el pedido se registró, pero ningún producto del carrito coincidió para descontar stock en la planilla.";
             }
           } else {
             serverErrorMessage = (result && (result.error || result.mensaje || result.message))
@@ -5418,26 +5534,42 @@
           return;
         }
 
+        // Aplicar solo el stock realmente confirmado por el servidor (para no falsear cambios si el backend falló)
+        const effectiveUpdatedStocks = Array.isArray(updatedStocksFromServer) && updatedStocksFromServer.length > 0
+          ? updatedStocksFromServer
+          : null;
+
         // Vaciar carrito por completo, resetear contador a 0, quitar "X en carrito" y cerrar checkout
-        vaciarCarritoYResetearCheckout(updatedStocksFromServer);
+        vaciarCarritoYResetearCheckout(effectiveUpdatedStocks);
         pendingStockRefreshAfterOrder = true;
 
-        const bannerMsg = registeredOk
+        const hasStockWarning = !registeredOk || Boolean(serverStockNotice) || sinDescontarFromServer.length > 0;
+        const diagnosticNote = !registeredOk
+          ? `Aviso del servidor: ${serverErrorMessage || "no se pudo confirmar el descuento de stock en línea."}`
+          : serverStockNotice;
+
+        const bannerMsg = registeredOk && !hasStockWarning
           ? (totals.metodoPago === "Transferencia / MODO (Naranja X)"
             ? "¡Pedido registrado y stock actualizado! Si WhatsApp no se abrió automáticamente, tocá el botón verde para enviar tu comprobante."
             : totals.metodoPago === "Tarjeta / Plan Z (Naranja X)"
               ? "¡Pedido registrado y stock actualizado! Si WhatsApp no se abrió automáticamente, tocá el botón verde para pedir tu Link/QR de Naranja X."
               : "¡Pedido registrado y stock actualizado! Si WhatsApp no se abrió automáticamente, tocá el botón verde para coordinar tu retiro.")
-          : "¡Pedido listo para enviar por WhatsApp! Si no saltó automáticamente, tocá el botón verde para enviarlo ahora.";
+          : "¡Pedido enviado a WhatsApp! Si no saltó automáticamente, tocá el botón verde para enviarlo ahora.";
 
-        showOrderSentBanner(finalWaUrl, bannerMsg);
-        showToast(registeredOk ? "¡Pedido confirmado! Stock actualizado." : "Pedido listo para enviar por WhatsApp.");
+        showOrderSentBanner(finalWaUrl, bannerMsg, diagnosticNote, hasStockWarning);
+        showToast(
+          registeredOk && !hasStockWarning
+            ? "¡Pedido confirmado! Stock actualizado."
+            : "Pedido enviado a WhatsApp (revisá el aviso de stock en pantalla)."
+        );
 
         // Redirigir a WhatsApp (pestaña sincrónica o fallback same-tab en móvil)
         redirectToWhatsApp(waTab, finalWaUrl);
 
-        // Volver a consultar GET a API_URL para reflejar stock real actualizado en pantalla
-        await cargarProductos();
+        // Volver a consultar GET a API_URL y re-renderizar la grilla con el stock real de Google Sheets
+        if (registeredOk) {
+          await cargarProductos();
+        }
       } finally {
         isSubmittingOrder = false;
         if (confirmOrderBtn) {
@@ -5497,7 +5629,7 @@
 
       const addBtn = e.target.closest('[data-action="add-cart"]');
       if (addBtn && !addBtn.disabled) {
-        addToCart(addBtn.getAttribute("data-id"));
+        addToCart(addBtn.getAttribute("data-id"), Number(addBtn.getAttribute("data-row-num") || 0));
       }
     });
 
@@ -6002,6 +6134,20 @@
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && pendingStockRefreshAfterOrder) {
         pendingStockRefreshAfterOrder = false;
+        loadCartFromStorage();
+        renderCart();
+        renderCatalog();
+        cargarProductos();
+      }
+    });
+
+    // Compatibilidad con Back-Forward Cache (bfcache) al volver desde WhatsApp en celulares
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted || pendingStockRefreshAfterOrder) {
+        pendingStockRefreshAfterOrder = false;
+        loadCartFromStorage();
+        renderCart();
+        renderCatalog();
         cargarProductos();
       }
     });

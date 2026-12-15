@@ -2821,6 +2821,7 @@
     let ventasHistorial = [];
     let cajaResumen = { dinero_en_caja: 0, ventas_hoy: 0, cantidad_ventas: 0 };
     let editingId = "";
+    let editingRowNum = 0;
     let isSaving = false;
     let isSavingBanners = false;
     let isSavingDolarConfig = false;
@@ -3542,6 +3543,7 @@
 
     function normalizeProduct(raw, index) {
       const id = String(raw.id ?? raw.ID ?? `prod-${index + 1}`).trim();
+      const row_num = Math.max(0, Math.floor(parseSafeNumber(raw.row_num ?? raw.fila, 0)));
       const nombre = String(raw.nombre ?? raw.Nombre ?? "Sin nombre").trim();
       const categoria = resolveCanonicalCategory(raw.categoria ?? raw.Categoria);
       const precio = parseSafeNumber(raw.precio ?? raw.Precio, 0);
@@ -3558,6 +3560,7 @@
 
       return {
         id,
+        row_num,
         nombre,
         categoria,
         precio: precio >= 0 ? precio : 0,
@@ -3736,31 +3739,79 @@
       return `${dd}/${mm}/${yyyy}`;
     }
 
+    function formatAnyDateToAR(rawDateStr) {
+      const str = String(rawDateStr || "").trim();
+      if (!str) return "";
+      if (/^\d{2}\/\d{2}\/\d{4}/.test(str)) return str;
+      const cleaned = str.replace(/\s*\([^)]*\)\s*$/, "");
+      const dt = new Date(cleaned);
+      if (Number.isNaN(dt.getTime())) return str;
+      const dd = String(dt.getDate()).padStart(2, "0");
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      const yyyy = dt.getFullYear();
+      const hh = String(dt.getHours()).padStart(2, "0");
+      const min = String(dt.getMinutes()).padStart(2, "0");
+      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+    }
+
     function normalizeVentaRecord(raw) {
       const v = (raw && typeof raw === "object") ? raw : {};
       const tipoRaw = String(v.tipo || "INGRESO").trim().toUpperCase();
-      const tipo = tipoRaw === "EGRESO" ? "EGRESO" : "INGRESO";
+      let tipo = tipoRaw === "EGRESO" ? "EGRESO" : "INGRESO";
 
-      let total = parseSafeNumber(v.total ?? v.monto ?? v.Total, 0);
-      let metodoPago = String(v.metodo_pago ?? v.metodo ?? "").trim();
+      let id = String(v.id || "").trim();
+      let fecha = String(v.fecha || "").trim();
+      let origen = String(v.origen || "").trim();
+      let cliente = String(v.cliente || "").trim();
+      let whatsapp = String(v.whatsapp || "").trim();
       let entrega = String(v.entrega || "").trim();
-      const detalle = String(v.detalle || "").trim();
+      let direccion = String(v.direccion || "").trim();
+      let metodoPago = String(v.metodo_pago ?? v.metodo ?? "").trim();
+      let detalle = String(v.detalle || "").trim();
+      let total = parseSafeNumber(v.total ?? v.monto ?? v.Total, 0);
 
-      // Recuperación segura por si quedó alguna fila vieja desfasada antes de usar appendRowByHeaders_
-      if (total <= 0 && /^\d+([.,]\d+)?$/.test(metodoPago)) {
-        total = parseSafeNumber(metodoPago, 0);
-        metodoPago = entrega || "A coordinar";
+      // Recuperación segura de filas viejas desfasadas (donde fecha guardó el ID PED-/MOV-, total guardó el teléfono y origen el monto real)
+      if (/^(PED|MOV|VTA|CAJ)-/i.test(fecha)) {
+        const legacyId = fecha;
+        const legacyDate = formatAnyDateToAR(cliente);
+        const legacyTipo = entrega.toUpperCase() === "EGRESO" ? "EGRESO" : tipo;
+        const legacyRealTotal = /^\d+([.,]\d+)?$/.test(origen) ? parseSafeNumber(origen, 0) : 0;
+        const legacyDetalle = metodoPago || detalle || "Movimiento de caja";
+        const legacyCliente = detalle || "";
+        const legacyWhatsapp = (total >= 100000000) ? String(Math.floor(total)) : whatsapp;
+
+        id = id || legacyId;
+        fecha = legacyDate;
+        tipo = legacyTipo;
+        origen = legacyId.toUpperCase().startsWith("PED-")
+          ? "Tienda Online"
+          : (tipo === "EGRESO" ? "Egreso Manual" : "Venta Manual");
+        cliente = legacyCliente;
+        whatsapp = legacyWhatsapp;
+        detalle = legacyDetalle;
+        metodoPago = "Registro previo";
+        total = legacyRealTotal;
+      } else {
+        fecha = formatAnyDateToAR(fecha);
+        if (total <= 0 && /^\d+([.,]\d+)?$/.test(metodoPago)) {
+          total = parseSafeNumber(metodoPago, 0);
+          metodoPago = entrega || "A coordinar";
+        }
+        // Evitar que un teléfono/timestamp antiguo corrompa el total en ARS
+        if (total >= 100000000) {
+          total = 0;
+        }
       }
 
       return {
-        id: String(v.id || "").trim(),
-        fecha: String(v.fecha || "").trim(),
-        origen: String(v.origen || "").trim() || (tipo === "EGRESO" ? "Egreso" : "Venta"),
+        id,
+        fecha,
+        origen: origen || (tipo === "EGRESO" ? "Egreso" : "Venta"),
         tipo,
-        cliente: String(v.cliente || "").trim(),
-        whatsapp: String(v.whatsapp || "").trim(),
+        cliente,
+        whatsapp,
         entrega,
-        direccion: String(v.direccion || "").trim(),
+        direccion,
         metodo_pago: metodoPago || entrega,
         detalle: detalle || "Movimiento de caja",
         total: total >= 0 ? total : 0
@@ -3780,19 +3831,16 @@
 
       ventasHistorial.forEach((v) => {
         const monto = parseSafeNumber(v.total, 0);
+        if (!Number.isFinite(monto) || monto <= 0) return;
         calcDinero += v.tipo === "EGRESO" ? -monto : monto;
         if (v.tipo === "INGRESO" && v.fecha.startsWith(todayPrefix)) {
           calcHoy += monto;
         }
       });
 
-      const serverCaja = (payload.caja && typeof payload.caja === "object") ? payload.caja : null;
-      const serverDinero = serverCaja ? parseSafeNumber(serverCaja.dinero_en_caja, NaN) : NaN;
-      const serverHoy = serverCaja ? parseSafeNumber(serverCaja.ventas_hoy, NaN) : NaN;
-
       cajaResumen = {
-        dinero_en_caja: (Number.isFinite(serverDinero) && (serverDinero !== 0 || calcDinero === 0)) ? serverDinero : calcDinero,
-        ventas_hoy: (Number.isFinite(serverHoy) && (serverHoy !== 0 || calcHoy === 0)) ? serverHoy : calcHoy,
+        dinero_en_caja: calcDinero,
+        ventas_hoy: calcHoy,
         cantidad_ventas: ventasHistorial.length
       };
 
@@ -3800,14 +3848,29 @@
     }
 
     // Selector multi-producto para ventas manuales de mostrador
-    function buildProductSelectOptionsHtml(selectedId = "") {
+    function getProductOptionKey(p, idx) {
+      return p.row_num > 0 ? `${p.id}::row${p.row_num}` : `${p.id}::idx${idx}`;
+    }
+
+    function findProductByOptionKey(optKey) {
+      const key = String(optKey || "").trim();
+      if (!key) return null;
+      for (let i = 0; i < productos.length; i++) {
+        if (getProductOptionKey(productos[i], i) === key) return productos[i];
+      }
+      return productos.find((p) => p.id === key) || null;
+    }
+
+    function buildProductSelectOptionsHtml(selectedKey = "") {
       const options = [`<option value="">— Elegir producto del catálogo —</option>`];
-      productos.forEach((p) => {
+      productos.forEach((p, idx) => {
         const pricing = calcularPrecioProducto(p);
-        const sel = selectedId && p.id === selectedId ? "selected" : "";
+        const optKey = getProductOptionKey(p, idx);
+        const sel = selectedKey && optKey === selectedKey ? "selected" : "";
         const stockTag = p.stock <= 0 ? "SIN STOCK" : `Stock: ${p.stock}`;
+        const descShort = p.descripcion ? ` (${p.descripcion.slice(0, 26)})` : "";
         options.push(
-          `<option value="${escapeHtml(p.id)}" ${sel}>${escapeHtml(p.nombre)} — ${formatARS(pricing.precioArs)} (${stockTag})</option>`
+          `<option value="${escapeHtml(optKey)}" ${sel}>${escapeHtml(p.nombre)}${escapeHtml(descShort)} — ${formatARS(pricing.precioArs)} [${stockTag}]</option>`
         );
       });
       return options.join("");
@@ -3877,7 +3940,7 @@
           return;
         }
 
-        const prod = productos.find((p) => p.id === pid);
+        const prod = findProductByOptionKey(pid);
         if (!prod) {
           if (subEl) subEl.textContent = "$ 0";
           return;
@@ -3889,8 +3952,11 @@
         if (subEl) subEl.textContent = formatARS(subtotal);
 
         items.push({
+          key: pid,
           id: prod.id,
+          row_num: prod.row_num || 0,
           nombre: prod.nombre,
+          descripcion: prod.descripcion || "",
           cantidad: qty,
           precio: unitPrice,
           subtotal: subtotal,
@@ -4028,19 +4094,22 @@
 
       // Agrupar cantidades repetidas y validar stock disponible antes de enviar
       const itemsToSend = [];
-      const qtyById = {};
+      const qtyByKey = {};
       for (const it of selectedItemsRaw) {
-        if (!qtyById[it.id]) {
-          qtyById[it.id] = {
+        const groupKey = it.key || it.id;
+        if (!qtyByKey[groupKey]) {
+          qtyByKey[groupKey] = {
             id: it.id,
+            row_num: it.row_num || 0,
             nombre: it.nombre,
+            descripcion: it.descripcion || "",
             cantidad: it.cantidad,
             precio: it.precio,
             stockDisponible: it.stockDisponible
           };
-          itemsToSend.push(qtyById[it.id]);
+          itemsToSend.push(qtyByKey[groupKey]);
         } else {
-          qtyById[it.id].cantidad += it.cantidad;
+          qtyByKey[groupKey].cantidad += it.cantidad;
         }
       }
 
@@ -4090,7 +4159,9 @@
         metodo_pago: metodo_pago,
         items: itemsToSend.map((it) => ({
           id: it.id,
+          row_num: it.row_num || 0,
           nombre: it.nombre,
+          descripcion: it.descripcion || "",
           cantidad: it.cantidad,
           precio: it.precio
         }))
@@ -4119,13 +4190,16 @@
         }
 
         if (result && result.ok === true) {
-          const stockMsg = (tipo === "INGRESO" && itemsToSend.length > 0)
-            ? " y stock descontado"
-            : "";
+          const updatedList = Array.isArray(result.stockActualizado)
+            ? result.stockActualizado
+            : (Array.isArray(result.updated_stocks) ? result.updated_stocks : []);
+          const stockDetail = updatedList.length > 0
+            ? ` (${updatedList.map((u) => `${u.nombre}: stock ${u.stockNuevo ?? u.stock} u.`).join(", ")})`
+            : ((tipo === "INGRESO" && itemsToSend.length > 0) ? " y stock descontado" : "");
           showCajaAlert(
             tipo === "EGRESO"
               ? `Egreso de ${formatARS(monto)} registrado en caja.`
-              : `Venta de ${formatARS(monto)} registrada en caja${stockMsg}.`,
+              : `Venta de ${formatARS(monto)} registrada en caja${stockDetail}.`,
             "success"
           );
           saleForm.reset();
@@ -4463,6 +4537,7 @@
         const separator = API_URL.includes("?") ? "&" : "?";
         const response = await fetch(`${API_URL}${separator}_t=${Date.now()}`, {
           method: "GET",
+          cache: "no-store",
           redirect: "follow"
         });
 
@@ -4491,6 +4566,32 @@
         applyVentasAndCajaFromPayload(data);
         renderProductsList();
         refreshSaleItemSelectOptions();
+
+        // Detectar únicamente filas duplicadas reales en Google Sheets (sin falsos avisos de versión cuando ok: true)
+        const seenIds = new Map();
+        const dupLabels = [];
+        productos.forEach((p) => {
+          const k = `${String(p.id || "").trim()}::${String(p.nombre || "").trim().toLowerCase()}`;
+          if (!p.id) return;
+          if (seenIds.has(k)) {
+            if (!dupLabels.includes(`${p.nombre} (${p.id})`)) {
+              dupLabels.push(`${p.nombre} (${p.id})`);
+            }
+          } else {
+            seenIds.set(k, true);
+          }
+        });
+        if (dupLabels.length > 0) {
+          const dupMsg = `Hay filas duplicadas en Google Sheets (${dupLabels.join(", ")}). Eliminá la fila sobrante o ejecutá limpiarDuplicadosProductos() en Apps Script para unificarlas.`;
+          showProductsListAlert(dupMsg, "info");
+          if (configWarning && configWarningText) {
+            configWarningText.innerHTML = `<div>• ${escapeHtml(dupMsg)}</div>`;
+            configWarning.classList.add("visible");
+          }
+        } else if (!isPlaceholder(API_URL) && configWarning) {
+          configWarning.classList.remove("visible");
+          hideProductsListAlert();
+        }
       } catch (err) {
         console.error("Error cargando productos en admin:", err);
         productsList.innerHTML = `
@@ -4581,9 +4682,16 @@
         return;
       }
 
+      const idCountMap = new Map();
+      productos.forEach((item) => {
+        const k = String(item.id || "").trim();
+        if (k) idCountMap.set(k, (idCountMap.get(k) || 0) + 1);
+      });
+
       productsList.innerHTML = filtered.map((p) => {
         const pricing = calcularPrecioProducto(p);
         const usdStr = formatUSD(pricing.precioUsd);
+        const isDuplicateId = Boolean(p.id) && (idCountMap.get(String(p.id).trim()) || 0) > 1;
         const stockClass = p.stock <= 0
           ? "badge-stock-zero"
           : p.stock <= 3
@@ -4592,7 +4700,7 @@
         const stockLabel = p.stock <= 0 ? "Sin stock" : `Stock: ${p.stock}`;
         const activeClass = p.activo === "SI" ? "badge-active-si" : "badge-active-no";
         const activeLabel = p.activo === "SI" ? "Activo (SI)" : "Oculto (NO)";
-        const isEditingRow = editingId && editingId === p.id;
+        const isEditingRow = editingId && editingId === p.id && (!editingRowNum || !p.row_num || editingRowNum === p.row_num);
 
         const firstPhoto = (p.fotos && p.fotos[0]) || "";
         const thumbHtml = firstPhoto
@@ -4610,6 +4718,7 @@
                 ${usdStr ? `<span class="row-price-usd">(${escapeHtml(usdStr)})</span>` : ""}
                 ${pricing.actualizadoPorDolar ? `<span class="badge badge-dolar-up" title="Subió respecto al precio base (${formatARS(p.precio)})"><i class="fa-solid fa-arrow-trend-up"></i> Blue</span>` : ""}
                 ${pricing.tocandoTope ? `<span class="badge badge-tope-warn" title="Protegido en piso mínimo: ${formatARS(pricing.pisoArs)}"><i class="fa-solid fa-triangle-exclamation"></i> Tope protección</span>` : ""}
+                ${isDuplicateId ? `<span class="badge badge-tope-warn" title="Existe otra fila con el mismo ID en Google Sheets"><i class="fa-solid fa-copy"></i> Duplicado · ${escapeHtml(p.id)}${p.row_num ? ` · Fila ${p.row_num}` : ""}</span>` : ""}
                 <span class="badge badge-cat" data-cat="${escapeHtml(p.categoria)}">${escapeHtml(p.categoria)}</span>
                 <span class="badge ${stockClass}">${stockLabel}</span>
                 <span class="badge ${activeClass}">${activeLabel}</span>
@@ -4617,10 +4726,10 @@
               </div>
             </div>
             <div class="row-actions">
-              <button type="button" class="edit-btn" data-edit-id="${escapeHtml(p.id)}">
+              <button type="button" class="edit-btn" data-edit-id="${escapeHtml(p.id)}" data-row-num="${p.row_num || 0}">
                 <i class="fa-solid fa-pen-to-square"></i> Editar
               </button>
-              <button type="button" class="delete-btn" data-delete-id="${escapeHtml(p.id)}" ${isDeletingProduct ? "disabled" : ""}>
+              <button type="button" class="delete-btn" data-delete-id="${escapeHtml(p.id)}" data-row-num="${p.row_num || 0}" ${isDeletingProduct ? "disabled" : ""}>
                 <i class="fa-solid fa-trash-can"></i> Eliminar
               </button>
             </div>
@@ -4629,12 +4738,14 @@
       }).join("");
     }
 
-    async function eliminarProducto(productId, triggerBtn) {
+    async function eliminarProducto(productId, triggerBtn, rowNum = 0) {
       hideProductsListAlert();
 
       if (isDeletingProduct) return;
 
-      const product = productos.find((item) => item.id === productId);
+      const targetRow = Math.max(0, Math.floor(Number(rowNum) || 0));
+      const product = (targetRow > 0 ? productos.find((item) => item.row_num === targetRow) : null)
+        || productos.find((item) => item.id === productId);
       if (!product) {
         showProductsListAlert("No se encontró el producto seleccionado.", "error");
         return;
@@ -4645,8 +4756,9 @@
         return;
       }
 
+      const rowInfo = product.row_num > 0 ? `, Fila: ${product.row_num}` : "";
       const confirmed = window.confirm(
-        `¿Seguro que querés eliminar el producto "${product.nombre}" (ID: ${product.id})?\n\nEsta acción borrará la fila de Google Sheets y NO se puede deshacer.`
+        `¿Seguro que querés eliminar el producto "${product.nombre}" (ID: ${product.id}${rowInfo}, Stock: ${product.stock})?\n\nEsta acción borrará esa fila de Google Sheets y NO se puede deshacer.`
       );
       if (!confirmed) return;
 
@@ -4684,7 +4796,8 @@
             accion: "eliminar_producto",
             clave: clave,
             password: clave,
-            id: product.id
+            id: product.id,
+            row_num: product.row_num || 0
           }),
           redirect: "follow"
         });
@@ -4726,11 +4839,14 @@
     // =========================================================================
     // CARGAR EN FORMULARIO / LIMPIAR / GUARDAR PRODUCTO
     // =========================================================================
-    function loadProductIntoForm(productId) {
-      const p = productos.find((item) => item.id === productId);
+    function loadProductIntoForm(productId, rowNum = 0) {
+      const targetRow = Math.max(0, Math.floor(Number(rowNum) || 0));
+      const p = (targetRow > 0 ? productos.find((item) => item.row_num === targetRow) : null)
+        || productos.find((item) => item.id === productId);
       if (!p) return;
 
       editingId = p.id;
+      editingRowNum = p.row_num || 0;
       usdManuallyEdited = p.precio_usd > 0;
       prodId.value = p.id;
       prodNombre.value = p.nombre;
@@ -4771,6 +4887,7 @@
     function clearForm(keepAlert = false) {
       const savedClave = adminClave.value;
       editingId = "";
+      editingRowNum = 0;
       usdManuallyEdited = false;
       productForm.reset();
       prodId.value = "";
@@ -4866,6 +4983,7 @@
         clave: clave,
         password: clave,
         id: id,
+        row_num: editingRowNum || 0,
         nombre: nombre,
         categoria: categoria,
         precio: precio,
@@ -4903,12 +5021,38 @@
         }
 
         if (result && result.ok === true) {
-          const successMsg = id
-            ? `Producto "${nombre}" actualizado correctamente.`
-            : `Producto "${nombre}" creado correctamente.`;
-          showFormAlert(successMsg, "success");
-          clearForm(true);
+          const expectedStock = Math.floor(stock);
+          const savedId = String(result.id || id || "").trim();
+          const savedRowNum = Math.max(0, Math.floor(Number(result.row_num || 0)));
+          const dupDeleted = Number(result.duplicadosEliminados || 0);
+
+          // Recargar primero los datos reales desde Google Sheets antes de confirmar éxito
           await cargarProductos();
+
+          const matchingReloaded = productos.filter((p) => {
+            if (savedRowNum > 0 && p.row_num === savedRowNum) return true;
+            if (savedId && String(p.id || "").trim() === savedId) return true;
+            return false;
+          });
+
+          const staleMismatch = matchingReloaded.find((p) => p.stock !== expectedStock);
+
+          if (staleMismatch) {
+            showFormAlert(
+              `Error de sincronización: el servidor respondió ok, pero "${nombre}" (${savedId || "sin ID"}) sigue mostrando Stock: ${staleMismatch.stock} u. en Google Sheets en lugar de ${expectedStock} u. Esto ocurre porque hay filas duplicadas o tu API_URL todavía ejecuta una versión vieja de Código.gs. Publicá la Nueva versión en Apps Script → Administrar implementaciones → Editar (lápiz) → Nueva versión.`,
+              "error"
+            );
+          } else {
+            const verifiedStock = matchingReloaded.length > 0 ? matchingReloaded[0].stock : expectedStock;
+            const dupNote = dupDeleted > 0 ? ` Se unificaron ${dupDeleted} fila(s) duplicada(s).` : "";
+            const rowNote = savedRowNum > 0 ? ` · Fila ${savedRowNum}` : "";
+            const idNote = savedId ? ` · ID: ${savedId}` : "";
+            const successMsg = id
+              ? `Producto "${nombre}" actualizado correctamente (Stock real en Sheets: ${verifiedStock} u.${idNote}${rowNote}).${dupNote}`
+              : `Producto "${nombre}" creado correctamente (Stock real en Sheets: ${verifiedStock} u.${idNote}${rowNote}).`;
+            showFormAlert(successMsg, "success");
+            clearForm(true);
+          }
         } else {
           const errMsg = (result && (result.error || result.mensaje || result.message))
             || "No se pudo guardar el producto. Verificá la clave de administrador.";
@@ -5116,12 +5260,12 @@
     productsList.addEventListener("click", (e) => {
       const editBtn = e.target.closest("[data-edit-id]");
       if (editBtn) {
-        loadProductIntoForm(editBtn.getAttribute("data-edit-id"));
+        loadProductIntoForm(editBtn.getAttribute("data-edit-id"), Number(editBtn.getAttribute("data-row-num") || 0));
         return;
       }
       const deleteBtn = e.target.closest("[data-delete-id]");
       if (deleteBtn && !deleteBtn.disabled) {
-        eliminarProducto(deleteBtn.getAttribute("data-delete-id"), deleteBtn);
+        eliminarProducto(deleteBtn.getAttribute("data-delete-id"), deleteBtn, Number(deleteBtn.getAttribute("data-row-num") || 0));
       }
     });
 
